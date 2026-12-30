@@ -74,7 +74,7 @@ function page(){
 window.addEventListener('hashchange',page)
 list('.modes button').forEach((b,i)=>b.onclick=()=>{mode=i;display()})
 function display(){
- cleanup();cleanup=()=>{}
+ stopReading();cleanup();cleanup=()=>{}
  window.scrollTo(0,0)
  statusBar();practice();rating()
  const t=topics[index],a=$('article')
@@ -95,10 +95,12 @@ function display(){
  }
  select.onchange()
  }else interview(t,a)
+ mountLab()
 }
 function interview(t,a){
  let round=0,timer,started
  function ask(){
+ stopReading()
  clearInterval(timer)
  a.innerHTML='<section class="lead"><div class="flex"><b>'+(round?'Follow-up · 2 / 2':'Scenario · 1 / 2')+'</b><output id="time">00:00</output></div><h2>'+esc(round?t.q:t.prompt)+'</h2><p>Answer aloud. Explain your choice and test one assumption.</p><div class="actions"><button id="clock">Start timer</button><button class="primary" id="reveal">Reveal answer</button></div></section><div id="answer" aria-live="polite"></div>'
  $('#clock').onclick=()=>{
@@ -106,6 +108,7 @@ function interview(t,a){
  timer=setInterval(()=>{const s=Math.floor((Date.now()-started)/1000);$('#time').textContent=[Math.floor(s/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')},500)
  }
  $('#reveal').onclick=()=>{
+ stopReading()
  clearInterval(timer);$('#clock').disabled=true;$('#reveal').disabled=true
  $('#answer').innerHTML='<section class="rule"><b>Model answer</b><p>'+esc(round?t.answer:t.solution)+'</p></section><section class="trap"><b>Check your reasoning</b><p>'+esc(t.trap)+'</p><button id="again">'+(round?'Retry scenario':'Try follow-up →')+'</button></section>'
  $('#answer').insertAdjacentHTML('beforeend','<button id="rateNow">Rate recall ↓</button>')

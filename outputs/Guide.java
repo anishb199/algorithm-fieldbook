@@ -436,6 +436,241 @@ public class Guide {
         }
         public Plan Build() { return new Plan(n); }
     }
+
+    // LINQ and Java Streams
+    static int Squares(int[] values) {
+        return Arrays.stream(values)
+            .filter(x -> x % 2 == 0)
+            .map(x -> x*x)
+            .sum();
+    }
+
+    // Records and equality
+    record KeyPair(int zone, int id) {}
+    static int KeyCount() {
+        var set = new HashSet<KeyPair>();
+        set.add(new KeyPair(2,7));
+        set.add(new KeyPair(2,7));
+        return set.size();
+    }
+
+    // Generic variance
+    static int ReadCount(List<?> source) {
+        int n = 0;
+        for (Object x : source) n++;
+        return n;
+    }
+    static int ReadDemo() {
+        var names = new ArrayList<String>();
+        names.add("Ada");
+        return ReadCount(names);
+    }
+
+    // Missing values and defaults
+    static int FirstValid(int[] a) {
+        return Arrays.stream(a)
+            .filter(x -> x >= 0)
+            .findFirst().orElse(-1);
+    }
+
+    // Locking compound actions
+    static class Seat {
+        private final Object gate = new Object();
+        private int left = 1;
+        public boolean Take() {
+            synchronized (gate) {
+                if (left == 0) return false;
+                left--;
+                return true;
+            }
+        }
+    }
+    static boolean SeatTest() {
+        var s = new Seat();
+        return s.Take() && !s.Take();
+    }
+
+    // Exceptions and recovery
+    static int Attempts(String text) {
+        try {
+            int n = Integer.parseInt(text);
+            return n > 0 ? n : 1;
+        } catch (NumberFormatException invalid) {
+            return 1;
+        }
+    }
+
+    // Adapter
+    interface Millis { long Read(); }
+    static class LegacyTimer {
+        public int Seconds() { return 3; }
+    }
+    static class TimerAdapter implements Millis {
+        private LegacyTimer source;
+        public TimerAdapter(LegacyTimer src) { source = src; }
+        public long Read() { return 1000L * source.Seconds(); }
+    }
+
+    // Decorator
+    interface Quote { int Price(); }
+    static class BaseQuote implements Quote {
+        public int Price() { return 10; }
+    }
+    static class Fee implements Quote {
+        private Quote inner;
+        public Fee(Quote q) { inner = q; }
+        public int Price() { return inner.Price() + 2; }
+    }
+
+    // Command
+    interface Edit { void Run(); void Undo(); }
+    static class AddEdit implements Edit {
+        private int[] cell;
+        private int delta;
+        private boolean applied;
+        public AddEdit(int[] c, int d) { cell=c; delta=d; }
+        public void Run() {
+            if (!applied) cell[0] += delta;
+            applied = true;
+        }
+        public void Undo() {
+            if (applied) cell[0] -= delta;
+            applied = false;
+        }
+    }
+    static int EditDemo() {
+        int[] a = {5};
+        var edit = new AddEdit(a, 2);
+        edit.Run(); edit.Undo(); edit.Undo();
+        return a[0];
+    }
+
+    // State
+    interface GateState {
+        GateState Coin();
+        GateState Push();
+    }
+    static class Locked implements GateState {
+        public GateState Coin() { return new Unlocked(); }
+        public GateState Push() { return this; }
+    }
+    static class Unlocked implements GateState {
+        public GateState Coin() { return this; }
+        public GateState Push() { return new Locked(); }
+    }
+    static boolean GateDemo() {
+        GateState s = new Locked();
+        s = s.Push().Coin().Push();
+        return s instanceof Locked;
+    }
+
+    // Composite
+    interface Entry { long Size(); }
+    static class FileItem implements Entry {
+        private long bytes;
+        public FileItem(long b) { bytes=b; }
+        public long Size() { return bytes; }
+    }
+    static class Folder implements Entry {
+        private Entry[] children;
+        public Folder(Entry[] c) { children=c; }
+        public long Size() {
+            long total = 0;
+            for (Entry e : children) total += e.Size();
+            return total;
+        }
+    }
+
+    // Parking lot
+    static class Bay {
+        private long active, serial;
+        public long Park() {
+            if (active != 0) return 0;
+            active = ++serial;
+            return active;
+        }
+        public boolean Exit(long id) {
+            if (id == 0 || id != active) return false;
+            active = 0;
+            return true;
+        }
+    }
+    static boolean ParkingDemo() {
+        var b = new Bay();
+        long id = b.Park();
+        if (b.Park()!=0 || !b.Exit(id)) return false;
+        long next = b.Park();
+        return next!=id && !b.Exit(id) && b.Exit(next);
+    }
+
+    // Elevator controller
+    static class Lift {
+        private int floor, target;
+        private boolean open;
+        public boolean IsOpen() { return open; }
+        public boolean Request(int f) {
+            if (open || floor!=target || f<0 || f>9) return false;
+            target=f;
+            open = floor==target;
+            return true;
+        }
+        public void Tick() {
+            if (open || floor==target) return;
+            floor += target>floor ? 1 : -1;
+            open = floor==target;
+        }
+        public void Close() { open=false; }
+    }
+    static boolean LiftDemo() {
+        var car = new Lift();
+        car.Request(2); car.Tick();
+        if (car.IsOpen() || car.Request(3)) return false;
+        car.Tick();
+        return car.IsOpen() && !car.Request(1);
+    }
+
+    // Vending machine
+    static class Vend {
+        private int stock=1, credit;
+        private boolean pending;
+        public void Coin() {
+            if (!pending && credit<2) credit++;
+        }
+        public boolean Reserve() {
+            if (pending || stock==0 || credit!=2) return false;
+            stock--; pending=true; return true;
+        }
+        public void Finish(boolean ok) {
+            if (!pending) return;
+            if (ok) credit=0; else stock++;
+            pending=false;
+        }
+    }
+    static boolean VendDemo() {
+        var v=new Vend();
+        v.Coin(); if (v.Reserve()) return false;
+        v.Coin(); if (!v.Reserve()) return false;
+        v.Finish(false); if (!v.Reserve()) return false;
+        v.Finish(true);
+        return !v.Reserve();
+    }
+
+    // Token bucket rate limiter
+    static class Bucket {
+        private int tokens=2, last=0;
+        public boolean Allow(int tick) {
+            if (tick<last) return false;
+            tokens=Math.min(2, tokens + Math.min(2, tick-last));
+            last=tick;
+            if (tokens==0) return false;
+            tokens--; return true;
+        }
+    }
+    static boolean BucketDemo() {
+        var b=new Bucket();
+        return b.Allow(0) && b.Allow(0) && !b.Allow(0)
+            && b.Allow(1) && !b.Allow(1);
+    }
     // First true in a range
     static int FirstTrue(int lo, int hi, java.util.function.IntPredicate ok) {
         while (lo < hi) {
@@ -552,6 +787,21 @@ public class Guide {
         if (!(Choose(new Fast())==2 && Choose(new ShortRoute())==1)) throw new RuntimeException("Strategy");
         if (!(NotifyBoth()==6)) throw new RuntimeException("Observer");
         if (!(new PlanBuilder().Attempts(3).Build().attempts==3 && new PlanBuilder().Build().attempts==1)) throw new RuntimeException("Builder");
+        if (!(Squares(new int[]{1,2,3,4})==20 && Squares(new int[]{})==0)) throw new RuntimeException("LINQ and Java Streams");
+        if (!(KeyCount()==1)) throw new RuntimeException("Records and equality");
+        if (!(ReadDemo()==1)) throw new RuntimeException("Generic variance");
+        if (!(FirstValid(new int[]{-2,0,4})==0 && FirstValid(new int[]{})==-1)) throw new RuntimeException("Missing values and defaults");
+        if (!(SeatTest())) throw new RuntimeException("Locking compound actions");
+        if (!(Attempts("4")==4 && Attempts("bad")==1 && Attempts("-1")==1)) throw new RuntimeException("Exceptions and recovery");
+        if (!(new TimerAdapter(new LegacyTimer()).Read()==3000)) throw new RuntimeException("Adapter");
+        if (!(new Fee(new Fee(new BaseQuote())).Price()==14)) throw new RuntimeException("Decorator");
+        if (!(EditDemo()==5)) throw new RuntimeException("Command");
+        if (!(GateDemo())) throw new RuntimeException("State");
+        if (!(new Folder(new Entry[]{new FileItem(3),new FileItem(4)}).Size()==7)) throw new RuntimeException("Composite");
+        if (!(ParkingDemo())) throw new RuntimeException("Parking lot");
+        if (!(LiftDemo())) throw new RuntimeException("Elevator controller");
+        if (!(VendDemo())) throw new RuntimeException("Vending machine");
+        if (!(BucketDemo())) throw new RuntimeException("Token bucket rate limiter");
         if (!(Bits(1)==1)) throw new RuntimeException("Edge 0");
         if (!(Sum(new int[]{},0)==0)) throw new RuntimeException("Edge 1");
         if (!(Pairs(1)==0)) throw new RuntimeException("Edge 2");
@@ -583,6 +833,6 @@ public class Guide {
         if (!(Nearest(new int[][]{new int[]{1},new int[]{},new int[]{1}},new int[]{0,2})[1]==1)) throw new RuntimeException("Edge 28");
         if (!(Partition(new int[]{4,1,3,2},3)==2)) throw new RuntimeException("Edge 29");
         if (!(Reach(new int[]{2,-3},0,-1,new HashMap<String,Boolean>()))) throw new RuntimeException("Edge 30");
-        System.out.println("68 checks passed");
+        System.out.println("83 checks passed");
     }
 }

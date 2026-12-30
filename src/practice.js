@@ -57,6 +57,11 @@ const tree=[
 ['Design patterns','What should vary?',[
 ['The object a subclass creates',33],['An algorithm at runtime',34],['Who reacts to an event',35],['How a complex object is assembled',36]]]
 ]
+for(const [label,start,clues] of [
+ ['Language trade-offs',37,['Lazy queries','Record keys','Producer and consumer types','Representing absence','Atomic reservations','Parsing and recovery']],
+ ['Object collaboration',43,['Incompatible API','Optional behavior layers','Undoable action','Lifecycle-dependent actions','Recursive part and whole']],
+ ['Low-level design',48,['Allocate an exclusive resource','Schedule movement','Handle a failed dispense','Limit bursts per client']]
+]) tree.push([label,'Which problem are you solving?',clues.map((x,i)=>[x,start+i])])
 const more={
  3:[16,'If already sorted, two pointers avoid the map.'],
  6:[7,'Unequal costs require a weighted algorithm. For nonnegative weights consider Dijkstra.'],
@@ -103,14 +108,14 @@ function finder(branch=-1,choice=-1){
 $('#finder').onclick=()=>finder()
 function practice(){
  const t=topics[index]
- $('#practice').innerHTML='<details><summary>Practice & code templates</summary><p>'+esc(extensions[index])+'</p>'+practiceIds[index].map(n=>'<a class="problem" href="https://leetcode.com/problems/'+problems[n]+'/" target="_blank" rel="noopener noreferrer">LeetCode · '+problems[n].replaceAll('-',' ')+' ↗</a>').join('')+'<p><button id="templates">Browse templates →</button></p></details>'
+ $('#practice').innerHTML='<details><summary>Practice & code templates</summary><p>'+esc(t.drill||extensions[index])+'</p>'+(practiceIds[index]||[]).map(n=>'<a class="problem" href="https://leetcode.com/problems/'+problems[n]+'/" target="_blank" rel="noopener noreferrer">LeetCode · '+problems[n].replaceAll('-',' ')+' ↗</a>').join('')+'<p><button id="templates">Browse templates →</button></p></details>'
  const related={3:2,6:3,9:4,10:0,11:0,12:1,15:5,17:2,18:4,21:5}
  $('#templates').onclick=()=>template(index in related?topics.length+related[index]:index,lang===1?1:0)
 }
 function template(n,l){
  const catalog=[...topics,...variants]
  const t=catalog[n]
- present('Code templates','<label>Starting point<select id="snippet">'+catalog.map((x,i)=>'<option value="'+i+'" '+(i===n?'selected':'')+'>'+esc((i>=topics.length?'Extra · ':'')+x.title)+'</option>').join('')+'</select></label><div class="actions"><button id="cs">C#</button><button id="java">Java</button><button id="copy">Copy</button></div><p>'+esc(t.rule)+'</p><pre id="source">'+esc(t.code[l])+'</pre><b>Adapt it</b><p>'+esc(t.adapt||extensions[n])+'</p><small>Place inside a class. '+(l?'Import java.util.*.':'Use System and System.Collections.Generic.')+'</small>')
+ present('Code templates','<label>Starting point<select id="snippet">'+catalog.map((x,i)=>'<option value="'+i+'" '+(i===n?'selected':'')+'>'+esc((i>=topics.length?'Extra · ':'')+x.title)+'</option>').join('')+'</select></label><div class="actions"><button id="cs">C#</button><button id="java">Java</button><button id="copy">Copy</button></div><p>'+esc(t.rule)+'</p><pre id="source">'+esc(t.code[l])+'</pre><b>Adapt it</b><p>'+esc(t.adapt||t.drill||extensions[n])+'</p><small>Place inside a class. '+(l?'Import java.util.*.':'Use System and System.Collections.Generic.')+'</small>')
  $('#snippet').onchange=e=>template(+e.target.value,l)
  $(l?'#java':'#cs').className='primary'
  $('#cs').onclick=()=>template(n,0)

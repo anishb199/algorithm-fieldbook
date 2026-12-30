@@ -133,3 +133,22 @@ b{font-size:11px}
 main{padding-top:12px}
 }
 
+
+#reader{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:-4px 0 12px}
+#reader button,#reader select{padding:6px 10px}
+#listen{color:var(--mint)}
+#speechStatus:empty{display:none}
+#lab details button{display:block;text-align:left;width:100%;margin:10px 0}
+.views,.events{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+.views button,.events button{flex:1;padding:7px 5px;font-size:14px}
+.views [aria-pressed=true],#diagram [aria-pressed=true]{border-color:var(--mint);background:#183936}
+#diagram .entity{display:block;margin:auto;width:min(220px,100%);padding:0;border-radius:4px;overflow:hidden}
+.entity span,.entity strong{display:block;padding:5px}
+.entity span{border-top:1px solid #65627a;font:14px monospace}
+.edge{display:flex;flex-direction:column;position:relative;border-left:2px solid #a39dbc;width:50%;margin-left:50%;padding-left:8px;font:12px monospace;color:#d2caee}
+.edge em{position:absolute;right:calc(100% + 9px);top:6px}
+#diagram svg{width:100%;max-width:360px;display:block;margin:12px auto}
+#diagram text{text-anchor:middle;fill:white;font:13px system-ui}
+#diagram small{display:block;margin-top:12px}
+@media(max-width:420px){.views button,.events button{font-size:13px}.events button{flex:1 1 39%}.uml{padding:12px}#reader button{font-size:13px}}
+

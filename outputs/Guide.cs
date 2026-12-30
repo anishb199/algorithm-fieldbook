@@ -428,6 +428,237 @@ public class Guide {
         }
         public Plan Build() { return new Plan(n); }
     }
+
+    // LINQ and Java Streams
+    static int Squares(int[] values) {
+        var evens = System.Linq.Enumerable.Where(
+            values, x => x % 2 == 0);
+        return System.Linq.Enumerable.Sum(evens, x => x*x);
+    }
+
+    // Records and equality
+    record KeyPair(int Zone, int Id);
+    static int KeyCount() {
+        var set = new HashSet<KeyPair>();
+        set.Add(new KeyPair(2,7));
+        set.Add(new KeyPair(2,7));
+        return set.Count;
+    }
+
+    // Generic variance
+    static int ReadCount(IEnumerable<object> source) {
+        int n = 0;
+        foreach (object x in source) n++;
+        return n;
+    }
+    static int ReadDemo() {
+        var names = new List<string>();
+        names.Add("Ada");
+        return ReadCount(names);
+    }
+
+    // Missing values and defaults
+    static int FirstValid(int[] a) {
+        int? result = null;
+        foreach (int x in a) {
+            if (x >= 0) { result = x; break; }
+        }
+        return result ?? -1;
+    }
+
+    // Locking compound actions
+    class Seat {
+        private readonly object gate = new object();
+        private int left = 1;
+        public bool Take() {
+            lock (gate) {
+                if (left == 0) return false;
+                left--;
+                return true;
+            }
+        }
+    }
+    static bool SeatTest() {
+        var s = new Seat();
+        return s.Take() && !s.Take();
+    }
+
+    // Exceptions and recovery
+    static int Attempts(string text) {
+        return int.TryParse(text, out int n) && n > 0 ? n : 1;
+    }
+
+    // Adapter
+    interface Millis { public long Read(); }
+    class LegacyTimer {
+        public int Seconds() { return 3; }
+    }
+    class TimerAdapter : Millis {
+        private LegacyTimer source;
+        public TimerAdapter(LegacyTimer src) { source = src; }
+        public long Read() { return 1000L * source.Seconds(); }
+    }
+
+    // Decorator
+    interface Quote { public int Price(); }
+    class BaseQuote : Quote {
+        public int Price() { return 10; }
+    }
+    class Fee : Quote {
+        private Quote inner;
+        public Fee(Quote q) { inner = q; }
+        public int Price() { return inner.Price() + 2; }
+    }
+
+    // Command
+    interface Edit { public void Run(); public void Undo(); }
+    class AddEdit : Edit {
+        private int[] cell;
+        private int delta;
+        private bool applied;
+        public AddEdit(int[] c, int d) { cell=c; delta=d; }
+        public void Run() {
+            if (!applied) cell[0] += delta;
+            applied = true;
+        }
+        public void Undo() {
+            if (applied) cell[0] -= delta;
+            applied = false;
+        }
+    }
+    static int EditDemo() {
+        int[] a = {5};
+        var edit = new AddEdit(a, 2);
+        edit.Run(); edit.Undo(); edit.Undo();
+        return a[0];
+    }
+
+    // State
+    interface GateState {
+        public GateState Coin();
+        public GateState Push();
+    }
+    class Locked : GateState {
+        public GateState Coin() { return new Unlocked(); }
+        public GateState Push() { return this; }
+    }
+    class Unlocked : GateState {
+        public GateState Coin() { return this; }
+        public GateState Push() { return new Locked(); }
+    }
+    static bool GateDemo() {
+        GateState s = new Locked();
+        s = s.Push().Coin().Push();
+        return s is Locked;
+    }
+
+    // Composite
+    interface Entry { public long Size(); }
+    class FileItem : Entry {
+        private long bytes;
+        public FileItem(long b) { bytes=b; }
+        public long Size() { return bytes; }
+    }
+    class Folder : Entry {
+        private Entry[] children;
+        public Folder(Entry[] c) { children=c; }
+        public long Size() {
+            long total = 0;
+            foreach (Entry e in children) total += e.Size();
+            return total;
+        }
+    }
+
+    // Parking lot
+    class Bay {
+        private long active, serial;
+        public long Park() {
+            if (active != 0) return 0;
+            active = ++serial;
+            return active;
+        }
+        public bool Exit(long id) {
+            if (id == 0 || id != active) return false;
+            active = 0;
+            return true;
+        }
+    }
+    static bool ParkingDemo() {
+        var b = new Bay();
+        long id = b.Park();
+        if (b.Park()!=0 || !b.Exit(id)) return false;
+        long next = b.Park();
+        return next!=id && !b.Exit(id) && b.Exit(next);
+    }
+
+    // Elevator controller
+    class Lift {
+        private int floor, target;
+        private bool open;
+        public bool IsOpen() { return open; }
+        public bool Request(int f) {
+            if (open || floor!=target || f<0 || f>9) return false;
+            target=f;
+            open = floor==target;
+            return true;
+        }
+        public void Tick() {
+            if (open || floor==target) return;
+            floor += target>floor ? 1 : -1;
+            open = floor==target;
+        }
+        public void Close() { open=false; }
+    }
+    static bool LiftDemo() {
+        var car = new Lift();
+        car.Request(2); car.Tick();
+        if (car.IsOpen() || car.Request(3)) return false;
+        car.Tick();
+        return car.IsOpen() && !car.Request(1);
+    }
+
+    // Vending machine
+    class Vend {
+        private int stock=1, credit;
+        private bool pending;
+        public void Coin() {
+            if (!pending && credit<2) credit++;
+        }
+        public bool Reserve() {
+            if (pending || stock==0 || credit!=2) return false;
+            stock--; pending=true; return true;
+        }
+        public void Finish(bool ok) {
+            if (!pending) return;
+            if (ok) credit=0; else stock++;
+            pending=false;
+        }
+    }
+    static bool VendDemo() {
+        var v=new Vend();
+        v.Coin(); if (v.Reserve()) return false;
+        v.Coin(); if (!v.Reserve()) return false;
+        v.Finish(false); if (!v.Reserve()) return false;
+        v.Finish(true);
+        return !v.Reserve();
+    }
+
+    // Token bucket rate limiter
+    class Bucket {
+        private int tokens=2, last=0;
+        public bool Allow(int tick) {
+            if (tick<last) return false;
+            tokens=Math.Min(2, tokens + Math.Min(2, tick-last));
+            last=tick;
+            if (tokens==0) return false;
+            tokens--; return true;
+        }
+    }
+    static bool BucketDemo() {
+        var b=new Bucket();
+        return b.Allow(0) && b.Allow(0) && !b.Allow(0)
+            && b.Allow(1) && !b.Allow(1);
+    }
     // First true in a range
     static int FirstTrue(int lo, int hi, Func<int,bool> ok) {
         while (lo < hi) {
@@ -544,6 +775,21 @@ public class Guide {
         if (!(Choose(new Fast())==2 && Choose(new ShortRoute())==1)) throw new Exception("Strategy");
         if (!(NotifyBoth()==6)) throw new Exception("Observer");
         if (!(new PlanBuilder().Attempts(3).Build().attempts==3 && new PlanBuilder().Build().attempts==1)) throw new Exception("Builder");
+        if (!(Squares(new int[]{1,2,3,4})==20 && Squares(new int[]{})==0)) throw new Exception("LINQ and Java Streams");
+        if (!(KeyCount()==1)) throw new Exception("Records and equality");
+        if (!(ReadDemo()==1)) throw new Exception("Generic variance");
+        if (!(FirstValid(new int[]{-2,0,4})==0 && FirstValid(new int[]{})==-1)) throw new Exception("Missing values and defaults");
+        if (!(SeatTest())) throw new Exception("Locking compound actions");
+        if (!(Attempts("4")==4 && Attempts("bad")==1 && Attempts("-1")==1)) throw new Exception("Exceptions and recovery");
+        if (!(new TimerAdapter(new LegacyTimer()).Read()==3000)) throw new Exception("Adapter");
+        if (!(new Fee(new Fee(new BaseQuote())).Price()==14)) throw new Exception("Decorator");
+        if (!(EditDemo()==5)) throw new Exception("Command");
+        if (!(GateDemo())) throw new Exception("State");
+        if (!(new Folder(new Entry[]{new FileItem(3),new FileItem(4)}).Size()==7)) throw new Exception("Composite");
+        if (!(ParkingDemo())) throw new Exception("Parking lot");
+        if (!(LiftDemo())) throw new Exception("Elevator controller");
+        if (!(VendDemo())) throw new Exception("Vending machine");
+        if (!(BucketDemo())) throw new Exception("Token bucket rate limiter");
         if (!(Bits(1)==1)) throw new Exception("Edge 0");
         if (!(Sum(new int[]{},0)==0)) throw new Exception("Edge 1");
         if (!(Pairs(1)==0)) throw new Exception("Edge 2");
@@ -575,6 +821,6 @@ public class Guide {
         if (!(Nearest(new int[][]{new int[]{1},new int[]{},new int[]{1}},new int[]{0,2})[1]==1)) throw new Exception("Edge 28");
         if (!(Partition(new int[]{4,1,3,2},3)==2)) throw new Exception("Edge 29");
         if (!(Reach(new int[]{2,-3},0,-1,new Dictionary<string,bool>()))) throw new Exception("Edge 30");
-        Console.WriteLine("68 checks passed");
+        Console.WriteLine("83 checks passed");
     }
 }
