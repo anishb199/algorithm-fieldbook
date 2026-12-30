@@ -109,6 +109,7 @@ nums.forEach((x,i)=>{
 lesson('Check the nesting of ([])')
 ;[[')'],[')',']'],[')'],[]].forEach((s,i)=>step(['An opening parenthesis needs a closing parenthesis.','The bracket must close first. Push ] on the right.','The bracket matches the top. Pop it.','The final parenthesis matches. The empty stack confirms valid nesting.'][i],{Input:mark(['(','[',']',')'],i),Expected:mark(s,s.length-1)}))
 
+/* EXTRA */
 function draw([kind,active,...values]){
 let nodes=kind==='choice'?[3,3,-2,3,5,-2,0]:kind==='tree'?[8,4,12,2,6]:kind==='graph'?[0,1,2,3]:values
 let graph=kind==='graph',xy=graph?[[160,26],[75,88],[245,88],[160,150]]:[[160,26],[86,88],[234,88],[49,150],[123,150],[197,150],[271,150]]

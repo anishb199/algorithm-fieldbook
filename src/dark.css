@@ -47,3 +47,6 @@ header{display:flex;gap:10px;padding:4px 0}header select{width:auto}.solutions{m
 }
 }
 @media print{.topicLinks,dialog{display:none}}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.jump a{display:flex;align-items:center;min-height:44px;padding:9px 12px;border-radius:9px;background:#163538;color:#9aebd4;font-weight:600}
+.jump a:hover,.jump a:focus{background:#255452}

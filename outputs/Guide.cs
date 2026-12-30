@@ -263,6 +263,171 @@ public class Guide {
         }
         return s.Count == 0;
     }
+
+    // Values, references and memory
+    static int Share(int[] a) {
+        int[] b = a;
+        b[0] = 7;
+        b = new int[]{9};
+        return a[0];
+    }
+
+    // Collections and generics
+    static int Unique(int[] ids) {
+        var seen = new HashSet<int>();
+        int count = 0;
+        foreach (int id in ids)
+            if (seen.Add(id)) count++;
+        return count;
+    }
+
+    // Concurrency and atomic updates
+    static int RaceSafe() {
+        int count = 0;
+        System.Threading.Tasks.Parallel.Invoke(
+            () => System.Threading.Interlocked.Increment(ref count),
+            () => System.Threading.Interlocked.Increment(ref count));
+        return count;
+    }
+
+    // Async tasks and futures
+    static async System.Threading.Tasks.Task<int> Twice(
+        System.Threading.Tasks.Task<int> input) {
+        int value = await input;
+        return value * 2;
+    }
+    static int DemoAsync() {
+        return Twice(System.Threading.Tasks.Task.FromResult(4))
+            .GetAwaiter().GetResult();
+    }
+
+    // Resource lifetime and cleanup
+    static int ReadOne() {
+        using (var reader = new System.IO.StringReader("A")) {
+            return reader.Read();
+        }
+    }
+
+    // S · Single responsibility
+    class Billing {
+        public int Total(int units) { return units * 3; }
+    }
+    class Receipt {
+        public string Format(int total) {
+            return "USD " + total;
+        }
+    }
+    static bool Bill() {
+        int total = new Billing().Total(4);
+        return new Receipt().Format(total).Equals("USD 12");
+    }
+
+    // O · Open–closed
+    interface Discount { public int Apply(int price); }
+    class Half : Discount {
+        public int Apply(int price) { return price / 2; }
+    }
+    class Regular : Discount {
+        public int Apply(int price) { return price; }
+    }
+    static int Checkout(int price, Discount rule) {
+        return rule.Apply(price);
+    }
+
+    // L · Liskov substitution
+    interface Sized { public int Size(); }
+    class Empty : Sized {
+        public int Size() { return 0; }
+    }
+    class Pair : Sized {
+        public int Size() { return 2; }
+    }
+    static int Slots(Sized source) {
+        return source.Size() + 1;
+    }
+
+    // I · Interface segregation
+    interface Printer { public int Print(); }
+    interface ScannerPort { public int Scan(); }
+    class Basic : Printer {
+        public int Print() { return 1; }
+    }
+    class Combo : Printer, ScannerPort {
+        public int Print() { return 1; }
+        public int Scan() { return 2; }
+    }
+    static int Job(Printer p) { return p.Print(); }
+
+    // D · Dependency inversion
+    interface ClockPort { public int Hour(); }
+    class Fixed : ClockPort {
+        public int Hour() { return 9; }
+    }
+    static bool Due(ClockPort clock) {
+        return clock.Hour() >= 9;
+    }
+
+    // Factory method
+    interface Encoder { public char Separator(); }
+    abstract class Exporter {
+        protected abstract Encoder Create();
+        public char Export() { return Create().Separator(); }
+    }
+    class Csv : Encoder {
+        public char Separator() { return ','; }
+    }
+    class CsvExport : Exporter {
+        protected override Encoder Create() { return new Csv(); }
+    }
+
+    // Strategy
+    interface Score { public int Cost(int km, int min); }
+    class Fast : Score {
+        public int Cost(int km, int min) { return min; }
+    }
+    class ShortRoute : Score {
+        public int Cost(int km, int min) { return km; }
+    }
+    static int Choose(Score s) {
+        return s.Cost(5, 20) <= s.Cost(9, 12) ? 1 : 2;
+    }
+
+    // Observer
+    class Feed {
+        List<Action<int>> listeners =
+            new List<Action<int>>();
+        public void On(Action<int> f) {
+            listeners.Add(f);
+        }
+        public void Emit(int n) {
+            foreach (var f in listeners) f(n);
+        }
+    }
+    static int NotifyBoth() {
+        var feed = new Feed();
+        int[] values = new int[2];
+        feed.On(x => values[0] = x);
+        feed.On(x => values[1] = x);
+        feed.Emit(3);
+        return values[0] + values[1];
+    }
+
+    // Builder
+    class Plan {
+        public readonly int attempts;
+        public Plan(int n) {
+            if (n < 1) throw new ArgumentException();
+            attempts = n;
+        }
+    }
+    class PlanBuilder {
+        int n = 1;
+        public PlanBuilder Attempts(int value) {
+            n = value;
+            return this;
+        }
+        public Plan Build() { return new Plan(n); }
+    }
     public static void Main() {
         if (!(Bits(13)==4 && Bits(0)==0)) throw new Exception("Big O notation");
         if (!(Sum(new int[]{3,4},2)==7)) throw new Exception("Recursion guide");
@@ -287,6 +452,20 @@ public class Guide {
         if (!(Blocks(new int[][]{new int[]{1,4},new int[]{2,3},new int[]{4,6},new int[]{8,9}})==2)) throw new Exception("Merge intervals");
         if (!(Best(new int[]{2,7,9,3,1})==12 && Best(new int[]{-4})==0)) throw new Exception("Dynamic programming");
         if (!(Balanced("([])") && !Balanced("([)]") && !Balanced("("))) throw new Exception("Balanced brackets");
-        Console.WriteLine("23 checks passed");
+        if (!(Share(new int[]{3})==7)) throw new Exception("Values, references and memory");
+        if (!(Unique(new int[]{5,5,2})==2)) throw new Exception("Collections and generics");
+        if (!(RaceSafe()==2)) throw new Exception("Concurrency and atomic updates");
+        if (!(DemoAsync()==8)) throw new Exception("Async tasks and futures");
+        if (!(ReadOne()==65)) throw new Exception("Resource lifetime and cleanup");
+        if (!(Bill())) throw new Exception("S · Single responsibility");
+        if (!(Checkout(20,new Half())==10 && Checkout(20,new Regular())==20)) throw new Exception("O · Open–closed");
+        if (!(Slots(new Empty())==1 && Slots(new Pair())==3)) throw new Exception("L · Liskov substitution");
+        if (!(Job(new Basic())==1 && Job(new Combo())==1 && new Combo().Scan()==2)) throw new Exception("I · Interface segregation");
+        if (!(Due(new Fixed()))) throw new Exception("D · Dependency inversion");
+        if (!(new CsvExport().Export()==',')) throw new Exception("Factory method");
+        if (!(Choose(new Fast())==2 && Choose(new ShortRoute())==1)) throw new Exception("Strategy");
+        if (!(NotifyBoth()==6)) throw new Exception("Observer");
+        if (!(new PlanBuilder().Attempts(3).Build().attempts==3 && new PlanBuilder().Build().attempts==1)) throw new Exception("Builder");
+        Console.WriteLine("37 checks passed");
     }
 }
