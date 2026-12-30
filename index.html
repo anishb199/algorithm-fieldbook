@@ -1,981 +1,122 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Algorithm Fieldbook • C# and Java</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:1500px;background:#f4f5f0;color:#142f35;font:16px/1.55 system-ui}nav{position:fixed;width:278px;top:0;height:100vh;overflow:auto;padding:24px;background:#102e35;color:white}main{margin-left:278px;padding:4vw}a{display:block;color:#deebe9;text-decoration:none;font-size:14px;padding:5px}a:hover,a:focus{background:#28505a}b,small,h3{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1px;color:#007563}nav b,nav h3{color:#91e3bc}h3{margin:24px 0 5px}input,select{font:inherit;padding:9px;border:1px solid #b2c8c5;border-radius:6px;background:white;color:inherit}input{width:100%;margin:18px 0 5px;color:#123}h1{font:normal clamp(38px,5vw,76px)/1 Georgia;margin:16px 0}h2{font:normal 34px Georgia;margin:8px 0}p{max-width:78ch}header{position:sticky;top:0;background:#f4f5f0;padding:12px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bfd0c9}article{scroll-margin-top:86px;background:white;padding:clamp(16px,3vw,40px);margin:24px 0;border-radius:14px;border:1px solid #d7dfdb}strong{background:#dff4e9;padding:6px 10px;display:inline-block;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin:20px 0}pre{margin:0;background:#102932;color:#ecf4f3;padding:16px;overflow:auto;border-radius:9px;font:14px/1.6 Consolas,monospace}pre b{color:#96efc0}summary{cursor:pointer;font-weight:600}details{border-top:1px solid #dde5df;padding-top:14px}body.cs .java,body.java .cs,[hidden]{display:none}
-@media(max-width:800px){nav{position:static;width:auto;height:210px}main{margin:0}}
-@media print{nav,header{display:none}main{margin:0;padding:0}article{break-before:page;margin:0;padding:0;border:none}pre{white-space:pre-wrap;color:black;background:white;font-size:10pt}details p{display:block}}
-@media screen{
-:root{color-scheme:dark}
-body,header{background:#090f19;color:#e2ebf4}nav{background:#101b2b;border-right:1px solid #26364b}nav a{color:#c7d5e5}article{background:#111b2a;border-color:#26384d}article:target{border-color:#4d857f}input,select,button{background:#1a293b;color:#e2ebf4;border:1px solid #34495e}header,details{border-color:#324056}header{z-index:2}strong{background:#163538;color:#9aebd4;border-radius:6px}small,b,h3{color:#76e3cc}pre{background:#080e17;color:#d2def2}h1,h2{color:#f3f6ff}p{color:#c4d0e0}
-.lab{margin-top:22px;background:#0b1421;padding:clamp(12px,2vw,24px);border:1px solid #30445b;border-radius:14px}
-h4{font-size:1.2rem;margin:4px 0 14px}.stage{background:radial-gradient(#26384d 1px,transparent 1px) 0 0/17px 17px;padding:12px 0;min-height:170px;display:grid;align-content:center;gap:8px}
-.row,.scrub,footer,.row div{display:flex;align-items:center;gap:7px}.row div{flex-wrap:wrap}.row span,output{font:14px Consolas,monospace;color:#a7bfde;flex:0 0 80px}
-i{font:bold 16px Consolas,monospace;border:1px solid #415575;border-radius:8px;background:#1b2c44;min-width:38px;padding:9px;text-align:center}
-.hot,button:last-child{background:#78e2cc;color:#07161c;border-color:#78e2cc}
-.lab p{min-height:3.2em;margin:12px 0;color:#e4edff}.scrub input{margin:0;accent-color:#73dcc6;min-width:0;padding:0;height:40px}
-button{flex:1;min-height:44px;border-radius:8px;font:bold 15px system-ui;cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover:enabled{border-color:#a8f4df}svg{width:min(100%,320px);margin:auto}code{color:#c4bbff}
-@media(max-width:800px){nav{height:185px}article{padding:14px}main{padding:10px}button{font-size:13px;padding:3px}.row span{flex-basis:65px;font-size:12px}i{min-width:30px;padding:7px}.lab p{min-height:5em}pre{font-size:12px}.grid{display:block}pre+pre{margin-top:12px}h1{font-size:36px}}
-}
-@media print{.lab{display:none}}
-
-@media screen {
-#browse,#closeMenu{display:none}
-header{gap:8px;justify-content:flex-start;padding:8px 0}
-.solutions{margin-left:auto;color:#87ead6;font-weight:600;padding:11px 4px}
-.solutions:hover{border-radius:7px}
-nav a[aria-current]{background:#223e4c;color:#8cf3dc;border-radius:7px}
-.topicLinks{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
-.topicLinks a{color:#87ead6;border:1px solid #355266;padding:11px;border-radius:8px}
-.topicLinks a:last-child{margin-left:auto}
-main{padding-top:0}header+small{display:block;margin-top:24px}
-@media(max-width:900px){
-main{margin:0;padding:0 12px 30px}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10121b"><title>Interview Fieldbook</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0d0f17;--panel:#161a26;--border:#2c3041;--text:#f1f2fa;--soft:#acb4cc;--accent:#bcaeff;--mint:#77e0c3;--rail:294px;--top:68px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+button,input,select{font:inherit;font-size:15px;min-height:44px;color:inherit;background:#1c2130;border:1px solid #353b50;border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.45;cursor:auto}
+button:hover:enabled,nav a:hover,select:hover{background:#30364b}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+header,.pager,.flex,.brand,.actions,.scrub,.row,.row div,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,.pager{position:fixed;right:0;background:#10121bf7;z-index:3}
+header{left:0;top:0;height:var(--top);padding:0 25px;border-bottom:1px solid var(--border)}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:750;color:white}
+.external,.mobileLink{font-size:14px;font-weight:600;padding:12px 0}
+aside{position:fixed;left:0;top:var(--top);bottom:0;width:var(--rail);background:#11141e;overflow:auto;scrollbar-width:thin;border-right:1px solid var(--border);padding:0 16px 30px}
+.tools{position:sticky;top:0;background:#11141e;padding:20px 0 10px}
+.tools b{color:#e2e3f6}
+#matches,small,#references{font-size:13px;color:var(--soft)}
+#search{width:100%;font-size:16px;font-weight:400;margin:10px 0 5px}
+nav h3,b,#number,#domain{font:700 12px/1.5 system-ui;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)}
+nav h3{margin:18px 8px 6px}
+nav a{display:flex;align-items:center;gap:10px;font-size:14px;color:#cbd0df;min-height:44px;padding:8px;border-radius:9px}
+nav span,#position,output{font:14px ui-monospace,Consolas,monospace;color:var(--soft)}
+nav [aria-current]{background:#2a2543;color:#eeeaff}
+nav [aria-current] span{color:var(--accent)}
+main{max-width:882px;margin:auto;padding:42px 34px 120px}
+body{padding-left:var(--rail);padding-top:var(--top)}
+#number{color:var(--soft)}
+h1{font-size:clamp(34px,4vw,53px);line-height:1.1;letter-spacing:-.045em;margin:10px 0 24px;text-wrap:balance}
+h1:focus{outline:0}
+h2{font-size:clamp(20px,2.5vw,26px);line-height:1.35;letter-spacing:-.02em}
+h4{margin:10px 0;font-size:18px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:#171a26;border:1px solid var(--border);border-radius:14px;margin-bottom:22px}
+.modes button{border:0;background:transparent;color:#c3c9db;padding:6px 2px}
+.modes [aria-pressed=true],.primary,footer button:last-child{background:var(--accent);color:#1b1438}
+.modes [aria-pressed=true]:hover:enabled,.primary:hover:enabled,footer button:last-child:hover:enabled{background:#d4cbff}
+section,details,#trace .lab{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px 24px;margin:14px 0}
+p{margin:7px 0 0;color:#d6dbea}
+article>p{margin-bottom:14px}
+.lead{background:linear-gradient(115deg,#232039,#181b2a);border-color:#40395f}
+.lead>p{font-size:18px;color:#f0edf9}
+.cost{color:var(--mint);font-size:14px;font-weight:600;padding-top:10px}
+.rule b{color:var(--mint)}
+.trap b{color:#ffc48c}
+summary{cursor:pointer;font-weight:600;padding:11px 0}
+details{padding-block:6px;background:transparent}
+details p{margin-bottom:12px}
+#references{margin:22px 0}
+.pager{bottom:0;left:var(--rail);padding:10px max(24px,calc((100% - var(--rail) - 814px)/2)) calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--border)}
+#open,#close,.mobileLink{display:none}
+#next{color:var(--accent)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b0e16;padding:16px;border-radius:10px;color:#d9d5ff;font:14px/1.55 Consolas,monospace}
+.lab small{color:var(--mint)}
+.stage{background:radial-gradient(#303447 1px,transparent 1px) 0 0/18px 18px;border-radius:12px;background-color:#0f121c;min-height:180px;display:grid;align-content:center;gap:9px;padding:15px}
+.row,.row div{justify-content:flex-start;flex-wrap:wrap;gap:6px;min-width:0}
+.row span{flex:0 0 88px;color:#b4bbd5;font-size:14px}
+.row div{flex:1}
+i{font:600 15px monospace;text-align:center;min-width:34px;padding:7px;border-radius:7px;background:#262e44;border:1px solid #3b425b}
+.hot{background:var(--mint);color:#09231c}
+.stage svg{max-width:100%;width:300px;margin:auto}
+.scrub input{flex:1;min-width:0;accent-color:var(--accent);padding:0}
+footer button,.actions button{flex:1;padding:5px}
+.actions{margin-top:18px}
+.lab p{min-height:3.2em}
+#again{margin-top:14px}
+@media(max-width:850px){
+:root{--rail:0px;--top:60px}
 body:has(dialog[open]){overflow:hidden}
-dialog{background:#101b2b;color:white;border:1px solid #364965;border-radius:16px;padding:0;width:min(94vw,460px);max-width:100%;max-height:92dvh;overscroll-behavior:contain}
-dialog::backdrop{background:#030812cf}
-nav{position:static;width:auto;height:auto;overflow:visible;padding:0 16px 20px}
-.navtop{position:sticky;top:0;background:#101b2b;display:flex;align-items:center;justify-content:space-between;padding:8px 0}
-nav input{margin:4px 0;min-height:46px}
-nav a{font-size:16px;min-height:46px;padding:10px 6px;border-bottom:1px solid #203349}
-#browse,#closeMenu{display:block;flex:none;font-size:15px;padding:0 11px}
-header{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding:7px 0 0}
-header select{min-width:0;width:100%;height:44px}
-.solutions{margin:0;grid-column:1/-1;text-align:center;padding:10px 0;min-height:44px}
-article{scroll-margin-top:106px;padding:clamp(10px,3vw,20px);overflow-wrap:anywhere}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;tab-size:2}
-.stage,.row,.row div{min-width:0}.row div{flex:1}
-.lab{padding:10px}
-footer{gap:5px}footer button{min-width:0;padding:2px}
-summary{min-height:44px}
+.external{display:none}
+#open,#close,.mobileLink{display:block}
+dialog{background:#11141e;border:0;padding:0;margin:0;width:min(94vw,410px);max-width:100%;max-height:100%;height:100dvh;color:white}
+dialog::backdrop{background:#04050bbf}
+aside{position:static;width:100%;height:100%;overscroll-behavior:contain}
+.tools{padding-top:8px}
+nav a{font-size:16px;min-height:48px}
+header{padding:0 14px}
+.brand{font-size:17px;gap:7px}
+.brand svg{width:26px}
+main{padding:24px 16px calc(100px + env(safe-area-inset-bottom))}
+h1{margin:8px 0 18px}
+section,details,#trace .lab{padding:16px;margin:12px 0}
+details{padding-block:4px}
+.modes{margin-bottom:15px}
+.modes button,button{font-size:14px}
+.lead>p{font-size:17px}
+.pager{padding-inline:16px}
+.stage{padding:9px}
+.row span{flex-basis:68px;font-size:12px}
+pre{padding:11px;font-size:13px}
+footer{gap:5px}
+footer button{font-size:13px;padding:3px}
+select{max-width:46%;font-size:16px}
 }
-@media(max-height:500px) and (min-width:520px){
-header{display:flex;gap:10px;padding:4px 0}header select{width:auto}.solutions{margin-left:auto}article{scroll-margin-top:60px}
+@media(max-width:370px){
+.brand{font-size:16px}
+#open{padding:6px}
+.modes button{font-size:12px}
+main{padding-inline:11px}
+section,#trace .lab{padding:12px}
+b{font-size:11px}
 }
-}
-@media print{.topicLinks,dialog{display:none}}
-.jump{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
-.jump a{display:flex;align-items:center;min-height:44px;padding:9px 12px;border-radius:9px;background:#163538;color:#9aebd4;font-weight:600}
-.jump a:hover,.jump a:focus{background:#255452}
-</style><dialog id="menu" aria-label="Browse topics"></dialog><nav><div class="navtop"><b id=count>37 topics</b><button id="closeMenu" aria-label="Close topics">Close ×</button></div><input type=search id=query placeholder="Search topics or code" aria-label="Search topics or code">
-<h3>Fundamentals</h3><a href="#topic0">01 &nbsp; Big O notation</a><a href="#topic1">02 &nbsp; Recursion guide</a><a href="#topic2">03 &nbsp; Nested loop complexity</a><h3>Data structures</h3><a href="#topic3">04 &nbsp; HashMap crash course</a><a href="#topic4">05 &nbsp; Tree crash course</a><a href="#topic5">06 &nbsp; Heap crash course</a><a href="#topic6">07 &nbsp; Graph crash course</a><a href="#topic7">08 &nbsp; Graph input types</a><a href="#topic8">09 &nbsp; Data structures in the real world</a><h3>Patterns</h3><a href="#topic9">10 &nbsp; Sorting algorithms</a><a href="#topic10">11 &nbsp; Binary search</a><a href="#topic11">12 &nbsp; Binary search variations</a><a href="#topic12">13 &nbsp; Sliding window</a><a href="#topic13">14 &nbsp; Monotonic stack</a><a href="#topic14">15 &nbsp; Top K pattern</a><a href="#topic15">16 &nbsp; Backtracking patterns</a><a href="#topic16">17 &nbsp; Patterns explained</a><a href="#topic17">18 &nbsp; Coding patterns list</a><h3>Interview prep</h3><a href="#topic18">19 &nbsp; Interview terms</a><a href="#topic19">20 &nbsp; Reverse a linked list</a><a href="#topic20">21 &nbsp; Merge intervals</a><a href="#topic21">22 &nbsp; Dynamic programming</a><a href="#topic22">23 &nbsp; Balanced brackets</a><h3>C# & Java fundamentals</h3><a href="#topic23">24 &nbsp; Values, references and memory</a><a href="#topic24">25 &nbsp; Collections and generics</a><a href="#topic25">26 &nbsp; Concurrency and atomic updates</a><a href="#topic26">27 &nbsp; Async tasks and futures</a><a href="#topic27">28 &nbsp; Resource lifetime and cleanup</a><h3>SOLID principles</h3><a href="#topic28">29 &nbsp; S · Single responsibility</a><a href="#topic29">30 &nbsp; O · Open–closed</a><a href="#topic30">31 &nbsp; L · Liskov substitution</a><a href="#topic31">32 &nbsp; I · Interface segregation</a><a href="#topic32">33 &nbsp; D · Dependency inversion</a><h3>Design patterns</h3><a href="#topic33">34 &nbsp; Factory method</a><a href="#topic34">35 &nbsp; Strategy</a><a href="#topic35">36 &nbsp; Observer</a><a href="#topic36">37 &nbsp; Builder</a></nav>
-<main><header><button id="browse" aria-haspopup="dialog">☰ Topics</button><select aria-label="Example language" id=lang><option value="">Both languages</option><option value=cs>C#</option><option value=java>Java</option></select><a class="solutions" href="https://neetcode.io/solutions/" target="_blank" rel="noopener noreferrer">NeetCode Solutions ↗</a></header><small>Interview practice &nbsp; / &nbsp; C# + Java</small><h1>Algorithm Fieldbook</h1><div class="jump"><a href="#topic23">C# &amp; Java fundamentals ↓</a><a href="#topic28">SOLID principles ↓</a><a href="#topic33">Design patterns ↓</a></div><details style="padding-top:14px"><summary>Interview checklist · from prompt to test cases</summary><ol><li><b>Clarify</b> — Restate the output. Ask about bounds, duplicates, ordering and whether you can modify the input.</li><li><b>Trace</b> — Work one tiny example aloud. Include a case where the obvious shortcut fails.</li><li><b>Compare</b> — Give a simple baseline and its cost. Identify repeated work and explain what you can store or discard.</li><li><b>Justify</b> — State what remains true after each loop. Explain why the algorithm stops and why the final state answers the question.</li><li><b>Test</b> — Try empty and single inputs, ties, extreme values and a missing answer. Check indices and integer overflow.</li><li><b>Wrap up</b> — Give time and space costs, including sorting, recursion and output storage. Name one trade-off.</li></ol></details><p>Choose a topic and press Play or Next to trace each change. Mint highlights the active values. Try the question before revealing the answer. Each check should evaluate to true. Place methods inside a class with System and System.Collections.Generic in C#, or java.util.* in Java.</p>
 
-<article id=topic0><small>01 / Fundamentals</small><h2>Big O notation</h2><p>Count how often the expensive step runs as input grows. A lookup by index takes constant time, a scan takes linear time and halving the remaining range gives logarithmic time. Here each division discards one binary digit of a positive integer.</p><strong>O(log(n + 2)) time · O(1) space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int Bits(int n) {
-    int count = 0;
-    while (n > 0) {
-        n /= 2;
-        count++;
-    }
-    return count;
-}</pre><pre class="java"><b>Java</b>
-
-static int Bits(int n) {
-    int count = 0;
-    while (n > 0) {
-        n /= 2;
-        count++;
-    }
-    return count;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Bits(13)==4 &amp;&amp; Bits(0)==0</code></p><details><summary>How many divisions does 16 need?</summary><p>Five. The values before division are 16, 8, 4, 2 and 1. For positive n the exact count is floor(log₂ n) + 1.</p></details></article><article id=topic1><small>02 / Fundamentals</small><h2>Recursion guide</h2><p>Define the result for a smaller input and a base case that stops the calls. To sum the first n entries, remove the last entry and add it back as calls return. Require 0 ≤ n ≤ array length.</p><strong>O(n) time · O(n) call stack</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static long Sum(int[] a, int n) {
-    if (n == 0) return 0;
-    return Sum(a, n - 1) + a[n - 1];
-}</pre><pre class="java"><b>Java</b>
-
-static long Sum(int[] a, int n) {
-    if (n == 0) return 0;
-    return Sum(a, n - 1) + a[n - 1];
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Sum(new int[]{3,4},2)==7</code></p><details><summary>Why can this fail on a million entries?</summary><p>Each pending addition holds a stack frame. Accumulate in a loop to use constant extra space.</p></details></article><article id=topic2><small>03 / Fundamentals</small><h2>Nested loop complexity</h2><p>Sum the inner trip counts. To count unordered pairs of indices, start j just after i. This skips self-pairs and visits each pair once, even when the values match.</p><strong>Θ(n²) time · O(1) space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static long Pairs(int n) {
-    long count = 0;
-    for (int i = 0; i &lt; n; i++)
-        for (int j = i + 1; j &lt; n; j++)
-            count++;
-    return count;
-}</pre><pre class="java"><b>Java</b>
-
-static long Pairs(int n) {
-    long count = 0;
-    for (int i = 0; i &lt; n; i++)
-        for (int j = i + 1; j &lt; n; j++)
-            count++;
-    return count;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Pairs(5)==10</code></p><details><summary>Can you count pairs in constant time?</summary><p>Yes. The row lengths sum to n(n − 1)/2. Cast n to long before multiplying. If you must output every pair, the output itself takes quadratic time.</p></details></article><article id=topic3><small>04 / Data structures</small><h2>HashMap crash course</h2><p>Use a frequency map when you need counts by key. Each update extends the count for the processed prefix. Keeping every key lets you answer later queries without rescanning.</p><strong>Expected O(n) time · O(u) space for u unique keys</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int Frequency(int[] a, int key) {
-    var counts = new Dictionary&lt;int,int>();
-    foreach (int x in a)
-        counts[x] = counts.GetValueOrDefault(x) + 1;
-    return counts.GetValueOrDefault(key);
-}</pre><pre class="java"><b>Java</b>
-
-static int Frequency(int[] a, int key) {
-    var counts = new HashMap&lt;Integer,Integer>();
-    for (int x : a)
-        counts.merge(x, 1, Integer::sum);
-    return counts.getOrDefault(key, 0);
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Frequency(new int[]{2,2,3},2)==2</code></p><details><summary>What if you only need one known key?</summary><p>Use one counter and compare each value to the key. A map pays off for many keys. For repeated queries, build it once outside the query method.</p></details></article><article id=topic4><small>05 / Data structures</small><h2>Tree crash course</h2><p>A binary search tree keeps smaller keys on the left and larger keys on the right. Each comparison rules out one subtree. An ordinary binary tree lacks this ordering and may require a complete traversal.</p><strong>O(h) time · O(1) extra space · height h can reach n</strong><div class=grid><pre class="cs"><b>C#</b>
-
-public class Node {
-    public int key;
-    public Node left, right;
-    public Node(int k) { key = k; }
-}
-static bool Find(Node root, int x) {
-    while (root != null) {
-        if (root.key == x) return true;
-        root = x &lt; root.key ? root.left : root.right;
-    }
-    return false;
-}</pre><pre class="java"><b>Java</b>
-
-static class Node {
-    public int key;
-    public Node left, right;
-    public Node(int k) { key = k; }
-}
-static boolean Find(Node root, int x) {
-    while (root != null) {
-        if (root.key == x) return true;
-        root = x &lt; root.key ? root.left : root.right;
-    }
-    return false;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Find(new Node(4),4) &amp;&amp; !Find(null,1)</code></p><details><summary>Which insertion order can make search linear?</summary><p>Ascending distinct keys in a plain BST form a chain of right children. A balanced tree keeps height logarithmic.</p></details></article><article id=topic5><small>06 / Data structures</small><h2>Heap crash course</h2><p>Use a min-heap to repeatedly take the cheapest item. To minimize total cost when joining nonnegative rope lengths, merge the two shortest and reinsert their sum. Shorter ropes can safely participate in more merges because each merge charges their length again.</p><strong>O(n log n) time · O(n) space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static long Join(int[] a) {
-    var q = new PriorityQueue&lt;long,long>();
-    foreach (int x in a) q.Enqueue(x, x);
-    long total = 0;
-    while (q.Count > 1) {
-        long s = q.Dequeue() + q.Dequeue();
-        total += s;
-        q.Enqueue(s, s);
-    }
-    return total;
-}</pre><pre class="java"><b>Java</b>
-
-static long Join(int[] a) {
-    var q = new PriorityQueue&lt;Long>();
-    for (int x : a) q.add((long)x);
-    long total = 0;
-    while (q.size() > 1) {
-        long s = q.remove() + q.remove();
-        total += s;
-        q.add(s);
-    }
-    return total;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Join(new int[]{2,3,4})==14</code></p><details><summary>Trace lengths 2, 3 and 4.</summary><p>Merge 2 and 3 for 5, then 4 and 5 for 9. Total cost is 14. Starting with 3 and 4 costs 16.</p></details></article><article id=topic6><small>07 / Data structures</small><h2>Graph crash course</h2><p>Breadth-first search visits vertices in distance order on an unweighted graph. Mark each vertex when queued so two parents cannot enqueue it twice. Here g[v] lists the outgoing neighbors of vertex v.</p><strong>O(V + E) time · O(V) extra space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int Distance(int[][] g, int s, int t) {
-    int[] d = new int[g.Length];
-    Array.Fill(d, -1);
-    var q = new Queue&lt;int>();
-    d[s] = 0;
-    q.Enqueue(s);
-    while (q.Count > 0) {
-        int v = q.Dequeue();
-        if (v == t) return d[v];
-        foreach (int w in g[v]) {
-            if (d[w] != -1) continue;
-            d[w] = d[v] + 1;
-            q.Enqueue(w);
-        }
-    }
-    return -1;
-}</pre><pre class="java"><b>Java</b>
-
-static int Distance(int[][] g, int s, int t) {
-    int[] d = new int[g.length];
-    Arrays.fill(d, -1);
-    var q = new ArrayDeque&lt;Integer>();
-    d[s] = 0;
-    q.add(s);
-    while (q.size() > 0) {
-        int v = q.remove();
-        if (v == t) return d[v];
-        for (int w : g[v]) {
-            if (d[w] != -1) continue;
-            d[w] = d[v] + 1;
-            q.add(w);
-        }
-    }
-    return -1;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Distance(new int[][]{new int[]{1},new int[]{}},0,1)==1</code></p><details><summary>What changes with nonnegative, unequal edge costs?</summary><p>Use Dijkstra’s algorithm with a min-heap. A later route can improve a tentative distance, so first discovery does not finalize it.</p></details></article><article id=topic7><small>08 / Data structures</small><h2>Graph input types</h2><p>An edge list is convenient for scanning all links. An adjacency list makes neighbor traversal efficient. A matrix gives constant-time edge tests at a cost of V² cells. This converter uses an edge list of zero-based pairs and collapses duplicate directed edges.</p><strong>O(V² + E) time · O(V²) output</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static bool[][] Matrix(int n, int[][] edges) {
-    bool[][] g = new bool[n][];
-    for (int i = 0; i &lt; n; i++)
-        g[i] = new bool[n];
-    foreach (int[] e in edges)
-        g[e[0]][e[1]] = true;
-    return g;
-}</pre><pre class="java"><b>Java</b>
-
-static boolean[][] Matrix(int n, int[][] edges) {
-    boolean[][] g = new boolean[n][];
-    for (int i = 0; i &lt; n; i++)
-        g[i] = new boolean[n];
-    for (int[] e : edges)
-        g[e[0]][e[1]] = true;
-    return g;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Matrix(2,new int[][]{new int[]{0,1}})[0][1]</code></p><details><summary>How do you represent undirected edges and isolated vertices?</summary><p>Set both symmetric cells for each pair. Keep n explicit so vertices with no incident edges still receive a row.</p></details></article><article id=topic8><small>09 / Data structures</small><h2>Data structures in the real world</h2><p>A printer queue processes jobs in arrival order. A set tracks pending IDs so duplicate submissions are ignored. Queue order answers who goes next, while membership answers whether to admit a job. This example receives a batch before printing.</p><strong>Expected O(n) time · O(u) space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int FirstJob(int[] ids) {
-    var seen = new HashSet&lt;int>();
-    var jobs = new Queue&lt;int>();
-    foreach (int id in ids)
-        if (seen.Add(id)) jobs.Enqueue(id);
-    return jobs.Count == 0 ? -1 : jobs.Dequeue();
-}</pre><pre class="java"><b>Java</b>
-
-static int FirstJob(int[] ids) {
-    var seen = new HashSet&lt;Integer>();
-    var jobs = new ArrayDeque&lt;Integer>();
-    for (int id : ids)
-        if (seen.add(id)) jobs.add(id);
-    return jobs.size() == 0 ? -1 : jobs.remove();
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>FirstJob(new int[]{7,7,3})==7</code></p><details><summary>How would you allow resubmission after printing?</summary><p>Keep both structures alive between calls. Remove an ID from the set when the job finishes. Reserve −1 for an empty queue or use an optional result.</p></details></article><article id=topic9><small>10 / Patterns</small><h2>Sorting algorithms</h2><p>Insertion sort grows a sorted prefix by shifting larger values right. It works well on nearly sorted data. For large inputs, merge sort guarantees O(n log n) time with a buffer, heapsort uses constant auxiliary space, and randomized quicksort averages O(n log n) with a quadratic worst case.</p><strong>O(n) best · O(n²) worst · O(1) space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int[] Sort(int[] a) {
-    for (int i = 1; i &lt; a.Length; i++) {
-        int x = a[i], j = i;
-        while (j > 0 &amp;&amp; a[j - 1] > x) {
-            a[j] = a[j - 1];
-            j--;
-        }
-        a[j] = x;
-    }
-    return a;
-}</pre><pre class="java"><b>Java</b>
-
-static int[] Sort(int[] a) {
-    for (int i = 1; i &lt; a.length; i++) {
-        int x = a[i], j = i;
-        while (j > 0 &amp;&amp; a[j - 1] > x) {
-            a[j] = a[j - 1];
-            j--;
-        }
-        a[j] = x;
-    }
-    return a;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Sort(new int[]{3,1,2})[1]==2</code></p><details><summary>What makes this in-place sort stable?</summary><p>It shifts only strictly larger keys. Equal keys retain their input order. Changing > to ≥ would move later ties ahead of earlier ones.</p></details></article><article id=topic10><small>11 / Patterns</small><h2>Binary search</h2><p>Search an ascending array within a half-open interval [lo, hi). Every possible match stays in that range. Discard the midpoint after a failed comparison so even a one-element interval shrinks.</p><strong>O(log n) time · O(1) space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int Search(int[] a, int x) {
-    int lo = 0, hi = a.Length;
-    while (lo &lt; hi) {
-        int m = lo + (hi - lo) / 2;
-        if (a[m] == x) return m;
-        if (a[m] &lt; x) lo = m + 1;
-        else hi = m;
-    }
-    return -1;
-}</pre><pre class="java"><b>Java</b>
-
-static int Search(int[] a, int x) {
-    int lo = 0, hi = a.length;
-    while (lo &lt; hi) {
-        int m = lo + (hi - lo) / 2;
-        if (a[m] == x) return m;
-        if (a[m] &lt; x) lo = m + 1;
-        else hi = m;
-    }
-    return -1;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Search(new int[]{1,4,6},6)==2 &amp;&amp; Search(new int[]{},1)==-1</code></p><details><summary>Why subtract before adding?</summary><p>For nonnegative indices, hi − lo fits in an int. Adding lo and hi directly can overflow before division.</p></details></article><article id=topic11><small>12 / Patterns</small><h2>Binary search variations</h2><p>Lower bound finds the first value ≥ x in ascending order. Everything before lo is too small and everything at or beyond hi qualifies. This same boundary search works for any predicate that changes from false to true once.</p><strong>O(log n) time · O(1) space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int Lower(int[] a, int x) {
-    int lo = 0, hi = a.Length;
-    while (lo &lt; hi) {
-        int m = lo + (hi - lo) / 2;
-        if (a[m] &lt; x) lo = m + 1;
-        else hi = m;
-    }
-    return lo;
-}</pre><pre class="java"><b>Java</b>
-
-static int Lower(int[] a, int x) {
-    int lo = 0, hi = a.length;
-    while (lo &lt; hi) {
-        int m = lo + (hi - lo) / 2;
-        if (a[m] &lt; x) lo = m + 1;
-        else hi = m;
-    }
-    return lo;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Lower(new int[]{1,3,3,5},3)==1</code></p><details><summary>How many 3s are in [1, 3, 3, 5]?</summary><p>Lower bound is 1. Change the comparison to ≤ to get upper bound 3. Subtract the indices to get 2. Either bound can equal the array length.</p></details></article><article id=topic12><small>13 / Patterns</small><h2>Sliding window</h2><p>Find the longest contiguous stretch of nonnegative values whose sum fits a nonnegative budget. Expand right, then drop leftmost entries until valid. Nonnegativity guarantees that a discarded start will never become useful later.</p><strong>O(n) time · O(1) space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int Longest(int[] a, long budget) {
-    long sum = 0;
-    int left = 0, best = 0;
-    for (int r = 0; r &lt; a.Length; r++) {
-        sum += a[r];
-        while (sum > budget) sum -= a[left++];
-        best = Math.Max(best, r - left + 1);
-    }
-    return best;
-}</pre><pre class="java"><b>Java</b>
-
-static int Longest(int[] a, long budget) {
-    long sum = 0;
-    int left = 0, best = 0;
-    for (int r = 0; r &lt; a.length; r++) {
-        sum += a[r];
-        while (sum > budget) sum -= a[left++];
-        best = Math.max(best, r - left + 1);
-    }
-    return best;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Longest(new int[]{2,1,4,1,1},6)==3</code></p><details><summary>Why does [5, −3] break the rule for budget 2?</summary><p>The loop discards 5 immediately. Adding −3 later would have made the full length of two valid. For a fixed width, remove exactly one outgoing value per step instead.</p></details></article><article id=topic13><small>14 / Patterns</small><h2>Monotonic stack</h2><p>Find the distance to the next strictly larger value. Keep unresolved indices in nonincreasing value order. A new larger value resolves every smaller entry on top. Unresolved positions retain zero.</p><strong>O(n) time · O(n) space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int[] Waits(int[] a) {
-    int[] ans = new int[a.Length];
-    var s = new Stack&lt;int>();
-    for (int i = 0; i &lt; a.Length; i++) {
-        while (s.Count > 0 &amp;&amp; a[s.Peek()] &lt; a[i]) {
-            int j = s.Pop();
-            ans[j] = i - j;
-        }
-        s.Push(i);
-    }
-    return ans;
-}</pre><pre class="java"><b>Java</b>
-
-static int[] Waits(int[] a) {
-    int[] ans = new int[a.length];
-    var s = new ArrayDeque&lt;Integer>();
-    for (int i = 0; i &lt; a.length; i++) {
-        while (s.size() > 0 &amp;&amp; a[s.peek()] &lt; a[i]) {
-            int j = s.pop();
-            ans[j] = i - j;
-        }
-        s.push(i);
-    }
-    return ans;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Waits(new int[]{4,4,6})[0]==2</code></p><details><summary>Why is the inner loop linear across the scan?</summary><p>Each index enters once and leaves at most once. Equal values stay pending, so [4, 4, 6] gives [2, 1, 0].</p></details></article><article id=topic14><small>15 / Patterns</small><h2>Top K pattern</h2><p>For the kth largest value, retain the largest k entries seen so far in a min-heap. The root is the smallest retained entry. Evicting it after overflow restores the invariant. Require 1 ≤ k ≤ n and count duplicates separately.</p><strong>O(n log(k + 1)) time · O(k) space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int Kth(int[] a, int k) {
-    var q = new PriorityQueue&lt;int,int>();
-    foreach (int x in a) {
-        q.Enqueue(x, x);
-        if (q.Count > k) q.Dequeue();
-    }
-    return q.Peek();
-}</pre><pre class="java"><b>Java</b>
-
-static int Kth(int[] a, int k) {
-    var q = new PriorityQueue&lt;Integer>();
-    for (int x : a) {
-        q.add(x);
-        if (q.size() > k) q.remove();
-    }
-    return q.element();
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Kth(new int[]{9,9,2},2)==9</code></p><details><summary>When k is 1, what can replace the heap?</summary><p>Keep a running maximum. For the kth smallest, reverse the heap ordering and retain the smallest k.</p></details></article><article id=topic15><small>16 / Patterns</small><h2>Backtracking patterns</h2><p>Decide whether a subset sums to a target. At index i try skipping or taking the value. Both branches advance i so no index is reused. Passing the remaining target by value restores state automatically. Start with i = 0.</p><strong>O(2ⁿ) worst time · O(n) stack</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static bool Subset(int[] a, int i, long need) {
-    if (need == 0) return true;
-    if (i == a.Length) return false;
-    return Subset(a, i + 1, need)
-        || Subset(a, i + 1, need - a[i]);
-}</pre><pre class="java"><b>Java</b>
-
-static boolean Subset(int[] a, int i, long need) {
-    if (need == 0) return true;
-    if (i == a.length) return false;
-    return Subset(a, i + 1, need)
-        || Subset(a, i + 1, need - a[i]);
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Subset(new int[]{5,-2},0,3)</code></p><details><summary>Can a negative remaining target be pruned?</summary><p>Only when all remaining entries are nonnegative. Taking 5 for target 3 leaves −2, which a later −2 can satisfy. Memoize (i, need) if states repeat.</p></details></article><article id=topic16><small>17 / Patterns</small><h2>Patterns explained</h2><p>Two pointers exploit sorted order. To find a pair with a target sum, compare the two endpoints. If the sum is too small, even the largest partner fails for the left value. If too large, even the smallest partner fails for the right value.</p><strong>O(n) time · O(1) space on sorted input</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static bool PairSum(int[] a, long target) {
-    int l = 0, r = a.Length - 1;
-    while (l &lt; r) {
-        long s = (long)a[l] + a[r];
-        if (s == target) return true;
-        if (s &lt; target) l++;
-        else r--;
-    }
-    return false;
-}</pre><pre class="java"><b>Java</b>
-
-static boolean PairSum(int[] a, long target) {
-    int l = 0, r = a.length - 1;
-    while (l &lt; r) {
-        long s = (long)a[l] + a[r];
-        if (s == target) return true;
-        if (s &lt; target) l++;
-        else r--;
-    }
-    return false;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>PairSum(new int[]{1,3,7,9},10) &amp;&amp; !PairSum(new int[]{5},10)</code></p><details><summary>What if the input is unsorted and indices matter?</summary><p>Scan with a map from value to earlier index. Look for the complement before inserting the current value to prevent using one position twice.</p></details></article><article id=topic17><small>18 / Patterns</small><h2>Coding patterns list</h2><p>Match the clue to a technique. Sorted pair → two pointers. Contiguous range → window or prefix sums. Next greater → monotonic stack. Repeated best item → heap. Fewest hops → BFS. Enumerate choices → backtracking. Overlapping states → dynamic programming. Here prefix sums answer repeated range queries.</p><strong>O(n) build time and space · O(1) per query</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static long[] Prefix(int[] a) {
-    long[] p = new long[a.Length + 1];
-    for (int i = 0; i &lt; a.Length; i++)
-        p[i + 1] = p[i] + a[i];
-    return p;
-}</pre><pre class="java"><b>Java</b>
-
-static long[] Prefix(int[] a) {
-    long[] p = new long[a.length + 1];
-    for (int i = 0; i &lt; a.length; i++)
-        p[i + 1] = p[i] + a[i];
-    return p;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Prefix(new int[]{4,-1,7})[3]==10</code></p><details><summary>How do you sum indices [1, 3) of [4, −1, 7]?</summary><p>The prefix table is [0, 4, 3, 10]. Subtract p[1] from p[3] to get 6. The initial zero also handles ranges starting at index 0.</p></details></article><article id=topic18><small>19 / Interview prep</small><h2>Interview terms</h2><p>An invariant stays true after each step. A postcondition describes the finished result. In-place means the input holds the result. Auxiliary space measures extra storage. Amortized cost averages across a sequence of operations. Here write counts the nonzero values processed so far.</p><strong>O(n) time · O(1) auxiliary space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int[] MoveZeros(int[] a) {
-    int write = 0;
-    foreach (int x in a)
-        if (x != 0) a[write++] = x;
-    while (write &lt; a.Length) a[write++] = 0;
-    return a;
-}</pre><pre class="java"><b>Java</b>
-
-static int[] MoveZeros(int[] a) {
-    int write = 0;
-    for (int x : a)
-        if (x != 0) a[write++] = x;
-    while (write &lt; a.length) a[write++] = 0;
-    return a;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>MoveZeros(new int[]{0,4,0,2})[1]==2</code></p><details><summary>How would you explain correctness aloud?</summary><p>The written prefix contains all nonzero values encountered in their original order. Writes never pass the read position. Filling the remaining suffix with zeros preserves the length and every value.</p></details></article><article id=topic19><small>20 / Interview prep</small><h2>Reverse a linked list</h2><p>For a singly linked list, keep a reversed prefix and an untouched suffix. Save the next node before changing a link. Assume an acyclic list and permission to modify its links.</p><strong>O(n) time · O(1) extra space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-public class Link {
-    public int value;
-    public Link next;
-    public Link(int v, Link n) {
-        value = v;
-        next = n;
-    }
-}
-static Link Reverse(Link head) {
-    Link prev = null;
-    while (head != null) {
-        Link after = head.next;
-        head.next = prev;
-        prev = head;
-        head = after;
-    }
-    return prev;
-}</pre><pre class="java"><b>Java</b>
-
-static class Link {
-    public int value;
-    public Link next;
-    public Link(int v, Link n) {
-        value = v;
-        next = n;
-    }
-}
-static Link Reverse(Link head) {
-    Link prev = null;
-    while (head != null) {
-        Link after = head.next;
-        head.next = prev;
-        prev = head;
-        head = after;
-    }
-    return prev;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Reverse(new Link(1,new Link(2,null))).value==2 &amp;&amp; Reverse(null)==null</code></p><details><summary>What would break if you advanced using head.next after rewiring it?</summary><p>That link now leads into the reversed prefix. You would lose the remaining suffix. The saved reference keeps it reachable.</p></details></article><article id=topic20><small>21 / Interview prep</small><h2>Merge intervals</h2><p>Given closed intervals ordered by start time, count the disjoint blocks after merging overlaps. Track the farthest end of the current block. If input arrives unsorted, sort by start first for O(n log n) total time.</p><strong>O(n) time for sorted input · O(1) extra space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int Blocks(int[][] ranges) {
-    if (ranges.Length == 0) return 0;
-    int count = 1, end = ranges[0][1];
-    for (int i = 1; i &lt; ranges.Length; i++) {
-        if (ranges[i][0] > end) count++;
-        end = Math.Max(end, ranges[i][1]);
-    }
-    return count;
-}</pre><pre class="java"><b>Java</b>
-
-static int Blocks(int[][] ranges) {
-    if (ranges.length == 0) return 0;
-    int count = 1, end = ranges[0][1];
-    for (int i = 1; i &lt; ranges.length; i++) {
-        if (ranges[i][0] > end) count++;
-        end = Math.max(end, ranges[i][1]);
-    }
-    return count;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Blocks(new int[][]{new int[]{1,4},new int[]{2,3},new int[]{4,6},new int[]{8,9}})==2</code></p><details><summary>How does a meeting-room question change the comparison?</summary><p>For nonempty half-open bookings [start, end), a meeting may start exactly when another ends. Use ≥ to separate touching bookings when counting overlap groups. Peak simultaneous rooms requires tracking all active end times.</p></details></article><article id=topic21><small>22 / Interview prep</small><h2>Dynamic programming</h2><p>Maximize the sum of nonadjacent entries. Let best(i) mean the best total using the first i entries. Either skip the current entry or take it plus the best total ending at least two positions back. Two running totals suffice. Choosing nothing is allowed.</p><strong>O(n) time · O(1) extra space</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static long Best(int[] a) {
-    long older = 0, last = 0;
-    foreach (int x in a) {
-        long take = older + x;
-        long current = Math.Max(last, take);
-        older = last;
-        last = current;
-    }
-    return last;
-}</pre><pre class="java"><b>Java</b>
-
-static long Best(int[] a) {
-    long older = 0, last = 0;
-    for (int x : a) {
-        long take = older + x;
-        long current = Math.max(last, take);
-        older = last;
-        last = current;
-    }
-    return last;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Best(new int[]{2,7,9,3,1})==12 &amp;&amp; Best(new int[]{-4})==0</code></p><details><summary>How would you return the selected indices?</summary><p>Save each prefix optimum. Walk backwards, skipping a position when its optimum equals the previous one. Otherwise record that position and jump back two. Reverse the recorded indices.</p></details></article><article id=topic22><small>23 / Interview prep</small><h2>Balanced brackets</h2><p>For input consisting only of (), [] and {}, push the expected closing symbol whenever you see an opener. A closer must match the most recent expectation. Check for leftover openers at the end.</p><strong>O(n) time · O(n) worst-case stack</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static bool Balanced(string text) {
-    var s = new Stack&lt;char>();
-    foreach (char c in text.ToCharArray()) {
-        if (c == '(') s.Push(')');
-        else if (c == '[') s.Push(']');
-        else if (c == '{') s.Push('}');
-        else if (s.Count == 0 || s.Pop() != c)
-            return false;
-    }
-    return s.Count == 0;
-}</pre><pre class="java"><b>Java</b>
-
-static boolean Balanced(String text) {
-    var s = new ArrayDeque&lt;Character>();
-    for (char c : text.toCharArray()) {
-        if (c == '(') s.push(')');
-        else if (c == '[') s.push(']');
-        else if (c == '{') s.push('}');
-        else if (s.size() == 0 || s.pop() != c)
-            return false;
-    }
-    return s.size() == 0;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Balanced("([])") &amp;&amp; !Balanced("([)]") &amp;&amp; !Balanced("(")</code></p><details><summary>Why do equal counts fail for ([)]?</summary><p>The counts agree, but the third symbol closes the outer pair before the inner pair. The stack expects ] at that position.</p></details></article><article id=topic23><small>24 / C# & Java fundamentals</small><h2>Values, references and memory</h2><p>Java passes every argument by value. C# does the same by default, with explicit options such as ref for sharing a variable. Copying an array reference gives two names for one object. Both runtimes reclaim unreachable objects through garbage collection.</p><strong>Aliasing costs O(1) · copying n elements costs O(n)</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int Share(int[] a) {
-    int[] b = a;
-    b[0] = 7;
-    b = new int[]{9};
-    return a[0];
-}</pre><pre class="java"><b>Java</b>
-
-static int Share(int[] a) {
-    int[] b = a;
-    b[0] = 7;
-    b = new int[]{9};
-    return a[0];
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Share(new int[]{3})==7</code></p><details><summary>When can the second array be collected?</summary><p>Once no live reference reaches it, possibly before the method returns. Collection timing is unspecified. For independent storage, clone the array. A shallow clone still shares referenced elements.</p></details></article><article id=topic24><small>25 / C# & Java fundamentals</small><h2>Collections and generics</h2><p>Choose a list for indexed order, a set for membership and a dictionary or map for key lookups. C# accepts int as a generic argument. Java collections use Integer with boxing. Count unique IDs by observing whether insertion succeeds.</p><strong>Expected O(n) time · O(u) space for u distinct IDs</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int Unique(int[] ids) {
-    var seen = new HashSet&lt;int>();
-    int count = 0;
-    foreach (int id in ids)
-        if (seen.Add(id)) count++;
-    return count;
-}</pre><pre class="java"><b>Java</b>
-
-static int Unique(int[] ids) {
-    var seen = new HashSet&lt;Integer>();
-    int count = 0;
-    for (int id : ids)
-        if (seen.add(id)) count++;
-    return count;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Unique(new int[]{5,5,2})==2</code></p><details><summary>What can go wrong with a mutable key?</summary><p>If a field used for equality or hashing changes, the collection may search a different bucket. Keep those fields stable while the key is stored.</p></details></article><article id=topic25><small>26 / C# & Java fundamentals</small><h2>Concurrency and atomic updates</h2><p>An increment reads, adds and writes. Two threads can both read zero before either writes. Use Interlocked in C# or AtomicInteger in Java to make one increment indivisible. The example runs two workers and waits for both.</p><strong>One atomic operation per update · ordering varies</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int RaceSafe() {
-    int count = 0;
-    System.Threading.Tasks.Parallel.Invoke(
-        () => System.Threading.Interlocked.Increment(ref count),
-        () => System.Threading.Interlocked.Increment(ref count));
-    return count;
-}</pre><pre class="java"><b>Java</b>
-
-static int RaceSafe() {
-    var count = new java.util.concurrent.atomic.AtomicInteger();
-    var a = new Thread(count::incrementAndGet);
-    var b = new Thread(count::incrementAndGet);
-    a.start();
-    b.start();
-    try {
-        a.join();
-        b.join();
-    } catch (InterruptedException e) {
-        Thread.currentThread().interrupt();
-        throw new IllegalStateException(e);
-    }
-    return count.get();
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>RaceSafe()==2</code></p><details><summary>Does an atomic counter protect a check followed by an update?</summary><p>Separate atomic actions can interleave. Use a lock around the whole invariant or a conditional atomic operation such as compare-and-set.</p></details></article><article id=topic26><small>27 / C# & Java fundamentals</small><h2>Async tasks and futures</h2><p>A Task or CompletableFuture represents a result that may arrive later. Compose a transformation without blocking the caller. The example supplies a completed input for a deterministic test. With a pending input, the transformation waits for completion.</p><strong>One dependency · no dedicated waiting thread required</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static async System.Threading.Tasks.Task&lt;int> Twice(
-    System.Threading.Tasks.Task&lt;int> input) {
-    int value = await input;
-    return value * 2;
-}
-static int DemoAsync() {
-    return Twice(System.Threading.Tasks.Task.FromResult(4))
-        .GetAwaiter().GetResult();
-}</pre><pre class="java"><b>Java</b>
-
-static java.util.concurrent.CompletableFuture&lt;Integer> Twice(
-    java.util.concurrent.CompletableFuture&lt;Integer> input) {
-    return input.thenApply(x -> x * 2);
-}
-static int DemoAsync() {
-    return Twice(java.util.concurrent.CompletableFuture
-        .completedFuture(4)).join();
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>DemoAsync()==8</code></p><details><summary>Does async guarantee a new thread?</summary><p>No. A ready input can run the continuation inline. Keep the asynchronous chain intact in application code. The synchronous read here is only for the completed test.</p></details></article><article id=topic27><small>28 / C# & Java fundamentals</small><h2>Resource lifetime and cleanup</h2><p>Garbage collection manages memory. Files, sockets and other owned resources often need prompt release. Use using for IDisposable in C# and try-with-resources for AutoCloseable in Java.</p><strong>Cleanup also runs on early return or an exception</strong><div class=grid><pre class="cs"><b>C#</b>
-
-static int ReadOne() {
-    using (var reader = new System.IO.StringReader("A")) {
-        return reader.Read();
-    }
-}</pre><pre class="java"><b>Java</b>
-
-static int ReadOne() {
-    try (var reader = new java.io.StringReader("A")) {
-        return reader.read();
-    } catch (java.io.IOException e) {
-        throw new java.io.UncheckedIOException(e);
-    }
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>ReadOne()==65</code></p><details><summary>Who should close a borrowed stream?</summary><p>Follow the ownership contract. Normally its creator closes it unless responsibility is explicitly transferred.</p></details></article><article id=topic28><small>29 / SOLID principles</small><h2>S · Single responsibility</h2><p>Group code that changes for the same reason. A billing rule and a receipt layout can change independently. Keep arithmetic separate from presentation so changing currency labels cannot change the total.</p><strong>Ask who requests each change</strong><div class=grid><pre class="cs"><b>C#</b>
-
-class Billing {
-    public int Total(int units) { return units * 3; }
-}
-class Receipt {
-    public string Format(int total) {
-        return "USD " + total;
-    }
-}
-static bool Bill() {
-    int total = new Billing().Total(4);
-    return new Receipt().Format(total).Equals("USD 12");
-}</pre><pre class="java"><b>Java</b>
-
-static class Billing {
-    public int Total(int units) { return units * 3; }
-}
-static class Receipt {
-    public String Format(int total) {
-        return "USD " + total;
-    }
-}
-static boolean Bill() {
-    int total = new Billing().Total(4);
-    return new Receipt().Format(total).equals("USD 12");
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Bill()</code></p><details><summary>Would you create a class for every method?</summary><p>No. Keep related pricing rules together when they share a reason to change. Split responsibilities where requirements vary independently.</p></details></article><article id=topic29><small>30 / SOLID principles</small><h2>O · Open–closed</h2><p>Allow new behavior through a stable extension point. A checkout delegates the discount calculation to a supplied rule. A new promotion requires another rule without editing checkout.</p><strong>Extend the part that actually varies</strong><div class=grid><pre class="cs"><b>C#</b>
-
-interface Discount { public int Apply(int price); }
-class Half : Discount {
-    public int Apply(int price) { return price / 2; }
-}
-class Regular : Discount {
-    public int Apply(int price) { return price; }
-}
-static int Checkout(int price, Discount rule) {
-    return rule.Apply(price);
-}</pre><pre class="java"><b>Java</b>
-
-interface Discount { int Apply(int price); }
-static class Half implements Discount {
-    public int Apply(int price) { return price / 2; }
-}
-static class Regular implements Discount {
-    public int Apply(int price) { return price; }
-}
-static int Checkout(int price, Discount rule) {
-    return rule.Apply(price);
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Checkout(20,new Half())==10 &amp;&amp; Checkout(20,new Regular())==20</code></p><details><summary>When is a simple conditional enough?</summary><p>For a small closed set of rules that rarely change, a conditional can be clearer. Add a seam when repeated edits are costly.</p></details></article><article id=topic30><small>31 / SOLID principles</small><h2>L · Liskov substitution</h2><p>A replacement must preserve the promises a caller relies on. Our size contract promises a nonnegative count for every valid instance. An empty source must return zero instead of throwing or returning a sentinel.</p><strong>Do not strengthen preconditions or weaken guarantees</strong><div class=grid><pre class="cs"><b>C#</b>
-
-interface Sized { public int Size(); }
-class Empty : Sized {
-    public int Size() { return 0; }
-}
-class Pair : Sized {
-    public int Size() { return 2; }
-}
-static int Slots(Sized source) {
-    return source.Size() + 1;
-}</pre><pre class="java"><b>Java</b>
-
-interface Sized { int Size(); }
-static class Empty implements Sized {
-    public int Size() { return 0; }
-}
-static class Pair implements Sized {
-    public int Size() { return 2; }
-}
-static int Slots(Sized source) {
-    return source.Size() + 1;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Slots(new Empty())==1 &amp;&amp; Slots(new Pair())==3</code></p><details><summary>Why would returning −1 for unknown size break the contract?</summary><p>The caller reserves one extra slot. A sentinel of −1 eliminates that slot. Use a separate abstraction for unknown size.</p></details></article><article id=topic31><small>32 / SOLID principles</small><h2>I · Interface segregation</h2><p>Give clients only the capabilities they need. A print-only device should never have to fake a scanner. A combined device can implement both small contracts.</p><strong>Split by caller needs</strong><div class=grid><pre class="cs"><b>C#</b>
-
-interface Printer { public int Print(); }
-interface ScannerPort { public int Scan(); }
-class Basic : Printer {
-    public int Print() { return 1; }
-}
-class Combo : Printer, ScannerPort {
-    public int Print() { return 1; }
-    public int Scan() { return 2; }
-}
-static int Job(Printer p) { return p.Print(); }</pre><pre class="java"><b>Java</b>
-
-interface Printer { int Print(); }
-interface ScannerPort { int Scan(); }
-static class Basic implements Printer {
-    public int Print() { return 1; }
-}
-static class Combo implements Printer, ScannerPort {
-    public int Print() { return 1; }
-    public int Scan() { return 2; }
-}
-static int Job(Printer p) { return p.Print(); }</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Job(new Basic())==1 &amp;&amp; Job(new Combo())==1 &amp;&amp; new Combo().Scan()==2</code></p><details><summary>What if a workflow genuinely needs both operations?</summary><p>Accept both capabilities as dependencies or define a combined interface for that workflow. Keep the print-only caller independent.</p></details></article><article id=topic32><small>33 / SOLID principles</small><h2>D · Dependency inversion</h2><p>The high-level policy defines the data it needs. Infrastructure supplies an implementation of that abstraction. Here a reminder reads a clock through a small interface so the test can fix the hour.</p><strong>Dependencies point toward the policy contract</strong><div class=grid><pre class="cs"><b>C#</b>
-
-interface ClockPort { public int Hour(); }
-class Fixed : ClockPort {
-    public int Hour() { return 9; }
-}
-static bool Due(ClockPort clock) {
-    return clock.Hour() >= 9;
-}</pre><pre class="java"><b>Java</b>
-
-interface ClockPort { int Hour(); }
-static class Fixed implements ClockPort {
-    public int Hour() { return 9; }
-}
-static boolean Due(ClockPort clock) {
-    return clock.Hour() >= 9;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Due(new Fixed())</code></p><details><summary>Is dependency injection alone sufficient?</summary><p>Passing a concrete database client into a constructor is injection. Inversion also requires the policy to depend on an abstraction independent of that client.</p></details></article><article id=topic33><small>34 / Design patterns</small><h2>Factory method</h2><p>A base workflow calls a creation method. A subclass chooses the product. Here the export workflow stays fixed while a concrete exporter selects a comma or tab encoder.</p><strong>Creational · vary the object created</strong><div class=grid><pre class="cs"><b>C#</b>
-
-interface Encoder { public char Separator(); }
-abstract class Exporter {
-    protected abstract Encoder Create();
-    public char Export() { return Create().Separator(); }
-}
-class Csv : Encoder {
-    public char Separator() { return ','; }
-}
-class CsvExport : Exporter {
-    protected override Encoder Create() { return new Csv(); }
-}</pre><pre class="java"><b>Java</b>
-
-interface Encoder { char Separator(); }
-static abstract class Exporter {
-    protected abstract Encoder Create();
-    public char Export() { return Create().Separator(); }
-}
-static class Csv implements Encoder {
-    public char Separator() { return ','; }
-}
-static class CsvExport extends Exporter {
-    protected Encoder Create() { return new Csv(); }
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>new CsvExport().Export()==','</code></p><details><summary>How does a simple factory differ?</summary><p>A simple factory often selects a product with a conditional. Factory Method delegates that decision to an overridable method. If inheritance adds little value, inject a creator instead.</p></details></article><article id=topic34><small>35 / Design patterns</small><h2>Strategy</h2><p>Select a replaceable algorithm at runtime. A route planner scores the same journey by distance or time. The client chooses one objective and compares routes using that objective consistently.</p><strong>Behavioral · vary how a task runs</strong><div class=grid><pre class="cs"><b>C#</b>
-
-interface Score { public int Cost(int km, int min); }
-class Fast : Score {
-    public int Cost(int km, int min) { return min; }
-}
-class ShortRoute : Score {
-    public int Cost(int km, int min) { return km; }
-}
-static int Choose(Score s) {
-    return s.Cost(5, 20) &lt;= s.Cost(9, 12) ? 1 : 2;
-}</pre><pre class="java"><b>Java</b>
-
-interface Score { int Cost(int km, int min); }
-static class Fast implements Score {
-    public int Cost(int km, int min) { return min; }
-}
-static class ShortRoute implements Score {
-    public int Cost(int km, int min) { return km; }
-}
-static int Choose(Score s) {
-    return s.Cost(5, 20) &lt;= s.Cost(9, 12) ? 1 : 2;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Choose(new Fast())==2 &amp;&amp; Choose(new ShortRoute())==1</code></p><details><summary>How does Strategy differ from Factory Method?</summary><p>Strategy supplies behavior to an existing object or function. Factory Method chooses the product to create. A factory can itself produce a strategy.</p></details></article><article id=topic35><small>36 / Design patterns</small><h2>Observer</h2><p>Publish one event to multiple subscribers. The publisher depends only on a listener contract. This small synchronous version assumes subscriptions stay fixed during delivery and callbacks succeed.</p><strong>Behavioral · O(s) calls for s subscribers</strong><div class=grid><pre class="cs"><b>C#</b>
-
-class Feed {
-    List&lt;Action&lt;int>> listeners =
-        new List&lt;Action&lt;int>>();
-    public void On(Action&lt;int> f) {
-        listeners.Add(f);
-    }
-    public void Emit(int n) {
-        foreach (var f in listeners) f(n);
-    }
-}
-static int NotifyBoth() {
-    var feed = new Feed();
-    int[] values = new int[2];
-    feed.On(x => values[0] = x);
-    feed.On(x => values[1] = x);
-    feed.Emit(3);
-    return values[0] + values[1];
-}</pre><pre class="java"><b>Java</b>
-
-static class Feed {
-    List&lt;java.util.function.IntConsumer> listeners =
-        new ArrayList&lt;>();
-    public void On(java.util.function.IntConsumer f) {
-        listeners.add(f);
-    }
-    public void Emit(int n) {
-        for (var f : listeners) f.accept(n);
-    }
-}
-static int NotifyBoth() {
-    var feed = new Feed();
-    int[] values = new int[2];
-    feed.On(x -> values[0] = x);
-    feed.On(x -> values[1] = x);
-    feed.Emit(3);
-    return values[0] + values[1];
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>NotifyBoth()==6</code></p><details><summary>What risks come with a long-lived publisher?</summary><p>It can retain obsolete listeners. Provide unsubscription, define error handling and consider a snapshot when listeners can change during notification.</p></details></article><article id=topic36><small>37 / Design patterns</small><h2>Builder</h2><p>Collect optional settings in stages, then validate and create a product. A retry plan has a default of one attempt. Build copies the count so later builder edits cannot affect an existing plan.</p><strong>Creational · separate configuration from construction</strong><div class=grid><pre class="cs"><b>C#</b>
-
-class Plan {
-    public readonly int attempts;
-    public Plan(int n) {
-        if (n &lt; 1) throw new ArgumentException();
-        attempts = n;
-    }
-}
-class PlanBuilder {
-    int n = 1;
-    public PlanBuilder Attempts(int value) {
-        n = value;
-        return this;
-    }
-    public Plan Build() { return new Plan(n); }
-}</pre><pre class="java"><b>Java</b>
-
-static class Plan {
-    public final int attempts;
-    public Plan(int n) {
-        if (n &lt; 1) throw new IllegalArgumentException();
-        attempts = n;
-    }
-}
-static class PlanBuilder {
-    int n = 1;
-    public PlanBuilder Attempts(int value) {
-        n = value;
-        return this;
-    }
-    public Plan Build() { return new Plan(n); }
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>new PlanBuilder().Attempts(3).Build().attempts==3 &amp;&amp; new PlanBuilder().Build().attempts==1</code></p><details><summary>When is a builder unnecessary?</summary><p>For one simple setting a constructor is usually enough. A builder earns its cost as optional values, defaults and cross-field checks accumulate.</p></details></article>
-</main><script>
-const pick=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
-pick('#lang').onchange=e=>document.body.className=e.target.value
-pick('#query').oninput=e=>{
-let total=0
-const links=all('nav a')
-all('article').forEach((el,i)=>{
-links[i].hidden=!el.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase())
-el.hidden=!mobileLayout.matches && links[i].hidden; if(!links[i].hidden)total++
-})
-pick('#count').textContent=total?total+' topic'+(total===1?'':'s'):'No matches'
-if(!pick('#menu').open)window.scrollTo(0,0)
-}
-const lessons=[]
-let frames
-function lesson(title){frames=[];lessons.push({title,frames})}
-function step(note,rows,graph){frames.push({note,rows:structuredClone(rows),graph})}
-const mark=(a,...idx)=>a.map((x,i)=>idx.includes(i)?'!'+x:x)
-lesson('Count the bits in 13')
-for(let n=13,i=0;;i++){
-step(i?'Divide '+(13>>(i-1))+' by two and discard the remainder. '+(n?'One more digit is gone.':'Stop at zero. Four divisions mean four bits.'):'Read the binary digits from the right. Each division removes the highlighted digit.',{Binary:n?mark(n.toString(2).split(''),n.toString(2).length-1):[0],Decimal:[n],Count:[i]})
-if(!n)break;n>>=1}
-lesson('Unwind Sum([3, 4], 2)')
-step('The last term is 4. Pause this call until the first entry is summed.',{Stack:['!Sum(2)'],Waiting:['+4']})
-step('The smaller call sets aside 3 and asks for the sum of zero entries.',{Stack:['Sum(2)','!Sum(1)'],Waiting:['+4','+3']})
-step('The empty prefix returns zero. No more calls are needed.',{Stack:['Sum(2)','Sum(1)','!Sum(0)'],Return:[0]})
-step('Resume the inner addition. Zero plus three gives three.',{Stack:['Sum(2)','!Sum(1)'],Return:[3]})
-step('Resume the outer addition. Three plus four gives seven.',{Stack:['!Sum(2)'],Return:[7]})
-lesson('List pairs for five indices')
-let pairs=[]
-for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){
-pairs.push(i+','+j)
-step('Fix i = '+i+' and visit j = '+j+'. '+(j===4?'This row is complete. ':'Advance j. ')+(pairs.length===10?'All ten pairs are counted.':''),{Indices:mark([0,1,2,3,4],i,j),Pairs:mark(pairs,pairs.length-1),Count:[pairs.length]})}
-lesson('Count occurrences of 2')
-let map={}
-;[2,2,3].forEach((x,i)=>{map[x]=(map[x]||0)+1;step((i===1?'Update the existing key ':'Create a counter for ')+x+'.',{Input:mark([2,2,3],i),Map:Object.keys(map).map(k=>(k==x?'!':'')+k+' → '+map[k])})})
-step('Look up 2 directly. Its final count is two.',{Map:['!2 → 2','3 → 1'],Result:[2]})
-lesson('Find 6 in a search tree')
-;[8,4,6].forEach((v,i)=>step(['Six is smaller than eight. Descend left.','Six exceeds four. Take the right branch.','The key matches. Return true.'][i],{Target:[6],Path:mark([8,4,6].slice(0,i+1),i)},['tree',v]))
-lesson('Merge three ropes')
-step('Place each length in a min-heap. The smallest sits at the root.',{Total:[0]},['heap',2,2,3,4])
-step('Remove 2 and 3. Pay 5 and insert the joined rope.',{Merged:['2 + 3','!5'],Total:[5]},['heap',4,4,5])
-step('Combine 4 and 5 for another 9. Only one rope remains.',{Merged:['4 + 5','!9'],Total:[14]},['heap',9,9])
-lesson('Fewest hops from 0 to 3')
-;[[0,[0],[0,'–','–','–'],'Start at vertex 0 with distance zero.'],[0,[1,2],[0,1,1,'–'],'Visit 0. Mark both neighbors before adding them to the queue.'],[1,[2,3],[0,1,1,2],'Visit 1. Its neighbor 3 is two hops from the start.'],[2,[3],[0,1,1,2],'Visit 2. Vertex 3 already has a distance, so skip it.'],[3,[],[0,1,1,2],'Dequeue the target. The shortest distance is two.']].forEach(([v,q,d,s])=>step(s,{Queue:q,Distance:mark(d,v)},['graph',v]))
-lesson('Build a directed adjacency matrix')
-let mat=[[0,0,0],[0,0,0],[0,0,0]]
-step('Rows are sources and columns are destinations, numbered 0 to 2. Start with no edges.',{'From 0':mat[0],'From 1':mat[1],'From 2':mat[2]})
-for(let [i,j] of [[0,1],[0,2],[2,1]]){
-mat[i][j]=1;step('Add '+i+' → '+j+'. Set only row '+i+', column '+j+' to one. The reverse edge stays absent.',Object.fromEntries(mat.map((r,k)=>['From '+k,mark(r,i===k?j:-1)])))}
-lesson('Schedule printer jobs')
-let jobs=[]
-;[7,7,3].forEach((x,i)=>{if(!jobs.includes(x))jobs.push(x);step(i===1?'Job 7 is pending. Ignore the duplicate.':'Admit job '+x+' at the back of the queue.',{Input:mark([7,7,3],i),Seen:jobs,Queue:jobs})})
-step('Take the oldest job from the front. Job 3 is still waiting.',{Printing:[7],Queue:[3]})
-lesson('Insertion sort in place')
-let a=[3,1,2]
-step('The first item is already a sorted prefix.',{Array:mark(a,0)})
-for(let i=1;i<3;i++){
-let x=a[i],j=i
-while(j>0&&a[j-1]>x){a[j]=a[j-1];j--;step('Hold '+x+' aside. Shift '+a[j]+' right to make a gap.',{Array:a.map((v,k)=>k===j?'!_':v),Held:[x]})}
-a[j]=x;step('Insert '+x+' in the gap. The first '+(i+1)+' values are sorted.',{Array:mark(a,j),Prefix:a.slice(0,i+1)})}
-for(let lower of [false,true]){
-let b=lower?[1,3,3,5]:[1,4,6],x=lower?3:6,l=0,h=b.length
-lesson(lower?'Find the first 3':'Search for 6')
-while(l<h){
-let m=(l+h)>>1,v=b[m]
-step('Inspect index '+m+' in ['+l+', '+h+'). '+(v<x?v+' is too small. Move lo to '+(m+1)+'.':lower?'Keep this match as a candidate and search earlier indices.':'Found '+x+'. Return index '+m+'.'),{Index:b.map((_,k)=>k),Values:b.map((v,k)=>k===m?'!'+v:k<l||k>=h?'·':v),Target:[x]})
-if(v<x)l=m+1;else if(lower)h=m;else break}
-if(lower)step('The boundaries meet at index 1. This is the earliest match.',{Values:mark(b,l),Result:[l]})}
-lesson('Keep the sum at most 6')
-a=[2,1,4,1,1]
-let left=0,sum=0,best=0
-a.forEach((v,r)=>{
-sum+=v
-function windowStep(note){step(note,{Window:a.map((x,i)=>i>=left&&i<=r?'!'+x:x),Sum:[sum],Best:[best]})}
-if(sum>6)windowStep('Adding '+v+' exceeds the budget. Remove the leftmost value.')
-while(sum>6)sum-=a[left++]
-best=Math.max(best,r-left+1)
-windowStep('Indices '+left+' through '+r+' fit. Compare length '+(r-left+1)+' with the best so far.'+(r===4?' The longest length is three.':''))})
-lesson('Wait for a strictly larger value')
-a=[4,4,6]
-let stack=[],ans=[0,0,0]
-a.forEach((v,i)=>{
-while(stack.length&&a[stack.at(-1)]<v){
-let j=stack.pop();ans[j]=i-j;step('Pop index '+j+'. The next larger value is '+(i-j)+' positions away.',{Values:mark(a,i),Stack:stack,Waits:mark(ans,j)})}
-stack.push(i);step(['Push index 0. The stack top is on the right.','Equal values do not resolve each other. Push index 1.','Push index 2. No entries follow it, so its wait stays zero.'][i],{Values:mark(a,i),Stack:stack,Waits:ans})})
-lesson('Second largest with duplicates')
-;[[9],[9,9],[2,9,9],[9,9]].forEach((q,i)=>step(['Insert the first 9. Capacity is two.','Keep the second 9 as a separate entry.','Insert 2. It rises to the root and the heap exceeds capacity.','Evict 2. The remaining root, 9, is the second largest.'][i],{Input:mark([9,9,2],Math.min(i,2)),Size:[q.length]},['heap',q[0],...q]))
-lesson('Make 3 from [5, −2]')
-;[[3,0,'Start with target 3. Try skipping 5.'],[3,1,'Skip 5. Try skipping −2 as well.'],[3,3,'No values remain. Target 3 is unmet. Back up.'],[5,4,'Take −2 instead. This leaves 5 unmet. Both branches failed.'],[-2,2,'Return to the root and take 5. We now need −2.'],[-2,5,'Skipping −2 fails. Return to the previous choice.'],[0,6,'Take −2. The remaining target reaches zero, so return true.']].forEach(([v,i,s])=>step(s,{Need:[v],Branches:['Left skip','Right take']},['choice',i]))
-lesson('Find two values totaling 10')
-a=[1,3,7,11]
-;[[0,3,'The sum is too large. Even 1 cannot pair with 11. Move right inward.'],[0,2,'The sum is too small. Drop 1 and move left inward.'],[1,2,'Three plus seven reaches ten. Return true.']].forEach(([l,r,s])=>step(s,{Sorted:mark(a,l,r),Sum:[a[l]+a[r]],Target:[10]}))
-lesson('Answer a range sum in constant time')
-a=[4,-1,7]
-let prefix=[0]
-step('Start with zero for the empty prefix.',{Values:a,Prefix:prefix})
-a.forEach((x,i)=>{prefix.push(prefix[i]+x);step('Add '+x+' to '+prefix[i]+' to obtain the next prefix total.',{Values:mark(a,i),Prefix:mark(prefix,i+1)})})
-step('For [1, 3), subtract the first entry’s contribution. 10 − 4 = 6.',{Values:mark(a,1,2),Prefix:mark(prefix,1,3),Result:[6]})
-lesson('Move zeros while preserving order')
-a=[0,4,0,2]
-let w=0
-a.forEach((x,i)=>{if(x)a[w++]=x;step(x?'Copy '+x+' to index '+(w-1)+'. Advance write.':'Skip zero. Keep write at '+w+'.',{Array:mark(a,i),Written:a.slice(0,w),Write:[w]})})
-while(w<a.length){a[w++]=0;step('Fill index '+(w-1)+' with zero.'+(w===4?' The order of 4 and 2 is preserved.':''),{Array:mark(a,w-1),Write:[w]})}
-lesson('Reverse 1 → 2 → 3')
-for(let k=0;k<=3;k++){
- const list=[1,2,3]
- step(k===0?'Start with an empty reversed list. The original head is 1.':'Save '+(list[k]??'null')+', then point '+k+' to '+(k-1||'null')+'. '+(k===3?'Return 3 as the new head.':'Advance to the saved node.'),{Reversed:[...list.slice(0,k).reverse(),'null'].map((v,j)=>j===0?'!'+v:v),Remaining:[...list.slice(k),'null']})
-}
-lesson('Count merged blocks')
-;[[1,4],[2,3],[4,6],[8,9]].forEach(([x,y],i)=>{
- const blocks=[['1–4'],['1–4'],['1–6'],['1–6','8–9']][i]
- step(['Begin a block ending at 4.','This interval is nested. Keep the farther end, 4.','Closed intervals share point 4. Extend the end to 6.','The gap before 8 starts a second block.'][i],{Input:mark(['1–4','2–3','4–6','8–9'],i),Blocks:mark(blocks,blocks.length-1),Count:[blocks.length]})
-})
-lesson('Choose nonadjacent values')
-let dp=[0],nums=[2,7,9,3,1]
-nums.forEach((x,i)=>{
- const take=(dp[i-1]||0)+x,skip=dp[i]
- dp.push(Math.max(skip,take))
- step('Take '+x+' for '+take+' or skip it for '+skip+'. '+(take>skip?'Take':'Skip')+' wins.'+(i===4?' Pick 2, 9 and 1 for a total of 12.':''),{Values:mark(nums,i),Options:mark([take,skip],take>skip?0:1),Best:mark(dp,i+1)})
-})
-lesson('Check the nesting of ([])')
-;[[')'],[')',']'],[')'],[]].forEach((s,i)=>step(['An opening parenthesis needs a closing parenthesis.','The bracket must close first. Push ] on the right.','The bracket matches the top. Pop it.','The final parenthesis matches. The empty stack confirms valid nesting.'][i],{Input:mark(['(','[',']',')'],i),Expected:mark(s,s.length-1)}))
-
-lessons.push(...[{"title":"Follow two references","frames":[{"note":"Start with a one-element array named A.","rows":{"Caller":["a → A"],"Heap":["!A [3]"]}},{"note":"Copy the reference into b. Both variables point to A.","rows":{"Names":["a → A","!b → A"],"Heap":["A [3]"]}},{"note":"Write through b. Reading through a now gives 7.","rows":{"Names":["a → A","b → A"],"Heap":["!A [7]"]}},{"note":"Reassign b to B. The caller still sees the changed A.","rows":{"Names":["a → A","!b → B"],"Heap":["A [7]","B [9]"],"Return":["!7"]}}]},{"title":"Track successful insertions","frames":[{"note":"The first 5 is new. Increment the count.","rows":{"Input":["!5","5","2"],"Set":["!5"],"Count":["1"]}},{"note":"The second 5 is already present. Insertion returns false.","rows":{"Input":["5","!5","2"],"Set":["5"],"Count":["!1"]}},{"note":"Insert 2. The set has two members. Its iteration order is irrelevant.","rows":{"Input":["5","5","!2"],"Set":["5","!2"],"Count":["2"]}}]},{"title":"Compare two possible schedules","frames":[{"note":"Without protection both workers read 0.","rows":{"A":["!read 0"],"B":["!read 0"],"Shared":["0"]}},{"note":"Both write 1. One increment disappears.","rows":{"A":["write 1"],"B":["write 1"],"Shared":["!1"]}},{"note":"Restart at 0 with atomic increments. A finishes first in this schedule.","rows":{"A":["!0 → 1"],"B":["pending"],"Shared":["1"]}},{"note":"B increments the updated value. Waiting for both workers makes the final read safe.","rows":{"A":["done"],"B":["!1 → 2"],"Shared":["2"]}}]},{"title":"Follow a pending input","frames":[{"note":"Imagine the input is still loading. Register the continuation.","rows":{"Input":["!pending"],"Action":["× 2"],"Output":["pending"]}},{"note":"The producer completes with 4. The transformation can run.","rows":{"Input":["!4"],"Action":["!× 2"],"Output":["pending"]}},{"note":"The derived result completes with 8. The test begins with the input already ready.","rows":{"Input":["4"],"Action":["done"],"Output":["!8"]}}]},{"title":"Trace an early return","frames":[{"note":"Create a reader owned by this scope.","rows":{"Reader":["!open"],"Data":["A"]}},{"note":"Read A as character code 65. The return value is ready.","rows":{"Reader":["open"],"Result":["!65"]}},{"note":"Leave the scope. Dispose or close the reader before control returns.","rows":{"Reader":["!closed"],"Caller":["65"]}}]},{"title":"Change a receipt label","frames":[{"note":"Billing owns the price per unit.","rows":{"Input":["4 units"],"Owner":["!Billing"],"Output":["12"]}},{"note":"The renderer adds the currency label.","rows":{"Input":["12"],"Owner":["!Receipt"],"Output":["USD 12"]}},{"note":"A request for a different label affects only the renderer. The total test stays unchanged.","rows":{"Billing":["12"],"Receipt":["!12 USD"]}}]},{"title":"Swap a promotion","frames":[{"note":"Start with a regular purchase.","rows":{"Caller":["!Checkout"],"Rule":["Regular"],"Price":["20"]}},{"note":"Inject the half-price promotion. The call to Apply stays the same.","rows":{"Caller":["Checkout"],"Rule":["!Half"],"Price":["20"]}},{"note":"Only the selected rule changes the result.","rows":{"Caller":["Checkout"],"Rule":["Half"],"Price":["!10"]}}]},{"title":"Test a shared guarantee","frames":[{"note":"The caller needs room for each item plus one extra.","rows":{"Contract":["!size ≥ 0"],"Formula":["size + 1"]}},{"note":"A pair satisfies the contract.","rows":{"Source":["Pair"],"Size":["2"],"Slots":["!3"]}},{"note":"An empty source also leaves the promised extra slot.","rows":{"Source":["Empty"],"Size":["0"],"Slots":["!1"]}},{"note":"A hypothetical sentinel breaks substitution despite the matching method signature.","rows":{"Source":["Bad size"],"Size":["−1"],"Slots":["!0"]}}]},{"title":"Route device capabilities","frames":[{"note":"The job requests printing only.","rows":{"Job":["!Printer"],"Device":["Basic"],"Result":["1"]}},{"note":"A combined device also satisfies the print contract.","rows":{"Job":["!Printer"],"Device":["Combo"],"Result":["1"]}},{"note":"Scanning is exposed through a separate interface. Basic stays unchanged.","rows":{"Scan":["!ScannerPort"],"Device":["Combo"],"Result":["2"]}}]},{"title":"Replace the system clock","frames":[{"note":"The reminder requests an hour through its port.","rows":{"Policy":["!Due → ClockPort"]}},{"note":"The test provides a fixed clock through the same contract.","rows":{"Policy":["Due → ClockPort"],"Adapter":["!Fixed → ClockPort"]}},{"note":"The policy receives nine and evaluates its own threshold.","rows":{"Hour":["9"],"Policy":["9 ≥ 9"],"Due":["!true"]}}]},{"title":"Trace creation through an override","frames":[{"note":"Call the inherited export workflow.","rows":{"Caller":["!CsvExport"],"Method":["Export"]}},{"note":"Dynamic dispatch selects the concrete creation method.","rows":{"Workflow":["Exporter"],"Call":["!Create"],"Product":["Csv"]}},{"note":"The workflow uses the product through Encoder.","rows":{"Product":["Csv"],"Method":["Separator"],"Output":["!comma"]}}]},{"title":"Compare two routes","frames":[{"note":"Route 1 is shorter. Route 2 is faster.","rows":{"Route 1":["5 km","20 min"],"Route 2":["9 km","12 min"]}},{"note":"Use travel time as the score. The smaller time wins.","rows":{"Fast":["20","!12"],"Winner":["Route 2"]}},{"note":"Switch to distance. The same comparison now selects route 1.","rows":{"Short":["!5","9"],"Winner":["Route 1"]}}]},{"title":"Broadcast one value","frames":[{"note":"Register two callbacks. Each owns one output slot.","rows":{"Feed":["A","B"],"Slots":["0","0"]}},{"note":"Publish 3. The first callback updates slot zero.","rows":{"Feed":["!A","B"],"Slots":["!3","0"]}},{"note":"The second callback receives the same value.","rows":{"Feed":["A","!B"],"Slots":["3","!3"]}},{"note":"Delivery completes. The demo sums the two slots.","rows":{"Slots":["3","3"],"Total":["!6"]}}]},{"title":"Build an independent retry plan","frames":[{"note":"Create the builder with its default.","rows":{"Builder":["!1"],"Product":["none"]}},{"note":"Set the attempt count. No product exists yet.","rows":{"Builder":["!3"],"Product":["none"]}},{"note":"Build validates the count and copies it into a read-only field.","rows":{"Builder":["3"],"Plan A":["!3"]}},{"note":"Reconfigure the builder for a later plan. The earlier value stays fixed.","rows":{"Builder":["!5"],"Plan A":["3"]}}]}])
+#filter{width:100%;max-width:none;font-size:16px;margin:2px 0 7px} @media(max-height:520px){.tools{position:static}}
+</style></head>
+<body>
+<header><a class="brand" href="#topic0" aria-label="Interview Fieldbook home"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#b6a6ff"/><path d="M8 8h6l2 2 2-2h6v15h-6l-2 2-2-2H8zM16 10v15" stroke="#1c1538" stroke-width="2"/></svg>Interview Fieldbook</a><button id="open" aria-haspopup="dialog">☰ Topics</button><a class="external" href="https://neetcode.io/solutions/" target="_blank" rel="noopener noreferrer">NeetCode Solutions ↗</a></header>
+<dialog aria-label="Choose a topic" id="drawer"></dialog>
+<aside><div class="tools"><div class="flex"><b>Topic library</b><button id="close">Close ×</button></div><input type="search" id="search" aria-label="Search topics and code" placeholder="Search topics and code"><select id="filter" aria-label="Filter by section"><option value="">All sections</option></select><div id="matches" role="status"></div></div><a class="mobileLink" href="https://neetcode.io/solutions/" target="_blank" rel="noopener noreferrer">NeetCode Solutions ↗</a><nav aria-label="Study topics"></nav></aside>
+<main><div class="flex"><span id="domain"></span><span id="number"></span></div>
+<h1 tabindex="-1"></h1>
+<div class="modes" aria-label="Study mode" role="group"><button>Quick Recall</button><button>Deep Dive</button><button>Interview</button></div>
+<article></article>
+<details id="checklist"><summary>Interview checklist</summary><ol><li>Clarify the expected output, scale, ordering, duplicates and mutation rules.</li><li>Trace one small input and one case where the obvious shortcut fails.</li><li>Give the baseline cost and identify repeated work.</li><li>State what stays true after each step and why the algorithm terminates.</li><li>Test boundaries, missing results, ties and overflow.</li><li>Explain time, memory and one trade-off. For design questions, name the contract and the next likely change.</li></ol></details>
+<div id="references"></div>
+<a class="mobileLink" href="https://neetcode.io/solutions/" target="_blank" rel="noopener noreferrer">NeetCode Solutions ↗</a>
+</main>
+<div class="pager"><button id="prev">← Previous</button><span id="position"></span><button id="next">Next →</button></div>
+<script>const topics=[{"title":"Growth rates","cue":"Each iteration discards a fixed fraction of the remaining work.","rule":"Count halvings until the input reaches zero. Doubling a positive integer adds exactly one division.","trap":"A logarithmic number of rounds can still do linear work if each round scans its remaining input.","prompt":"You scan n items, then half as many, until one remains. What is the tight bound?","solution":"The work forms a geometric series below 2n. The first scan already costs n, so total work is Θ(n).","lesson":{"title":"Count the bits in 13","frames":[{"note":"Read the binary digits from the right. Each division removes the highlighted digit.","rows":{"Binary":["1","1","0","!1"],"Decimal":[13],"Count":[0]}},{"note":"Divide 13 by two and discard the remainder. One more digit is gone.","rows":{"Binary":["1","1","!0"],"Decimal":[6],"Count":[1]}},{"note":"Divide 6 by two and discard the remainder. One more digit is gone.","rows":{"Binary":["1","!1"],"Decimal":[3],"Count":[2]}},{"note":"Divide 3 by two and discard the remainder. One more digit is gone.","rows":{"Binary":["!1"],"Decimal":[1],"Count":[3]}},{"note":"Divide 1 by two and discard the remainder. Stop at zero. Four divisions mean four bits.","rows":{"Binary":[0],"Decimal":[0],"Count":[4]}}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Analysis","desc":"Count how often the expensive step runs as input grows. A lookup by index takes constant time, a scan takes linear time and halving the remaining range gives logarithmic time. Here each division discards one binary digit of a positive integer.","cost":"O(log(n + 2)) time · O(1) space","code":["static int Bits(int n) {\n    int count = 0;\n    while (n > 0) {\n        n /= 2;\n        count++;\n    }\n    return count;\n}","static int Bits(int n) {\n    int count = 0;\n    while (n > 0) {\n        n /= 2;\n        count++;\n    }\n    return count;\n}"],"test":"Bits(13)==4 && Bits(0)==0","edge":"Bits(1)==1","q":"How many divisions does 16 need?","answer":"Five. The values before division are 16, 8, 4, 2 and 1. For positive n the exact count is floor(log₂ n) + 1.","alias":"Big O notation"},{"title":"Recursion","cue":"A smaller instance has the same shape as the original problem.","rule":"Name the return value, prove the argument shrinks and solve the empty case first.","trap":"The number of calls determines work. The deepest chain of live calls determines stack use.","prompt":"How would you sum a huge array with logarithmic call depth?","solution":"Split the range in half, sum each half and combine. This keeps linear work and logarithmic depth. A loop is simpler for a plain sum.","lesson":{"title":"Unwind Sum([3, 4], 2)","frames":[{"note":"The last term is 4. Pause this call until the first entry is summed.","rows":{"Stack":["!Sum(2)"],"Waiting":["+4"]}},{"note":"The smaller call sets aside 3 and asks for the sum of zero entries.","rows":{"Stack":["Sum(2)","!Sum(1)"],"Waiting":["+4","+3"]}},{"note":"The empty prefix returns zero. No more calls are needed.","rows":{"Stack":["Sum(2)","Sum(1)","!Sum(0)"],"Return":[0]}},{"note":"Resume the inner addition. Zero plus three gives three.","rows":{"Stack":["Sum(2)","!Sum(1)"],"Return":[3]}},{"note":"Resume the outer addition. Three plus four gives seven.","rows":{"Stack":["!Sum(2)"],"Return":[7]}}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Analysis","desc":"Define the result for a smaller input and a base case that stops the calls. To sum the first n entries, remove the last entry and add it back as calls return. Require 0 ≤ n ≤ array length.","cost":"O(n) time · O(n) call stack","code":["static long Sum(int[] a, int n) {\n    if (n == 0) return 0;\n    return Sum(a, n - 1) + a[n - 1];\n}","static long Sum(int[] a, int n) {\n    if (n == 0) return 0;\n    return Sum(a, n - 1) + a[n - 1];\n}"],"test":"Sum(new int[]{3,4},2)==7","edge":"Sum(new int[]{},0)==0","q":"Why can this fail on a million entries?","answer":"Each pending addition holds a stack frame. Accumulate in a loop to use constant extra space.","alias":"Recursion guide"},{"title":"Nested loops","cue":"The inner loop depends on the outer index.","rule":"Write the length of each row and add the lengths. For distinct unordered pairs there are n(n−1)/2 visits.","trap":"Multiplying the maximum trip counts can overestimate work when an inner pointer never resets.","prompt":"Two nested loops share a right pointer that only advances. Is the runtime quadratic?","solution":"If each pointer advances at most n times and each step does constant work, the whole scan is linear.","lesson":{"title":"List pairs for five indices","frames":[{"note":"Fix i = 0 and visit j = 1. Advance j. ","rows":{"Indices":["!0","!1",2,3,4],"Pairs":["!0,1"],"Count":[1]}},{"note":"Fix i = 0 and visit j = 2. Advance j. ","rows":{"Indices":["!0",1,"!2",3,4],"Pairs":["0,1","!0,2"],"Count":[2]}},{"note":"Fix i = 0 and visit j = 3. Advance j. ","rows":{"Indices":["!0",1,2,"!3",4],"Pairs":["0,1","0,2","!0,3"],"Count":[3]}},{"note":"Fix i = 0 and visit j = 4. This row is complete. ","rows":{"Indices":["!0",1,2,3,"!4"],"Pairs":["0,1","0,2","0,3","!0,4"],"Count":[4]}},{"note":"Fix i = 1 and visit j = 2. Advance j. ","rows":{"Indices":[0,"!1","!2",3,4],"Pairs":["0,1","0,2","0,3","0,4","!1,2"],"Count":[5]}},{"note":"Fix i = 1 and visit j = 3. Advance j. ","rows":{"Indices":[0,"!1",2,"!3",4],"Pairs":["0,1","0,2","0,3","0,4","1,2","!1,3"],"Count":[6]}},{"note":"Fix i = 1 and visit j = 4. This row is complete. ","rows":{"Indices":[0,"!1",2,3,"!4"],"Pairs":["0,1","0,2","0,3","0,4","1,2","1,3","!1,4"],"Count":[7]}},{"note":"Fix i = 2 and visit j = 3. Advance j. ","rows":{"Indices":[0,1,"!2","!3",4],"Pairs":["0,1","0,2","0,3","0,4","1,2","1,3","1,4","!2,3"],"Count":[8]}},{"note":"Fix i = 2 and visit j = 4. This row is complete. ","rows":{"Indices":[0,1,"!2",3,"!4"],"Pairs":["0,1","0,2","0,3","0,4","1,2","1,3","1,4","2,3","!2,4"],"Count":[9]}},{"note":"Fix i = 3 and visit j = 4. This row is complete. All ten pairs are counted.","rows":{"Indices":[0,1,2,"!3","!4"],"Pairs":["0,1","0,2","0,3","0,4","1,2","1,3","1,4","2,3","2,4","!3,4"],"Count":[10]}}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Analysis","desc":"Sum the inner trip counts. To count unordered pairs of indices, start j just after i. This skips self-pairs and visits each pair once, even when the values match.","cost":"Θ(n²) time · O(1) space","code":["static long Pairs(int n) {\n    long count = 0;\n    for (int i = 0; i \u003c n; i++)\n        for (int j = i + 1; j \u003c n; j++)\n            count++;\n    return count;\n}","static long Pairs(int n) {\n    long count = 0;\n    for (int i = 0; i \u003c n; i++)\n        for (int j = i + 1; j \u003c n; j++)\n            count++;\n    return count;\n}"],"test":"Pairs(5)==10","edge":"Pairs(1)==0","q":"Can you count pairs in constant time?","answer":"Yes. The row lengths sum to n(n − 1)/2. Cast n to long before multiplying. If you must output every pair, the output itself takes quadratic time.","alias":"Nested loop complexity"},{"title":"Frequency maps","cue":"Repeated membership, counts or complement lookups dominate a scan.","rule":"Maintain one count per distinct key. Query before inserting when the same position must never match itself.","trap":"A missing key and a stored count of zero may need different treatment. Use a presence check if that distinction matters.","prompt":"How would you count pairs of indices whose values sum to 6 in [3,3,3]?","solution":"For each 3 add the number of earlier threes, then insert it. The contributions are 0, 1 and 2, yielding three pairs.","lesson":{"title":"Count occurrences of 2","frames":[{"note":"Create a counter for 2.","rows":{"Input":["!2",2,3],"Map":["!2 → 1"]}},{"note":"Update the existing key 2.","rows":{"Input":[2,"!2",3],"Map":["!2 → 2"]}},{"note":"Create a counter for 3.","rows":{"Input":[2,2,"!3"],"Map":["2 → 2","!3 → 1"]}},{"note":"Look up 2 directly. Its final count is two.","rows":{"Map":["!2 → 2","3 → 1"],"Result":[2]}}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Data structures","desc":"Use a frequency map when you need counts by key. Each update extends the count for the processed prefix. Keeping every key lets you answer later queries without rescanning.","cost":"Expected O(n) time · O(u) space for u unique keys","code":["static int Frequency(int[] a, int key) {\n    var counts = new Dictionary\u003cint,int>();\n    foreach (int x in a)\n        counts[x] = counts.GetValueOrDefault(x) + 1;\n    return counts.GetValueOrDefault(key);\n}","static int Frequency(int[] a, int key) {\n    var counts = new HashMap\u003cInteger,Integer>();\n    for (int x : a)\n        counts.merge(x, 1, Integer::sum);\n    return counts.getOrDefault(key, 0);\n}"],"test":"Frequency(new int[]{2,2,3},2)==2","edge":"Frequency(new int[]{},8)==0","q":"What if you only need one known key?","answer":"Use one counter and compare each value to the key. A map pays off for many keys. For repeated queries, build it once outside the query method.","alias":"HashMap crash course"},{"title":"Binary search trees","cue":"Keys are ordered across entire left and right subtrees.","rule":"Compare at the root and discard one subtree per step. Express cost in height before assuming balance.","trap":"Checking only parent and child keys can miss an invalid descendant.","prompt":"Root 8 has left child 4 with right child 10. Is this a valid BST?","solution":"No. The 10 violates the upper bound inherited from 8. Pass lower and upper bounds down the tree.","lesson":{"title":"Find 6 in a search tree","frames":[{"note":"Six is smaller than eight. Descend left.","rows":{"Target":[6],"Path":["!8"]},"graph":["tree",8]},{"note":"Six exceeds four. Take the right branch.","rows":{"Target":[6],"Path":[8,"!4"]},"graph":["tree",4]},{"note":"The key matches. Return true.","rows":{"Target":[6],"Path":[8,4,"!6"]},"graph":["tree",6]}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Data structures","desc":"A binary search tree keeps smaller keys on the left and larger keys on the right. Each comparison rules out one subtree. An ordinary binary tree lacks this ordering and may require a complete traversal.","cost":"O(h) time · O(1) extra space · height h can reach n","code":["public class Node {\n    public int key;\n    public Node left, right;\n    public Node(int k) { key = k; }\n}\nstatic bool Find(Node root, int x) {\n    while (root != null) {\n        if (root.key == x) return true;\n        root = x \u003c root.key ? root.left : root.right;\n    }\n    return false;\n}","static class Node {\n    public int key;\n    public Node left, right;\n    public Node(int k) { key = k; }\n}\nstatic boolean Find(Node root, int x) {\n    while (root != null) {\n        if (root.key == x) return true;\n        root = x \u003c root.key ? root.left : root.right;\n    }\n    return false;\n}"],"test":"Find(new Node(4),4) && !Find(null,1)","edge":"!Find(new Node(1),2)","q":"Which insertion order can make search linear?","answer":"Ascending distinct keys in a plain BST form a chain of right children. A balanced tree keeps height logarithmic.","alias":"Tree crash course"},{"title":"Min-heaps","cue":"The smallest item is removed repeatedly and new items arrive between removals.","rule":"Keep the minimum at the root. For optimal rope merging, combine the two shortest lengths and reinsert their sum.","trap":"Heap iteration gives no guarantee of sorted order. Repeated extraction sorts but consumes the heap.","prompt":"Why does joining the smallest ropes first minimize cost?","solution":"Total cost weights each length by its depth in the merge tree. Place the two smallest at a deepest sibling pair by swapping without increasing cost. Contract that pair and repeat.","lesson":{"title":"Merge three ropes","frames":[{"note":"Place each length in a min-heap. The smallest sits at the root.","rows":{"Total":[0]},"graph":["heap",2,2,3,4]},{"note":"Remove 2 and 3. Pay 5 and insert the joined rope.","rows":{"Merged":["2 + 3","!5"],"Total":[5]},"graph":["heap",4,4,5]},{"note":"Combine 4 and 5 for another 9. Only one rope remains.","rows":{"Merged":["4 + 5","!9"],"Total":[14]},"graph":["heap",9,9]}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Data structures","desc":"Use a min-heap to repeatedly take the cheapest item. To minimize total cost when joining nonnegative rope lengths, merge the two shortest and reinsert their sum. Shorter ropes can safely participate in more merges because each merge charges their length again.","cost":"O(n log n) time · O(n) space","code":["static long Join(int[] a) {\n    var q = new PriorityQueue\u003clong,long>();\n    foreach (int x in a) q.Enqueue(x, x);\n    long total = 0;\n    while (q.Count > 1) {\n        long s = q.Dequeue() + q.Dequeue();\n        total += s;\n        q.Enqueue(s, s);\n    }\n    return total;\n}","static long Join(int[] a) {\n    var q = new PriorityQueue\u003cLong>();\n    for (int x : a) q.add((long)x);\n    long total = 0;\n    while (q.size() > 1) {\n        long s = q.remove() + q.remove();\n        total += s;\n        q.add(s);\n    }\n    return total;\n}"],"test":"Join(new int[]{2,3,4})==14","edge":"Join(new int[]{2})==0","q":"Trace lengths 2, 3 and 4.","answer":"Merge 2 and 3 for 5, then 4 and 5 for 9. Total cost is 14. Starting with 3 and 4 costs 16.","alias":"Heap crash course"},{"title":"Breadth-first search","cue":"You need the fewest edges in an unweighted graph.","rule":"Enqueue the source at distance zero. Assign each neighbor a distance when first enqueued.","trap":"Marking only on removal can queue the same vertex many times. Unequal costs also invalidate the fewest-hops assumption.","prompt":"How would you compute distance to the nearest hospital for every vertex in an undirected road network with equal travel times?","solution":"Seed one queue with all hospitals at distance zero. The earliest wave to reach each vertex gives its nearest distance. Unreachable vertices keep the sentinel.","lesson":{"title":"Fewest hops from 0 to 3","frames":[{"note":"Start at vertex 0 with distance zero.","rows":{"Queue":[0],"Distance":["!0","–","–","–"]},"graph":["graph",0]},{"note":"Visit 0. Mark both neighbors before adding them to the queue.","rows":{"Queue":[1,2],"Distance":["!0",1,1,"–"]},"graph":["graph",0]},{"note":"Visit 1. Its neighbor 3 is two hops from the start.","rows":{"Queue":[2,3],"Distance":[0,"!1",1,2]},"graph":["graph",1]},{"note":"Visit 2. Vertex 3 already has a distance, so skip it.","rows":{"Queue":[3],"Distance":[0,1,"!1",2]},"graph":["graph",2]},{"note":"Dequeue the target. The shortest distance is two.","rows":{"Queue":[],"Distance":[0,1,1,"!2"]},"graph":["graph",3]}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Data structures","desc":"Breadth-first search visits vertices in distance order on an unweighted graph. Mark each vertex when queued so two parents cannot enqueue it twice. Here g[v] lists the outgoing neighbors of vertex v.","cost":"O(V + E) time · O(V) extra space","code":["static int Distance(int[][] g, int s, int t) {\n    int[] d = new int[g.Length];\n    Array.Fill(d, -1);\n    var q = new Queue\u003cint>();\n    d[s] = 0;\n    q.Enqueue(s);\n    while (q.Count > 0) {\n        int v = q.Dequeue();\n        if (v == t) return d[v];\n        foreach (int w in g[v]) {\n            if (d[w] != -1) continue;\n            d[w] = d[v] + 1;\n            q.Enqueue(w);\n        }\n    }\n    return -1;\n}","static int Distance(int[][] g, int s, int t) {\n    int[] d = new int[g.length];\n    Arrays.fill(d, -1);\n    var q = new ArrayDeque\u003cInteger>();\n    d[s] = 0;\n    q.add(s);\n    while (q.size() > 0) {\n        int v = q.remove();\n        if (v == t) return d[v];\n        for (int w : g[v]) {\n            if (d[w] != -1) continue;\n            d[w] = d[v] + 1;\n            q.add(w);\n        }\n    }\n    return -1;\n}"],"test":"Distance(new int[][]{new int[]{1},new int[]{}},0,1)==1","edge":"Distance(new int[][]{new int[]{},new int[]{}},0,1)==-1","q":"What changes with nonnegative, unequal edge costs?","answer":"Use Dijkstra’s algorithm with a min-heap. A later route can improve a tentative distance, so first discovery does not finalize it.","alias":"Graph crash course"},{"title":"Graph representations","cue":"Decide whether edge tests or neighbor scans dominate the workload.","rule":"Use adjacency lists for sparse traversals, a matrix for frequent edge tests and an edge list for edge-oriented algorithms.","trap":"A Boolean matrix collapses parallel edges. An edge list alone can hide isolated vertices.","prompt":"You have 100,000 vertices and 150,000 edges. How should you store them for BFS?","solution":"Use adjacency lists. A matrix requires ten billion cells, while lists need one bucket per vertex plus one or two entries per edge.","lesson":{"title":"Build a directed adjacency matrix","frames":[{"note":"Rows are sources and columns are destinations, numbered 0 to 2. Start with no edges.","rows":{"From 0":[0,0,0],"From 1":[0,0,0],"From 2":[0,0,0]}},{"note":"Add 0 → 1. Set only row 0, column 1 to one. The reverse edge stays absent.","rows":{"From 0":[0,"!1",0],"From 1":[0,0,0],"From 2":[0,0,0]}},{"note":"Add 0 → 2. Set only row 0, column 2 to one. The reverse edge stays absent.","rows":{"From 0":[0,1,"!1"],"From 1":[0,0,0],"From 2":[0,0,0]}},{"note":"Add 2 → 1. Set only row 2, column 1 to one. The reverse edge stays absent.","rows":{"From 0":[0,1,1],"From 1":[0,0,0],"From 2":[0,"!1",0]}}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Data structures","desc":"An edge list is convenient for scanning all links. An adjacency list makes neighbor traversal efficient. A matrix gives constant-time edge tests at a cost of V² cells. This converter uses an edge list of zero-based pairs and collapses duplicate directed edges.","cost":"O(V² + E) time · O(V²) output","code":["static bool[][] Matrix(int n, int[][] edges) {\n    bool[][] g = new bool[n][];\n    for (int i = 0; i \u003c n; i++)\n        g[i] = new bool[n];\n    foreach (int[] e in edges)\n        g[e[0]][e[1]] = true;\n    return g;\n}","static boolean[][] Matrix(int n, int[][] edges) {\n    boolean[][] g = new boolean[n][];\n    for (int i = 0; i \u003c n; i++)\n        g[i] = new boolean[n];\n    for (int[] e : edges)\n        g[e[0]][e[1]] = true;\n    return g;\n}"],"test":"Matrix(2,new int[][]{new int[]{0,1}})[0][1]","edge":"!Matrix(2,new int[][]{new int[]{0,1}})[1][0]","q":"How do you represent undirected edges and isolated vertices?","answer":"Set both symmetric cells for each pair. Keep n explicit so vertices with no incident edges still receive a row.","alias":"Graph input types"},{"title":"Queues and deduplication","cue":"Work must stay in arrival order while duplicate pending requests are suppressed.","rule":"Use a FIFO queue for scheduling and a set for admission. Decide when an ID becomes eligible again.","trap":"A set of every ID ever seen grows indefinitely and can block legitimate retries.","prompt":"What if two workers submit the same job at once?","solution":"Make admission and enqueue one synchronized operation. If enqueue fails, roll back membership. Decide whether in-flight jobs remain protected until completion.","lesson":{"title":"Schedule printer jobs","frames":[{"note":"Admit job 7 at the back of the queue.","rows":{"Input":["!7",7,3],"Seen":[7],"Queue":[7]}},{"note":"Job 7 is pending. Ignore the duplicate.","rows":{"Input":[7,"!7",3],"Seen":[7],"Queue":[7]}},{"note":"Admit job 3 at the back of the queue.","rows":{"Input":[7,7,"!3"],"Seen":[7,3],"Queue":[7,3]}},{"note":"Take the oldest job from the front. Job 3 is still waiting.","rows":{"Printing":[7],"Queue":[3]}}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Data structures","desc":"A printer queue processes jobs in arrival order. A set tracks pending IDs so duplicate submissions are ignored. Queue order answers who goes next, while membership answers whether to admit a job. This example receives a batch before printing.","cost":"Expected O(n) time · O(u) space","code":["static int FirstJob(int[] ids) {\n    var seen = new HashSet\u003cint>();\n    var jobs = new Queue\u003cint>();\n    foreach (int id in ids)\n        if (seen.Add(id)) jobs.Enqueue(id);\n    return jobs.Count == 0 ? -1 : jobs.Dequeue();\n}","static int FirstJob(int[] ids) {\n    var seen = new HashSet\u003cInteger>();\n    var jobs = new ArrayDeque\u003cInteger>();\n    for (int id : ids)\n        if (seen.add(id)) jobs.add(id);\n    return jobs.size() == 0 ? -1 : jobs.remove();\n}"],"test":"FirstJob(new int[]{7,7,3})==7","edge":"FirstJob(new int[]{})==-1","q":"How would you allow resubmission after printing?","answer":"Keep both structures alive between calls. Remove an ID from the set when the job finishes. Reserve −1 for an empty queue or use an optional result.","alias":"Data structures in the real world"},{"title":"Choosing a sort","cue":"You need stable ordering, little extra memory or good performance on nearly sorted data.","rule":"Insertion sort shifts larger entries right. Its work is proportional to input length plus the number of inversions.","trap":"A stable sort preserves ties only when comparison treats tied keys as equal. Shifting on equality breaks that promise.","prompt":"How would you sort records by department and then by name using two stable sorts?","solution":"Sort by name first, then by department. The final pass groups departments while retaining name order inside each group.","lesson":{"title":"Insertion sort in place","frames":[{"note":"The first item is already a sorted prefix.","rows":{"Array":["!3",1,2]}},{"note":"Hold 1 aside. Shift 3 right to make a gap.","rows":{"Array":["!_",3,2],"Held":[1]}},{"note":"Insert 1 in the gap. The first 2 values are sorted.","rows":{"Array":["!1",3,2],"Prefix":[1,3]}},{"note":"Hold 2 aside. Shift 3 right to make a gap.","rows":{"Array":[1,"!_",3],"Held":[2]}},{"note":"Insert 2 in the gap. The first 3 values are sorted.","rows":{"Array":[1,"!2",3],"Prefix":[1,2,3]}}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Algorithm patterns","desc":"Insertion sort grows a sorted prefix by shifting larger values right. It works well on nearly sorted data. For large inputs, merge sort guarantees O(n log n) time with a buffer, heapsort uses constant auxiliary space, and randomized quicksort averages O(n log n) with a quadratic worst case.","cost":"O(n) best · O(n²) worst · O(1) space","code":["static int[] Sort(int[] a) {\n    for (int i = 1; i \u003c a.Length; i++) {\n        int x = a[i], j = i;\n        while (j > 0 && a[j - 1] > x) {\n            a[j] = a[j - 1];\n            j--;\n        }\n        a[j] = x;\n    }\n    return a;\n}","static int[] Sort(int[] a) {\n    for (int i = 1; i \u003c a.length; i++) {\n        int x = a[i], j = i;\n        while (j > 0 && a[j - 1] > x) {\n            a[j] = a[j - 1];\n            j--;\n        }\n        a[j] = x;\n    }\n    return a;\n}"],"test":"Sort(new int[]{3,1,2})[1]==2","edge":"Sort(new int[]{2,2,1})[0]==1","q":"What makes this in-place sort stable?","answer":"It shifts only strictly larger keys. Equal keys retain their input order. Changing > to ≥ would move later ties ahead of earlier ones.","alias":"Sorting algorithms"},{"title":"Exact binary search","cue":"A sorted search space lets you eliminate half the candidates after one comparison.","rule":"Keep all possible matches in [lo, hi). On a low midpoint set lo to mid + 1. On a high midpoint set hi to mid.","trap":"Mixing inclusive and exclusive endpoints can leave a one-element interval stuck.","prompt":"Trace a search for 3 in [1,4]. Why does the loop end?","solution":"Index 1 holds 4, so hi becomes 1. Index 0 holds 1, so lo becomes 1. The interval is empty and the answer is −1.","lesson":{"title":"Search for 6","frames":[{"note":"Inspect index 1 in [0, 3). 4 is too small. Move lo to 2.","rows":{"Index":[0,1,2],"Values":[1,"!4",6],"Target":[6]}},{"note":"Inspect index 2 in [2, 3). Found 6. Return index 2.","rows":{"Index":[0,1,2],"Values":["·","·","!6"],"Target":[6]}}]},"refs":[["Dijkstra · Indexing","https://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD831.html"],["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Algorithm patterns","desc":"Search an ascending array within a half-open interval [lo, hi). Every possible match stays in that range. Discard the midpoint after a failed comparison so even a one-element interval shrinks.","cost":"O(log n) time · O(1) space","code":["static int Search(int[] a, int x) {\n    int lo = 0, hi = a.Length;\n    while (lo \u003c hi) {\n        int m = lo + (hi - lo) / 2;\n        if (a[m] == x) return m;\n        if (a[m] \u003c x) lo = m + 1;\n        else hi = m;\n    }\n    return -1;\n}","static int Search(int[] a, int x) {\n    int lo = 0, hi = a.length;\n    while (lo \u003c hi) {\n        int m = lo + (hi - lo) / 2;\n        if (a[m] == x) return m;\n        if (a[m] \u003c x) lo = m + 1;\n        else hi = m;\n    }\n    return -1;\n}"],"test":"Search(new int[]{1,4,6},6)==2 && Search(new int[]{},1)==-1","edge":"Search(new int[]{4},5)==-1","q":"Why subtract before adding?","answer":"For nonnegative indices, hi − lo fits in an int. Adding lo and hi directly can overflow before division.","alias":"Binary search"},{"title":"Boundary search","cue":"You need the first feasible value or the start of a run of duplicates.","rule":"Before lo every candidate fails. At or beyond hi every in-range candidate succeeds. Keep a successful midpoint as hi.","trap":"Returning on equality loses earlier matches. A boundary equal to n is a valid answer but an invalid array index.","prompt":"How would you minimize shipping capacity subject to a deadline?","solution":"For positive weights, search from the heaviest item to the total weight. Greedily fill days in order. A capacity that works stays feasible at every larger value.","lesson":{"title":"Find the first 3","frames":[{"note":"Inspect index 2 in [0, 4). Keep this match as a candidate and search earlier indices.","rows":{"Index":[0,1,2,3],"Values":[1,3,"!3",5],"Target":[3]}},{"note":"Inspect index 1 in [0, 2). Keep this match as a candidate and search earlier indices.","rows":{"Index":[0,1,2,3],"Values":[1,"!3","·","·"],"Target":[3]}},{"note":"Inspect index 0 in [0, 1). 1 is too small. Move lo to 1.","rows":{"Index":[0,1,2,3],"Values":["!1","·","·","·"],"Target":[3]}},{"note":"The boundaries meet at index 1. This is the earliest match.","rows":{"Values":[1,"!3",3,5],"Result":[1]}}]},"refs":[["Dijkstra · Indexing","https://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD831.html"],["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Algorithm patterns","desc":"Lower bound finds the first value ≥ x in ascending order. Everything before lo is too small and everything at or beyond hi qualifies. This same boundary search works for any predicate that changes from false to true once.","cost":"O(log n) time · O(1) space","code":["static int Lower(int[] a, int x) {\n    int lo = 0, hi = a.Length;\n    while (lo \u003c hi) {\n        int m = lo + (hi - lo) / 2;\n        if (a[m] \u003c x) lo = m + 1;\n        else hi = m;\n    }\n    return lo;\n}","static int Lower(int[] a, int x) {\n    int lo = 0, hi = a.length;\n    while (lo \u003c hi) {\n        int m = lo + (hi - lo) / 2;\n        if (a[m] \u003c x) lo = m + 1;\n        else hi = m;\n    }\n    return lo;\n}"],"test":"Lower(new int[]{1,3,3,5},3)==1","edge":"Lower(new int[]{1,2},3)==2","q":"How many 3s are in [1, 3, 3, 5]?","answer":"Lower bound is 1. Change the comparison to ≤ to get upper bound 3. Subtract the indices to get 2. Either bound can equal the array length.","alias":"Binary search variations"},{"title":"Sliding window","cue":"A contiguous range changes one item at a time and invalid starts can be discarded permanently.","rule":"Expand right, update state, shrink until valid, then measure the longest valid window. For a shortest valid range, measure while shrinking.","trap":"Negative values can rescue an over-budget sum. A discarded left boundary may become useful again.","prompt":"How would you count subarrays with exactly k distinct values for positive k?","solution":"Count windows with at most k distinct values and subtract those with at most k−1. For each right endpoint, a valid window contributes right − left + 1 starts.","lesson":{"title":"Keep the sum at most 6","frames":[{"note":"Indices 0 through 0 fit. Compare length 1 with the best so far.","rows":{"Window":["!2",1,4,1,1],"Sum":[2],"Best":[1]}},{"note":"Indices 0 through 1 fit. Compare length 2 with the best so far.","rows":{"Window":["!2","!1",4,1,1],"Sum":[3],"Best":[2]}},{"note":"Adding 4 exceeds the budget. Remove the leftmost value.","rows":{"Window":["!2","!1","!4",1,1],"Sum":[7],"Best":[2]}},{"note":"Indices 1 through 2 fit. Compare length 2 with the best so far.","rows":{"Window":[2,"!1","!4",1,1],"Sum":[5],"Best":[2]}},{"note":"Indices 1 through 3 fit. Compare length 3 with the best so far.","rows":{"Window":[2,"!1","!4","!1",1],"Sum":[6],"Best":[3]}},{"note":"Adding 1 exceeds the budget. Remove the leftmost value.","rows":{"Window":[2,"!1","!4","!1","!1"],"Sum":[7],"Best":[3]}},{"note":"Indices 2 through 4 fit. Compare length 3 with the best so far. The longest length is three.","rows":{"Window":[2,1,"!4","!1","!1"],"Sum":[6],"Best":[3]}}]},"refs":[["USACO · Two pointers","https://usaco.guide/silver/two-pointers"]],"group":"Algorithm patterns","desc":"Find the longest contiguous stretch of nonnegative values whose sum fits a nonnegative budget. Expand right, then drop leftmost entries until valid. Nonnegativity guarantees that a discarded start will never become useful later.","cost":"O(n) time · O(1) space","code":["static int Longest(int[] a, long budget) {\n    long sum = 0;\n    int left = 0, best = 0;\n    for (int r = 0; r \u003c a.Length; r++) {\n        sum += a[r];\n        while (sum > budget) sum -= a[left++];\n        best = Math.Max(best, r - left + 1);\n    }\n    return best;\n}","static int Longest(int[] a, long budget) {\n    long sum = 0;\n    int left = 0, best = 0;\n    for (int r = 0; r \u003c a.length; r++) {\n        sum += a[r];\n        while (sum > budget) sum -= a[left++];\n        best = Math.max(best, r - left + 1);\n    }\n    return best;\n}"],"test":"Longest(new int[]{2,1,4,1,1},6)==3","edge":"Longest(new int[]{0,0,1},0)==2","q":"Why does [5, −3] break the rule for budget 2?","answer":"The loop discards 5 immediately. Adding −3 later would have made the full length of two valid. For a fixed width, remove exactly one outgoing value per step instead.","alias":"Sliding window"},{"title":"Monotonic stacks","cue":"Each position needs its next strictly greater neighbor.","rule":"Keep unresolved indices in nonincreasing value order. Pop smaller entries and compute distances from their indices.","trap":"Popping equal values answers greater-or-equal instead of strictly greater.","prompt":"What changes for the previous strictly smaller value?","solution":"Scan left to right. Pop values greater than or equal to the current one. The remaining top is the nearest smaller predecessor. Then push the current index.","lesson":{"title":"Wait for a strictly larger value","frames":[{"note":"Push index 0. The stack top is on the right.","rows":{"Values":["!4",4,6],"Stack":[0],"Waits":[0,0,0]}},{"note":"Equal values do not resolve each other. Push index 1.","rows":{"Values":[4,"!4",6],"Stack":[0,1],"Waits":[0,0,0]}},{"note":"Pop index 1. The next larger value is 1 positions away.","rows":{"Values":[4,4,"!6"],"Stack":[0],"Waits":[0,"!1",0]}},{"note":"Pop index 0. The next larger value is 2 positions away.","rows":{"Values":[4,4,"!6"],"Stack":[],"Waits":["!2",1,0]}},{"note":"Push index 2. No entries follow it, so its wait stays zero.","rows":{"Values":[4,4,"!6"],"Stack":[2],"Waits":[2,1,0]}}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Algorithm patterns","desc":"Find the distance to the next strictly larger value. Keep unresolved indices in nonincreasing value order. A new larger value resolves every smaller entry on top. Unresolved positions retain zero.","cost":"O(n) time · O(n) space","code":["static int[] Waits(int[] a) {\n    int[] ans = new int[a.Length];\n    var s = new Stack\u003cint>();\n    for (int i = 0; i \u003c a.Length; i++) {\n        while (s.Count > 0 && a[s.Peek()] \u003c a[i]) {\n            int j = s.Pop();\n            ans[j] = i - j;\n        }\n        s.Push(i);\n    }\n    return ans;\n}","static int[] Waits(int[] a) {\n    int[] ans = new int[a.length];\n    var s = new ArrayDeque\u003cInteger>();\n    for (int i = 0; i \u003c a.length; i++) {\n        while (s.size() > 0 && a[s.peek()] \u003c a[i]) {\n            int j = s.pop();\n            ans[j] = i - j;\n        }\n        s.push(i);\n    }\n    return ans;\n}"],"test":"Waits(new int[]{4,4,6})[0]==2","edge":"Waits(new int[]{2,2})[0]==0","q":"Why is the inner loop linear across the scan?","answer":"Each index enters once and leaves at most once. Equal values stay pending, so [4, 4, 6] gives [2, 1, 0].","alias":"Monotonic stack"},{"title":"Top K","cue":"A stream is too large to keep, but you only need the largest k entries.","rule":"Keep a min-heap of size k. After the first k entries, its root is the admission threshold.","trap":"Clarify whether duplicates count separately. A heap of k occurrences can contain fewer than k distinct values.","prompt":"How would you find the kth largest value in a mutable array when you only need one query?","solution":"Randomized quickselect partitions around a pivot and follows one side. It has expected linear time, quadratic worst case and rearranges input.","lesson":{"title":"Second largest with duplicates","frames":[{"note":"Insert the first 9. Capacity is two.","rows":{"Input":["!9",9,2],"Size":[1]},"graph":["heap",9,9]},{"note":"Keep the second 9 as a separate entry.","rows":{"Input":[9,"!9",2],"Size":[2]},"graph":["heap",9,9,9]},{"note":"Insert 2. It rises to the root and the heap exceeds capacity.","rows":{"Input":[9,9,"!2"],"Size":[3]},"graph":["heap",2,2,9,9]},{"note":"Evict 2. The remaining root, 9, is the second largest.","rows":{"Input":[9,9,"!2"],"Size":[2]},"graph":["heap",9,9,9]}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Algorithm patterns","desc":"For the kth largest value, retain the largest k entries seen so far in a min-heap. The root is the smallest retained entry. Evicting it after overflow restores the invariant. Require 1 ≤ k ≤ n and count duplicates separately.","cost":"O(n log(k + 1)) time · O(k) space","code":["static int Kth(int[] a, int k) {\n    var q = new PriorityQueue\u003cint,int>();\n    foreach (int x in a) {\n        q.Enqueue(x, x);\n        if (q.Count > k) q.Dequeue();\n    }\n    return q.Peek();\n}","static int Kth(int[] a, int k) {\n    var q = new PriorityQueue\u003cInteger>();\n    for (int x : a) {\n        q.add(x);\n        if (q.size() > k) q.remove();\n    }\n    return q.element();\n}"],"test":"Kth(new int[]{9,9,2},2)==9","edge":"Kth(new int[]{-2,-5},1)==-2","q":"When k is 1, what can replace the heap?","answer":"Keep a running maximum. For the kth smallest, reverse the heap ordering and retain the smallest k.","alias":"Top K pattern"},{"title":"Backtracking","cue":"You must enumerate choices or find one combination under constraints.","rule":"Represent a state by the next index and the remaining target. Try each legal branch and undo mutable state on return.","trap":"Removing a branch requires proof that no completion can work. A negative remainder alone is insufficient with mixed signs.","prompt":"How would you return all subsets rather than one Boolean?","solution":"Carry a path, append before recursion and remove after. Save a copy at each leaf. Materializing every subset takes Θ(n·2ⁿ) time for distinct items.","lesson":{"title":"Make 3 from [5, −2]","frames":[{"note":"Start with target 3. Try skipping 5.","rows":{"Need":[3],"Branches":["Left skip","Right take"]},"graph":["choice",0]},{"note":"Skip 5. Try skipping −2 as well.","rows":{"Need":[3],"Branches":["Left skip","Right take"]},"graph":["choice",1]},{"note":"No values remain. Target 3 is unmet. Back up.","rows":{"Need":[3],"Branches":["Left skip","Right take"]},"graph":["choice",3]},{"note":"Take −2 instead. This leaves 5 unmet. Both branches failed.","rows":{"Need":[5],"Branches":["Left skip","Right take"]},"graph":["choice",4]},{"note":"Return to the root and take 5. We now need −2.","rows":{"Need":[-2],"Branches":["Left skip","Right take"]},"graph":["choice",2]},{"note":"Skipping −2 fails. Return to the previous choice.","rows":{"Need":[-2],"Branches":["Left skip","Right take"]},"graph":["choice",5]},{"note":"Take −2. The remaining target reaches zero, so return true.","rows":{"Need":[0],"Branches":["Left skip","Right take"]},"graph":["choice",6]}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Algorithm patterns","desc":"Decide whether a subset sums to a target. At index i try skipping or taking the value. Both branches advance i so no index is reused. Passing the remaining target by value restores state automatically. Start with i = 0.","cost":"O(2ⁿ) worst time · O(n) stack","code":["static bool Subset(int[] a, int i, long need) {\n    if (need == 0) return true;\n    if (i == a.Length) return false;\n    return Subset(a, i + 1, need)\n        || Subset(a, i + 1, need - a[i]);\n}","static boolean Subset(int[] a, int i, long need) {\n    if (need == 0) return true;\n    if (i == a.length) return false;\n    return Subset(a, i + 1, need)\n        || Subset(a, i + 1, need - a[i]);\n}"],"test":"Subset(new int[]{5,-2},0,3)","edge":"!Subset(new int[]{1,2},0,4)","q":"Can a negative remaining target be pruned?","answer":"Only when all remaining entries are nonnegative. Taking 5 for target 3 leaves −2, which a later −2 can satisfy. Memoize (i, need) if states repeat.","alias":"Backtracking patterns"},{"title":"Two pointers","cue":"A sorted pair must reach a target sum.","rule":"If the sum is low, retire the smaller endpoint. If high, retire the larger. Each move eliminates every pair using that endpoint within the remaining range.","trap":"Sorting in place can erase original indices. Two positions must be distinct even if their values match.","prompt":"Can you count distinct value pairs without double-counting duplicates?","solution":"On a match, count once and skip both runs of equal endpoint values. Stop when the pointers meet or cross.","lesson":{"title":"Find two values totaling 10","frames":[{"note":"The sum is too large. Even 1 cannot pair with 11. Move right inward.","rows":{"Sorted":["!1",3,7,"!11"],"Sum":[12],"Target":[10]}},{"note":"The sum is too small. Drop 1 and move left inward.","rows":{"Sorted":["!1",3,"!7",11],"Sum":[8],"Target":[10]}},{"note":"Three plus seven reaches ten. Return true.","rows":{"Sorted":[1,"!3","!7",11],"Sum":[10],"Target":[10]}}]},"refs":[["USACO · Two pointers","https://usaco.guide/silver/two-pointers"]],"group":"Algorithm patterns","desc":"Two pointers exploit sorted order. To find a pair with a target sum, compare the two endpoints. If the sum is too small, even the largest partner fails for the left value. If too large, even the smallest partner fails for the right value.","cost":"O(n) time · O(1) space on sorted input","code":["static bool PairSum(int[] a, long target) {\n    int l = 0, r = a.Length - 1;\n    while (l \u003c r) {\n        long s = (long)a[l] + a[r];\n        if (s == target) return true;\n        if (s \u003c target) l++;\n        else r--;\n    }\n    return false;\n}","static boolean PairSum(int[] a, long target) {\n    int l = 0, r = a.length - 1;\n    while (l \u003c r) {\n        long s = (long)a[l] + a[r];\n        if (s == target) return true;\n        if (s \u003c target) l++;\n        else r--;\n    }\n    return false;\n}"],"test":"PairSum(new int[]{1,3,7,9},10) && !PairSum(new int[]{5},10)","edge":"!PairSum(new int[]{1,2},4)","q":"What if the input is unsorted and indices matter?","answer":"Scan with a map from value to earlier index. Look for the complement before inserting the current value to prevent using one position twice.","alias":"Patterns explained"},{"title":"Prefix sums","cue":"An unchanged array receives many range queries.","rule":"Store a leading zero. For [l, r), subtract prefix[l] from prefix[r]. Negative values are safe.","trap":"A point update invalidates every later prefix. Frequent updates favor a Fenwick tree.","prompt":"How can you count subarrays with a given sum when values may be negative?","solution":"Seed a frequency map with one zero prefix. At each running total s, add the count of s − target, then record s. This counts only earlier boundaries.","lesson":{"title":"Answer a range sum in constant time","frames":[{"note":"Start with zero for the empty prefix.","rows":{"Values":[4,-1,7],"Prefix":[0]}},{"note":"Add 4 to 0 to obtain the next prefix total.","rows":{"Values":["!4",-1,7],"Prefix":[0,"!4"]}},{"note":"Add -1 to 4 to obtain the next prefix total.","rows":{"Values":[4,"!-1",7],"Prefix":[0,4,"!3"]}},{"note":"Add 7 to 3 to obtain the next prefix total.","rows":{"Values":[4,-1,"!7"],"Prefix":[0,4,3,"!10"]}},{"note":"For [1, 3), subtract the first entry’s contribution. 10 − 4 = 6.","rows":{"Values":[4,"!-1","!7"],"Prefix":[0,"!4",3,"!10"],"Result":[6]}}]},"refs":[["USACO · Prefix sums","https://usaco.guide/silver/prefix-sums"]],"group":"Algorithm patterns","desc":"Match the clue to a technique. Sorted pair → two pointers. Contiguous range → window or prefix sums. Next greater → monotonic stack. Repeated best item → heap. Fewest hops → BFS. Enumerate choices → backtracking. Overlapping states → dynamic programming. Here prefix sums answer repeated range queries.","cost":"O(n) build time and space · O(1) per query","code":["static long[] Prefix(int[] a) {\n    long[] p = new long[a.Length + 1];\n    for (int i = 0; i \u003c a.Length; i++)\n        p[i + 1] = p[i] + a[i];\n    return p;\n}","static long[] Prefix(int[] a) {\n    long[] p = new long[a.length + 1];\n    for (int i = 0; i \u003c a.length; i++)\n        p[i + 1] = p[i] + a[i];\n    return p;\n}"],"test":"Prefix(new int[]{4,-1,7})[3]==10","edge":"Prefix(new int[]{})[0]==0","q":"How do you sum indices [1, 3) of [4, −1, 7]?","answer":"The prefix table is [0, 4, 3, 10]. Subtract p[1] from p[3] to get 6. The initial zero also handles ranges starting at index 0.","alias":"Coding patterns list"},{"title":"Loop invariants","cue":"You need to prove an in-place transformation is safe.","rule":"State what the processed prefix contains before each iteration. For stable compaction, write never overtakes read.","trap":"Swapping with the last element can destroy order. A second pass may be needed to clear stale entries.","prompt":"Prove that moving zeros preserves every nonzero value in order.","solution":"Initially the written prefix is empty. Each nonzero appends exactly once, and a zero leaves it unchanged. Writes never touch future input. Fill the remaining suffix with zeros.","lesson":{"title":"Move zeros while preserving order","frames":[{"note":"Skip zero. Keep write at 0.","rows":{"Array":["!0",4,0,2],"Written":[],"Write":[0]}},{"note":"Copy 4 to index 0. Advance write.","rows":{"Array":[4,"!4",0,2],"Written":[4],"Write":[1]}},{"note":"Skip zero. Keep write at 1.","rows":{"Array":[4,4,"!0",2],"Written":[4],"Write":[1]}},{"note":"Copy 2 to index 1. Advance write.","rows":{"Array":[4,2,0,"!2"],"Written":[4,2],"Write":[2]}},{"note":"Fill index 2 with zero.","rows":{"Array":[4,2,"!0",2],"Write":[3]}},{"note":"Fill index 3 with zero. The order of 4 and 2 is preserved.","rows":{"Array":[4,2,0,"!0"],"Write":[4]}}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Coding interview","desc":"An invariant stays true after each step. A postcondition describes the finished result. In-place means the input holds the result. Auxiliary space measures extra storage. Amortized cost averages across a sequence of operations. Here write counts the nonzero values processed so far.","cost":"O(n) time · O(1) auxiliary space","code":["static int[] MoveZeros(int[] a) {\n    int write = 0;\n    foreach (int x in a)\n        if (x != 0) a[write++] = x;\n    while (write \u003c a.Length) a[write++] = 0;\n    return a;\n}","static int[] MoveZeros(int[] a) {\n    int write = 0;\n    for (int x : a)\n        if (x != 0) a[write++] = x;\n    while (write \u003c a.length) a[write++] = 0;\n    return a;\n}"],"test":"MoveZeros(new int[]{0,4,0,2})[1]==2","edge":"MoveZeros(new int[]{0,0})[1]==0","q":"How would you explain correctness aloud?","answer":"The written prefix contains all nonzero values encountered in their original order. Writes never pass the read position. Filling the remaining suffix with zeros preserves the length and every value.","alias":"Interview terms"},{"title":"Linked list reversal","cue":"A singly linked chain must reverse without allocating new nodes.","rule":"Save next, redirect the current link to prev, then advance both references. Return prev.","trap":"Overwriting next too early loses the remaining suffix. Check whether cycles are possible.","prompt":"How would you reverse only positions l through r in one traversal?","solution":"Keep the node before l using a dummy head. Reverse r−l+1 links. Join the old first node to the suffix and the predecessor to the new first node.","lesson":{"title":"Reverse 1 → 2 → 3","frames":[{"note":"Start with an empty reversed list. The original head is 1.","rows":{"Reversed":["!null"],"Remaining":[1,2,3,"null"]}},{"note":"Save 2, then point 1 to null. Advance to the saved node.","rows":{"Reversed":["!1","null"],"Remaining":[2,3,"null"]}},{"note":"Save 3, then point 2 to 1. Advance to the saved node.","rows":{"Reversed":["!2",1,"null"],"Remaining":[3,"null"]}},{"note":"Save null, then point 3 to 2. Return 3 as the new head.","rows":{"Reversed":["!3",2,1,"null"],"Remaining":["null"]}}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Coding interview","desc":"For a singly linked list, keep a reversed prefix and an untouched suffix. Save the next node before changing a link. Assume an acyclic list and permission to modify its links.","cost":"O(n) time · O(1) extra space","code":["public class Link {\n    public int value;\n    public Link next;\n    public Link(int v, Link n) {\n        value = v;\n        next = n;\n    }\n}\nstatic Link Reverse(Link head) {\n    Link prev = null;\n    while (head != null) {\n        Link after = head.next;\n        head.next = prev;\n        prev = head;\n        head = after;\n    }\n    return prev;\n}","static class Link {\n    public int value;\n    public Link next;\n    public Link(int v, Link n) {\n        value = v;\n        next = n;\n    }\n}\nstatic Link Reverse(Link head) {\n    Link prev = null;\n    while (head != null) {\n        Link after = head.next;\n        head.next = prev;\n        prev = head;\n        head = after;\n    }\n    return prev;\n}"],"test":"Reverse(new Link(1,new Link(2,null))).value==2 && Reverse(null)==null","edge":"Reverse(new Link(7,null)).value==7","q":"What would break if you advanced using head.next after rewiring it?","answer":"That link now leads into the reversed prefix. You would lose the remaining suffix. The saved reference keeps it reachable.","alias":"Reverse a linked list"},{"title":"Merge intervals","cue":"You need disjoint coverage blocks from overlapping ranges.","rule":"Sort by start. Extend the current right edge with the maximum end. A gap finalizes the current block.","trap":"Closed ranges touching at one point overlap. For half-open bookings touching at the boundary, no room is shared.","prompt":"How would you return merged intervals instead of just their count?","solution":"Keep a current start and end. Emit both on each gap and once after the loop for nonempty input. For k blocks the output requires O(k) space.","lesson":{"title":"Count merged blocks","frames":[{"note":"Begin a block ending at 4.","rows":{"Input":["!1–4","2–3","4–6","8–9"],"Blocks":["!1–4"],"Count":[1]}},{"note":"This interval is nested. Keep the farther end, 4.","rows":{"Input":["1–4","!2–3","4–6","8–9"],"Blocks":["!1–4"],"Count":[1]}},{"note":"Closed intervals share point 4. Extend the end to 6.","rows":{"Input":["1–4","2–3","!4–6","8–9"],"Blocks":["!1–6"],"Count":[1]}},{"note":"The gap before 8 starts a second block.","rows":{"Input":["1–4","2–3","4–6","!8–9"],"Blocks":["1–6","!8–9"],"Count":[2]}}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Coding interview","desc":"Given closed intervals ordered by start time, count the disjoint blocks after merging overlaps. Track the farthest end of the current block. If input arrives unsorted, sort by start first for O(n log n) total time.","cost":"O(n) time for sorted input · O(1) extra space","code":["static int Blocks(int[][] ranges) {\n    if (ranges.Length == 0) return 0;\n    int count = 1, end = ranges[0][1];\n    for (int i = 1; i \u003c ranges.Length; i++) {\n        if (ranges[i][0] > end) count++;\n        end = Math.Max(end, ranges[i][1]);\n    }\n    return count;\n}","static int Blocks(int[][] ranges) {\n    if (ranges.length == 0) return 0;\n    int count = 1, end = ranges[0][1];\n    for (int i = 1; i \u003c ranges.length; i++) {\n        if (ranges[i][0] > end) count++;\n        end = Math.max(end, ranges[i][1]);\n    }\n    return count;\n}"],"test":"Blocks(new int[][]{new int[]{1,4},new int[]{2,3},new int[]{4,6},new int[]{8,9}})==2","edge":"Blocks(new int[][]{})==0","q":"How does a meeting-room question change the comparison?","answer":"For nonempty half-open bookings [start, end), a meeting may start exactly when another ends. Use ≥ to separate touching bookings when counting overlap groups. Peak simultaneous rooms requires tracking all active end times.","alias":"Merge intervals"},{"title":"Dynamic programming","cue":"Different choices repeatedly reach equivalent subproblems.","rule":"Define the best value on a prefix. For nonadjacent selection compare skipping the item with taking it plus the optimum two positions back.","trap":"Zero initialization permits choosing nothing. It gives the wrong answer on all-negative inputs when selection is mandatory.","prompt":"What changes when the first and last houses are adjacent?","solution":"For at least two houses solve twice, excluding the first and then the last. Return the larger optimum. Handle the empty and single-house cases separately.","lesson":{"title":"Choose nonadjacent values","frames":[{"note":"Take 2 for 2 or skip it for 0. Take wins.","rows":{"Values":["!2",7,9,3,1],"Options":["!2",0],"Best":[0,"!2"]}},{"note":"Take 7 for 7 or skip it for 2. Take wins.","rows":{"Values":[2,"!7",9,3,1],"Options":["!7",2],"Best":[0,2,"!7"]}},{"note":"Take 9 for 11 or skip it for 7. Take wins.","rows":{"Values":[2,7,"!9",3,1],"Options":["!11",7],"Best":[0,2,7,"!11"]}},{"note":"Take 3 for 10 or skip it for 11. Skip wins.","rows":{"Values":[2,7,9,"!3",1],"Options":[10,"!11"],"Best":[0,2,7,11,"!11"]}},{"note":"Take 1 for 12 or skip it for 11. Take wins. Pick 2, 9 and 1 for a total of 12.","rows":{"Values":[2,7,9,3,"!1"],"Options":["!12",11],"Best":[0,2,7,11,11,"!12"]}}]},"refs":[["USACO · Dynamic programming","https://usaco.guide/gold/intro-dp"]],"group":"Coding interview","desc":"Maximize the sum of nonadjacent entries. Let best(i) mean the best total using the first i entries. Either skip the current entry or take it plus the best total ending at least two positions back. Two running totals suffice. Choosing nothing is allowed.","cost":"O(n) time · O(1) extra space","code":["static long Best(int[] a) {\n    long older = 0, last = 0;\n    foreach (int x in a) {\n        long take = older + x;\n        long current = Math.Max(last, take);\n        older = last;\n        last = current;\n    }\n    return last;\n}","static long Best(int[] a) {\n    long older = 0, last = 0;\n    for (int x : a) {\n        long take = older + x;\n        long current = Math.max(last, take);\n        older = last;\n        last = current;\n    }\n    return last;\n}"],"test":"Best(new int[]{2,7,9,3,1})==12 && Best(new int[]{-4})==0","edge":"Best(new int[]{})==0","q":"How would you return the selected indices?","answer":"Save each prefix optimum. Walk backwards, skipping a position when its optimum equals the previous one. Otherwise record that position and jump back two. Reverse the recorded indices.","alias":"Dynamic programming"},{"title":"Balanced brackets","cue":"Nested openers must close in reverse order.","rule":"Push the required closer. Reject an empty pop or a mismatch. Accept only if no expectations remain.","trap":"Matching counts cannot detect crossed pairs. Clarify how ordinary characters and quoted strings are handled.","prompt":"How would you report the first invalid character?","solution":"Keep each expected closer with the index of its opener. Return the first unexpected closer index. If the stream ends early, report an unmatched opener according to the requested convention.","lesson":{"title":"Check the nesting of ([])","frames":[{"note":"An opening parenthesis needs a closing parenthesis.","rows":{"Input":["!(","[","]",")"],"Expected":["!)"]}},{"note":"The bracket must close first. Push ] on the right.","rows":{"Input":["(","![","]",")"],"Expected":[")","!]"]}},{"note":"The bracket matches the top. Pop it.","rows":{"Input":["(","[","!]",")"],"Expected":["!)"]}},{"note":"The final parenthesis matches. The empty stack confirms valid nesting.","rows":{"Input":["(","[","]","!)"],"Expected":[]}}]},"refs":[["Open Data Structures","https://opendatastructures.org/ods-java/"]],"group":"Coding interview","desc":"For input consisting only of (), [] and {}, push the expected closing symbol whenever you see an opener. A closer must match the most recent expectation. Check for leftover openers at the end.","cost":"O(n) time · O(n) worst-case stack","code":["static bool Balanced(string text) {\n    var s = new Stack\u003cchar>();\n    foreach (char c in text.ToCharArray()) {\n        if (c == '(') s.Push(')');\n        else if (c == '[') s.Push(']');\n        else if (c == '{') s.Push('}');\n        else if (s.Count == 0 || s.Pop() != c)\n            return false;\n    }\n    return s.Count == 0;\n}","static boolean Balanced(String text) {\n    var s = new ArrayDeque\u003cCharacter>();\n    for (char c : text.toCharArray()) {\n        if (c == '(') s.push(')');\n        else if (c == '[') s.push(']');\n        else if (c == '{') s.push('}');\n        else if (s.size() == 0 || s.pop() != c)\n            return false;\n    }\n    return s.size() == 0;\n}"],"test":"Balanced(\"([])\") && !Balanced(\"([)]\") && !Balanced(\"(\")","edge":"!Balanced(\"]\") && Balanced(\"\")","q":"Why do equal counts fail for ([)]?","answer":"The counts agree, but the third symbol closes the outer pair before the inner pair. The stack expects ] at that position.","alias":"Balanced brackets"},{"title":"Values, references and memory","cue":"Two names appear to share an object after assignment or a method call.","rule":"Distinguish copying a reference from copying its target. Mutation affects aliases. Reassigning a local copy changes only that variable.","trap":"A shallow copy of an array of objects still shares the nested objects. C# ref changes the parameter-passing contract.","prompt":"Can a helper swap two caller variables by reassigning ordinary object parameters?","solution":"No. Java and default C# parameters receive copies of the reference values. Return the new pair or use explicit ref parameters in C#.","lesson":{"title":"Follow two references","frames":[{"note":"Start with a one-element array named A.","rows":{"Caller":["a → A"],"Heap":["!A [3]"]}},{"note":"Copy the reference into b. Both variables point to A.","rows":{"Names":["a → A","!b → A"],"Heap":["A [3]"]}},{"note":"Write through b. Reading through a now gives 7.","rows":{"Names":["a → A","b → A"],"Heap":["!A [7]"]}},{"note":"Reassign b to B. The caller still sees the changed A.","rows":{"Names":["a → A","!b → B"],"Heap":["A [7]","B [9]"],"Return":["!7"]}}]},"refs":[["Microsoft · C# guide","https://learn.microsoft.com/en-us/dotnet/csharp/"],["Dev.java · Tutorials","https://dev.java/learn/"]],"group":"C# & Java fundamentals","desc":"Java passes every argument by value. C# does the same by default, with explicit options such as ref for sharing a variable. Copying an array reference gives two names for one object. Both runtimes reclaim unreachable objects through garbage collection.","cost":"Aliasing costs O(1) · copying n elements costs O(n)","code":["static int Share(int[] a) {\n    int[] b = a;\n    b[0] = 7;\n    b = new int[]{9};\n    return a[0];\n}","static int Share(int[] a) {\n    int[] b = a;\n    b[0] = 7;\n    b = new int[]{9};\n    return a[0];\n}"],"test":"Share(new int[]{3})==7","edge":"Share(new int[]{0,1})==7","q":"When can the second array be collected?","answer":"Once no live reference reaches it, possibly before the method returns. Collection timing is unspecified. For independent storage, clone the array. A shallow clone still shares referenced elements.","alias":"Values, references and memory"},{"title":"Collections and generics","cue":"The caller needs fast membership, indexed access or a key-to-value association.","rule":"Choose a set for uniqueness, a list for position and a map for lookup. C# supports List\u003cint>. Java uses List\u003cInteger> with boxing.","trap":"A mutable key can become unreachable through ordinary lookup when its hash changes. Expected constant time depends on hashing.","prompt":"How do you preserve the first occurrence of each ID in input order?","solution":"Scan once with a set and append to a list only when insertion succeeds. This preserves arrival order even if the set has no iteration-order guarantee.","lesson":{"title":"Track successful insertions","frames":[{"note":"The first 5 is new. Increment the count.","rows":{"Input":["!5","5","2"],"Set":["!5"],"Count":["1"]}},{"note":"The second 5 is already present. Insertion returns false.","rows":{"Input":["5","!5","2"],"Set":["5"],"Count":["!1"]}},{"note":"Insert 2. The set has two members. Its iteration order is irrelevant.","rows":{"Input":["5","5","!2"],"Set":["5","!2"],"Count":["2"]}}]},"refs":[["Microsoft · C# guide","https://learn.microsoft.com/en-us/dotnet/csharp/"],["Dev.java · Tutorials","https://dev.java/learn/"]],"group":"C# & Java fundamentals","desc":"Choose a list for indexed order, a set for membership and a dictionary or map for key lookups. C# accepts int as a generic argument. Java collections use Integer with boxing. Count unique IDs by observing whether insertion succeeds.","cost":"Expected O(n) time · O(u) space for u distinct IDs","code":["static int Unique(int[] ids) {\n    var seen = new HashSet\u003cint>();\n    int count = 0;\n    foreach (int id in ids)\n        if (seen.Add(id)) count++;\n    return count;\n}","static int Unique(int[] ids) {\n    var seen = new HashSet\u003cInteger>();\n    int count = 0;\n    for (int id : ids)\n        if (seen.add(id)) count++;\n    return count;\n}"],"test":"Unique(new int[]{5,5,2})==2","edge":"Unique(new int[]{})==0","q":"What can go wrong with a mutable key?","answer":"If a field used for equality or hashing changes, the collection may search a different bucket. Keep those fields stable while the key is stored.","alias":"Collections and generics"},{"title":"Concurrency and atomicity","cue":"Two workers update shared state and a result occasionally disappears.","rule":"Identify the smallest action that must be indivisible. Use an atomic increment for one counter or a shared lock for a multi-field invariant.","trap":"Thread-safe reads and writes alone cannot protect a read-modify-write sequence.","prompt":"Two buyers see the last seat. How do you ensure only one succeeds in a single process?","solution":"Put the availability check and decrement under the same lock used by every writer, or use atomic compare-and-set. Across servers, enforce the condition in shared storage.","lesson":{"title":"Compare two possible schedules","frames":[{"note":"Without protection both workers read 0.","rows":{"A":["!read 0"],"B":["!read 0"],"Shared":["0"]}},{"note":"Both write 1. One increment disappears.","rows":{"A":["write 1"],"B":["write 1"],"Shared":["!1"]}},{"note":"Restart at 0 with atomic increments. A finishes first in this schedule.","rows":{"A":["!0 → 1"],"B":["pending"],"Shared":["1"]}},{"note":"B increments the updated value. Waiting for both workers makes the final read safe.","rows":{"A":["done"],"B":["!1 → 2"],"Shared":["2"]}}]},"refs":[["Microsoft · C# guide","https://learn.microsoft.com/en-us/dotnet/csharp/"],["Dev.java · Tutorials","https://dev.java/learn/"]],"group":"C# & Java fundamentals","desc":"An increment reads, adds and writes. Two threads can both read zero before either writes. Use Interlocked in C# or AtomicInteger in Java to make one increment indivisible. The example runs two workers and waits for both.","cost":"One atomic operation per update · ordering varies","code":["static int RaceSafe() {\n    int count = 0;\n    System.Threading.Tasks.Parallel.Invoke(\n        () => System.Threading.Interlocked.Increment(ref count),\n        () => System.Threading.Interlocked.Increment(ref count));\n    return count;\n}","static int RaceSafe() {\n    var count = new java.util.concurrent.atomic.AtomicInteger();\n    var a = new Thread(count::incrementAndGet);\n    var b = new Thread(count::incrementAndGet);\n    a.start();\n    b.start();\n    try {\n        a.join();\n        b.join();\n    } catch (InterruptedException e) {\n        Thread.currentThread().interrupt();\n        throw new IllegalStateException(e);\n    }\n    return count.get();\n}"],"test":"RaceSafe()==2","q":"Does an atomic counter protect a check followed by an update?","answer":"Separate atomic actions can interleave. Use a lock around the whole invariant or a conditional atomic operation such as compare-and-set.","alias":"Concurrency and atomic updates"},{"title":"Async tasks and futures","cue":"A result depends on I/O and the caller can do other work while waiting.","rule":"Compose with await or thenApply for a plain transformation. Use thenCompose for a Java callback that itself returns a future.","trap":"A synchronous wait ties up the caller. An already completed operation may resume inline. Async alone gives no CPU parallelism.","prompt":"Two independent remote calls take 80 and 120 ms. How would you reduce elapsed time?","solution":"Start both before awaiting their combined completion. With ideal overlap the critical path is roughly 120 ms plus overhead. Handle failure, cancellation and timeouts explicitly.","lesson":{"title":"Follow a pending input","frames":[{"note":"Imagine the input is still loading. Register the continuation.","rows":{"Input":["!pending"],"Action":["× 2"],"Output":["pending"]}},{"note":"The producer completes with 4. The transformation can run.","rows":{"Input":["!4"],"Action":["!× 2"],"Output":["pending"]}},{"note":"The derived result completes with 8. The test begins with the input already ready.","rows":{"Input":["4"],"Action":["done"],"Output":["!8"]}}]},"refs":[["Microsoft · C# guide","https://learn.microsoft.com/en-us/dotnet/csharp/"],["Dev.java · Tutorials","https://dev.java/learn/"],["Oracle · CompletableFuture","https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html"]],"group":"C# & Java fundamentals","desc":"A Task or CompletableFuture represents a result that may arrive later. Compose a transformation without blocking the caller. The example supplies a completed input for a deterministic test. With a pending input, the transformation waits for completion.","cost":"One dependency · no dedicated waiting thread required","code":["static async System.Threading.Tasks.Task\u003cint> Twice(\n    System.Threading.Tasks.Task\u003cint> input) {\n    int value = await input;\n    return value * 2;\n}\nstatic int DemoAsync() {\n    return Twice(System.Threading.Tasks.Task.FromResult(4))\n        .GetAwaiter().GetResult();\n}","static java.util.concurrent.CompletableFuture\u003cInteger> Twice(\n    java.util.concurrent.CompletableFuture\u003cInteger> input) {\n    return input.thenApply(x -> x * 2);\n}\nstatic int DemoAsync() {\n    return Twice(java.util.concurrent.CompletableFuture\n        .completedFuture(4)).join();\n}"],"test":"DemoAsync()==8","q":"Does async guarantee a new thread?","answer":"No. A ready input can run the continuation inline. Keep the asynchronous chain intact in application code. The synchronous read here is only for the completed test.","alias":"Async tasks and futures"},{"title":"Resource lifetime","cue":"A file, stream or connection must be released on every control path.","rule":"Create the owned resource inside using in C# or try-with-resources in Java. Separate resource ownership from object reachability.","trap":"Disposing a borrowed dependency may break the caller. Garbage collection provides no deadline for release.","prompt":"What happens when a method returns from inside the resource scope?","solution":"The return expression is evaluated, then cleanup runs before the caller receives the result. Cleanup itself can fail, so returning a live reader from this scope is unsafe.","lesson":{"title":"Trace an early return","frames":[{"note":"Create a reader owned by this scope.","rows":{"Reader":["!open"],"Data":["A"]}},{"note":"Read A as character code 65. The return value is ready.","rows":{"Reader":["open"],"Result":["!65"]}},{"note":"Leave the scope. Dispose or close the reader before control returns.","rows":{"Reader":["!closed"],"Caller":["65"]}}]},"refs":[["Microsoft · C# guide","https://learn.microsoft.com/en-us/dotnet/csharp/"],["Dev.java · Tutorials","https://dev.java/learn/"]],"group":"C# & Java fundamentals","desc":"Garbage collection manages memory. Files, sockets and other owned resources often need prompt release. Use using for IDisposable in C# and try-with-resources for AutoCloseable in Java.","cost":"Cleanup also runs on early return or an exception","code":["static int ReadOne() {\n    using (var reader = new System.IO.StringReader(\"A\")) {\n        return reader.Read();\n    }\n}","static int ReadOne() {\n    try (var reader = new java.io.StringReader(\"A\")) {\n        return reader.read();\n    } catch (java.io.IOException e) {\n        throw new java.io.UncheckedIOException(e);\n    }\n}"],"test":"ReadOne()==65","q":"Who should close a borrowed stream?","answer":"Follow the ownership contract. Normally its creator closes it unless responsibility is explicitly transferred.","alias":"Resource lifetime and cleanup"},{"title":"S · Single responsibility","cue":"One component changes whenever either pricing rules or presentation requirements change.","rule":"Separate responsibilities that have independent reasons to change. Keep related invariants together.","trap":"Splitting each method into its own type adds coordination cost without isolating real changes.","prompt":"Finance changes rounding and marketing changes a receipt logo. Where do the changes belong?","solution":"Pricing owns rounding and exposes a finalized amount. Rendering owns the logo. Verify totals independently of layout and test a formatted receipt with a known amount.","lesson":{"title":"Change a receipt label","frames":[{"note":"Billing owns the price per unit.","rows":{"Input":["4 units"],"Owner":["!Billing"],"Output":["12"]}},{"note":"The renderer adds the currency label.","rows":{"Input":["12"],"Owner":["!Receipt"],"Output":["USD 12"]}},{"note":"A request for a different label affects only the renderer. The total test stays unchanged.","rows":{"Billing":["12"],"Receipt":["!12 USD"]}}]},"refs":[["SOLID · Java examples","https://www.baeldung.com/solid-principles"],["Microsoft · Architecture","https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles"]],"group":"SOLID principles","desc":"Group code that changes for the same reason. A billing rule and a receipt layout can change independently. Keep arithmetic separate from presentation so changing currency labels cannot change the total.","cost":"Ask who requests each change","code":["class Billing {\n    public int Total(int units) { return units * 3; }\n}\nclass Receipt {\n    public string Format(int total) {\n        return \"USD \" + total;\n    }\n}\nstatic bool Bill() {\n    int total = new Billing().Total(4);\n    return new Receipt().Format(total).Equals(\"USD 12\");\n}","static class Billing {\n    public int Total(int units) { return units * 3; }\n}\nstatic class Receipt {\n    public String Format(int total) {\n        return \"USD \" + total;\n    }\n}\nstatic boolean Bill() {\n    int total = new Billing().Total(4);\n    return new Receipt().Format(total).equals(\"USD 12\");\n}"],"test":"Bill()","q":"Would you create a class for every method?","answer":"No. Keep related pricing rules together when they share a reason to change. Split responsibilities where requirements vary independently.","alias":"S · Single responsibility"},{"title":"O · Open–closed","cue":"Adding a new variant causes repetitive edits across stable workflows.","rule":"Introduce an extension point around the behavior that changes. Keep shared validation and orchestration in one place.","trap":"If every new rule still requires changing the caller’s logic, the abstraction is leaking. A tiny fixed set may need only a switch.","prompt":"How do you add a seasonal discount without touching checkout logic?","solution":"Supply a new rule at composition time. Keep rounding, eligibility and combination order explicit in the contract. Run shared tests against every promotion.","lesson":{"title":"Swap a promotion","frames":[{"note":"Start with a regular purchase.","rows":{"Caller":["!Checkout"],"Rule":["Regular"],"Price":["20"]}},{"note":"Inject the half-price promotion. The call to Apply stays the same.","rows":{"Caller":["Checkout"],"Rule":["!Half"],"Price":["20"]}},{"note":"Only the selected rule changes the result.","rows":{"Caller":["Checkout"],"Rule":["Half"],"Price":["!10"]}}]},"refs":[["SOLID · Java examples","https://www.baeldung.com/solid-principles"],["Microsoft · Architecture","https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles"]],"group":"SOLID principles","desc":"Allow new behavior through a stable extension point. A checkout delegates the discount calculation to a supplied rule. A new promotion requires another rule without editing checkout.","cost":"Extend the part that actually varies","code":["interface Discount { public int Apply(int price); }\nclass Half : Discount {\n    public int Apply(int price) { return price / 2; }\n}\nclass Regular : Discount {\n    public int Apply(int price) { return price; }\n}\nstatic int Checkout(int price, Discount rule) {\n    return rule.Apply(price);\n}","interface Discount { int Apply(int price); }\nstatic class Half implements Discount {\n    public int Apply(int price) { return price / 2; }\n}\nstatic class Regular implements Discount {\n    public int Apply(int price) { return price; }\n}\nstatic int Checkout(int price, Discount rule) {\n    return rule.Apply(price);\n}"],"test":"Checkout(20,new Half())==10 && Checkout(20,new Regular())==20","q":"When is a simple conditional enough?","answer":"For a small closed set of rules that rarely change, a conditional can be clearer. Add a seam when repeated edits are costly.","alias":"O · Open–closed"},{"title":"L · Liskov substitution","cue":"A subtype compiles but callers need special cases to use it safely.","rule":"Test observable promises. A substitute must accept valid inputs, preserve invariants and meet the original guarantees.","trap":"An unsupported operation, a new sentinel or a stricter input rule may violate the client’s expectations.","prompt":"A read-only store implements a writable interface and throws for every save. Is that valid?","solution":"If the contract guarantees saving valid records, no. Give reading and writing separate contracts so read-only callers can use either store safely.","lesson":{"title":"Test a shared guarantee","frames":[{"note":"The caller needs room for each item plus one extra.","rows":{"Contract":["!size ≥ 0"],"Formula":["size + 1"]}},{"note":"A pair satisfies the contract.","rows":{"Source":["Pair"],"Size":["2"],"Slots":["!3"]}},{"note":"An empty source also leaves the promised extra slot.","rows":{"Source":["Empty"],"Size":["0"],"Slots":["!1"]}},{"note":"A hypothetical sentinel breaks substitution despite the matching method signature.","rows":{"Source":["Bad size"],"Size":["−1"],"Slots":["!0"]}}]},"refs":[["SOLID · Java examples","https://www.baeldung.com/solid-principles"],["Microsoft · Architecture","https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles"]],"group":"SOLID principles","desc":"A replacement must preserve the promises a caller relies on. Our size contract promises a nonnegative count for every valid instance. An empty source must return zero instead of throwing or returning a sentinel.","cost":"Do not strengthen preconditions or weaken guarantees","code":["interface Sized { public int Size(); }\nclass Empty : Sized {\n    public int Size() { return 0; }\n}\nclass Pair : Sized {\n    public int Size() { return 2; }\n}\nstatic int Slots(Sized source) {\n    return source.Size() + 1;\n}","interface Sized { int Size(); }\nstatic class Empty implements Sized {\n    public int Size() { return 0; }\n}\nstatic class Pair implements Sized {\n    public int Size() { return 2; }\n}\nstatic int Slots(Sized source) {\n    return source.Size() + 1;\n}"],"test":"Slots(new Empty())==1 && Slots(new Pair())==3","q":"Why would returning −1 for unknown size break the contract?","answer":"The caller reserves one extra slot. A sentinel of −1 eliminates that slot. Use a separate abstraction for unknown size.","alias":"L · Liskov substitution"},{"title":"I · Interface segregation","cue":"Clients depend on methods they cannot use or implementations contain empty stubs.","rule":"Define small capabilities around client needs. A device may implement more than one capability.","trap":"An interface per method can scatter tightly coupled operations. Split where clients genuinely differ.","prompt":"A reporting job needs only reads. Should it depend on the full administrative repository?","solution":"Supply a read interface exposing only the queries it needs. The same repository can implement the administrative interface. Enforce authorization separately.","lesson":{"title":"Route device capabilities","frames":[{"note":"The job requests printing only.","rows":{"Job":["!Printer"],"Device":["Basic"],"Result":["1"]}},{"note":"A combined device also satisfies the print contract.","rows":{"Job":["!Printer"],"Device":["Combo"],"Result":["1"]}},{"note":"Scanning is exposed through a separate interface. Basic stays unchanged.","rows":{"Scan":["!ScannerPort"],"Device":["Combo"],"Result":["2"]}}]},"refs":[["SOLID · Java examples","https://www.baeldung.com/solid-principles"],["Microsoft · Architecture","https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles"]],"group":"SOLID principles","desc":"Give clients only the capabilities they need. A print-only device should never have to fake a scanner. A combined device can implement both small contracts.","cost":"Split by caller needs","code":["interface Printer { public int Print(); }\ninterface ScannerPort { public int Scan(); }\nclass Basic : Printer {\n    public int Print() { return 1; }\n}\nclass Combo : Printer, ScannerPort {\n    public int Print() { return 1; }\n    public int Scan() { return 2; }\n}\nstatic int Job(Printer p) { return p.Print(); }","interface Printer { int Print(); }\ninterface ScannerPort { int Scan(); }\nstatic class Basic implements Printer {\n    public int Print() { return 1; }\n}\nstatic class Combo implements Printer, ScannerPort {\n    public int Print() { return 1; }\n    public int Scan() { return 2; }\n}\nstatic int Job(Printer p) { return p.Print(); }"],"test":"Job(new Basic())==1 && Job(new Combo())==1 && new Combo().Scan()==2","q":"What if a workflow genuinely needs both operations?","answer":"Accept both capabilities as dependencies or define a combined interface for that workflow. Keep the print-only caller independent.","alias":"I · Interface segregation"},{"title":"D · Dependency inversion","cue":"Business logic constructs infrastructure directly, making time, storage or networking hard to control in tests.","rule":"Let the policy define a narrow contract. Inject a concrete adapter at the application boundary.","trap":"Injecting a vendor-specific client still couples the policy to that vendor’s API.","prompt":"How would you test a reminder scheduled for 09:00 without sleeping?","solution":"Supply a controlled clock and test 08:59, 09:00 and 09:01. Use a timestamp with a defined time zone for real scheduling. The example uses whole hours only.","lesson":{"title":"Replace the system clock","frames":[{"note":"The reminder requests an hour through its port.","rows":{"Policy":["!Due → ClockPort"]}},{"note":"The test provides a fixed clock through the same contract.","rows":{"Policy":["Due → ClockPort"],"Adapter":["!Fixed → ClockPort"]}},{"note":"The policy receives nine and evaluates its own threshold.","rows":{"Hour":["9"],"Policy":["9 ≥ 9"],"Due":["!true"]}}]},"refs":[["SOLID · Java examples","https://www.baeldung.com/solid-principles"],["Microsoft · Architecture","https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles"]],"group":"SOLID principles","desc":"The high-level policy defines the data it needs. Infrastructure supplies an implementation of that abstraction. Here a reminder reads a clock through a small interface so the test can fix the hour.","cost":"Dependencies point toward the policy contract","code":["interface ClockPort { public int Hour(); }\nclass Fixed : ClockPort {\n    public int Hour() { return 9; }\n}\nstatic bool Due(ClockPort clock) {\n    return clock.Hour() >= 9;\n}","interface ClockPort { int Hour(); }\nstatic class Fixed implements ClockPort {\n    public int Hour() { return 9; }\n}\nstatic boolean Due(ClockPort clock) {\n    return clock.Hour() >= 9;\n}"],"test":"Due(new Fixed())","q":"Is dependency injection alone sufficient?","answer":"Passing a concrete database client into a constructor is injection. Inversion also requires the policy to depend on an abstraction independent of that client.","alias":"D · Dependency inversion"},{"title":"Factory Method","cue":"A reusable workflow needs different product types in different subclasses.","rule":"Keep the workflow in the base class and override one creation method returning the common product interface.","trap":"Subclassing solely to construct one simple object can be excessive. A constructor parameter or function may suffice.","prompt":"Add a tab-separated exporter without duplicating the export workflow.","solution":"Implement a tab encoder and override Create in another exporter. Reuse the inherited workflow. Test that an identical input changes only the expected delimiter.","lesson":{"title":"Trace creation through an override","frames":[{"note":"Call the inherited export workflow.","rows":{"Caller":["!CsvExport"],"Method":["Export"]}},{"note":"Dynamic dispatch selects the concrete creation method.","rows":{"Workflow":["Exporter"],"Call":["!Create"],"Product":["Csv"]}},{"note":"The workflow uses the product through Encoder.","rows":{"Product":["Csv"],"Method":["Separator"],"Output":["!comma"]}}]},"refs":[["Design patterns catalog","https://refactoring.guru/design-patterns/catalog"]],"group":"Design patterns","desc":"A base workflow calls a creation method. A subclass chooses the product. Here the export workflow stays fixed while a concrete exporter selects a comma or tab encoder.","cost":"Creational · vary the object created","code":["interface Encoder { public char Separator(); }\nabstract class Exporter {\n    protected abstract Encoder Create();\n    public char Export() { return Create().Separator(); }\n}\nclass Csv : Encoder {\n    public char Separator() { return ','; }\n}\nclass CsvExport : Exporter {\n    protected override Encoder Create() { return new Csv(); }\n}","interface Encoder { char Separator(); }\nstatic abstract class Exporter {\n    protected abstract Encoder Create();\n    public char Export() { return Create().Separator(); }\n}\nstatic class Csv implements Encoder {\n    public char Separator() { return ','; }\n}\nstatic class CsvExport extends Exporter {\n    protected Encoder Create() { return new Csv(); }\n}"],"test":"new CsvExport().Export()==','","q":"How does a simple factory differ?","answer":"A simple factory often selects a product with a conditional. Factory Method delegates that decision to an overridable method. If inheritance adds little value, inject a creator instead.","alias":"Factory method"},{"title":"Strategy","cue":"Several algorithms answer the same question and the choice can change at runtime.","rule":"Pass a scoring policy to the stable comparison loop. Compare every candidate under the same policy.","trap":"Mixing minutes and kilometers in one unweighted comparison gives meaningless scores. Define tie behavior.","prompt":"How would you add a route that minimizes tolls but refuses journeys over an hour?","solution":"Filter infeasible routes first. Score the rest by toll using a new strategy. Define a tie-breaker and handle an empty feasible set explicitly.","lesson":{"title":"Compare two routes","frames":[{"note":"Route 1 is shorter. Route 2 is faster.","rows":{"Route 1":["5 km","20 min"],"Route 2":["9 km","12 min"]}},{"note":"Use travel time as the score. The smaller time wins.","rows":{"Fast":["20","!12"],"Winner":["Route 2"]}},{"note":"Switch to distance. The same comparison now selects route 1.","rows":{"Short":["!5","9"],"Winner":["Route 1"]}}]},"refs":[["Design patterns catalog","https://refactoring.guru/design-patterns/catalog"]],"group":"Design patterns","desc":"Select a replaceable algorithm at runtime. A route planner scores the same journey by distance or time. The client chooses one objective and compares routes using that objective consistently.","cost":"Behavioral · vary how a task runs","code":["interface Score { public int Cost(int km, int min); }\nclass Fast : Score {\n    public int Cost(int km, int min) { return min; }\n}\nclass ShortRoute : Score {\n    public int Cost(int km, int min) { return km; }\n}\nstatic int Choose(Score s) {\n    return s.Cost(5, 20) \u003c= s.Cost(9, 12) ? 1 : 2;\n}","interface Score { int Cost(int km, int min); }\nstatic class Fast implements Score {\n    public int Cost(int km, int min) { return min; }\n}\nstatic class ShortRoute implements Score {\n    public int Cost(int km, int min) { return km; }\n}\nstatic int Choose(Score s) {\n    return s.Cost(5, 20) \u003c= s.Cost(9, 12) ? 1 : 2;\n}"],"test":"Choose(new Fast())==2 && Choose(new ShortRoute())==1","q":"How does Strategy differ from Factory Method?","answer":"Strategy supplies behavior to an existing object or function. Factory Method chooses the product to create. A factory can itself produce a strategy.","alias":"Strategy"},{"title":"Observer","cue":"One event must notify a changing set of independent listeners.","rule":"Publish through a subscription contract. Decide ordering, ownership and whether callbacks run synchronously.","trap":"A slow synchronous listener delays the rest. A thrown exception may prevent later callbacks. Long-lived publishers can retain subscribers.","prompt":"What if a listener unsubscribes during delivery?","solution":"Take a snapshot before iterating and define changes as effective on the next event. Synchronize subscription changes and avoid calling user code while holding the lock.","lesson":{"title":"Broadcast one value","frames":[{"note":"Register two callbacks. Each owns one output slot.","rows":{"Feed":["A","B"],"Slots":["0","0"]}},{"note":"Publish 3. The first callback updates slot zero.","rows":{"Feed":["!A","B"],"Slots":["!3","0"]}},{"note":"The second callback receives the same value.","rows":{"Feed":["A","!B"],"Slots":["3","!3"]}},{"note":"Delivery completes. The demo sums the two slots.","rows":{"Slots":["3","3"],"Total":["!6"]}}]},"refs":[["Design patterns catalog","https://refactoring.guru/design-patterns/catalog"]],"group":"Design patterns","desc":"Publish one event to multiple subscribers. The publisher depends only on a listener contract. This small synchronous version assumes subscriptions stay fixed during delivery and callbacks succeed.","cost":"Behavioral · O(s) calls for s subscribers","code":["class Feed {\n    List\u003cAction\u003cint>> listeners =\n        new List\u003cAction\u003cint>>();\n    public void On(Action\u003cint> f) {\n        listeners.Add(f);\n    }\n    public void Emit(int n) {\n        foreach (var f in listeners) f(n);\n    }\n}\nstatic int NotifyBoth() {\n    var feed = new Feed();\n    int[] values = new int[2];\n    feed.On(x => values[0] = x);\n    feed.On(x => values[1] = x);\n    feed.Emit(3);\n    return values[0] + values[1];\n}","static class Feed {\n    List\u003cjava.util.function.IntConsumer> listeners =\n        new ArrayList\u003c>();\n    public void On(java.util.function.IntConsumer f) {\n        listeners.add(f);\n    }\n    public void Emit(int n) {\n        for (var f : listeners) f.accept(n);\n    }\n}\nstatic int NotifyBoth() {\n    var feed = new Feed();\n    int[] values = new int[2];\n    feed.On(x -> values[0] = x);\n    feed.On(x -> values[1] = x);\n    feed.Emit(3);\n    return values[0] + values[1];\n}"],"test":"NotifyBoth()==6","q":"What risks come with a long-lived publisher?","answer":"It can retain obsolete listeners. Provide unsubscription, define error handling and consider a snapshot when listeners can change during notification.","alias":"Observer"},{"title":"Builder","cue":"A product has several optional settings or constraints that span fields.","rule":"Accumulate configuration, validate on construction and return a product independent of future builder edits.","trap":"Passing a mutable list straight into a read-only field still allows later mutations through another alias.","prompt":"How do you guarantee a completed plan stays unchanged when the builder is reused?","solution":"Copy mutable inputs at build time, expose immutable views over privately owned data and copy or freeze nested elements when needed. Test by modifying the builder after creating the first plan.","lesson":{"title":"Build an independent retry plan","frames":[{"note":"Create the builder with its default.","rows":{"Builder":["!1"],"Product":["none"]}},{"note":"Set the attempt count. No product exists yet.","rows":{"Builder":["!3"],"Product":["none"]}},{"note":"Build validates the count and copies it into a read-only field.","rows":{"Builder":["3"],"Plan A":["!3"]}},{"note":"Reconfigure the builder for a later plan. The earlier value stays fixed.","rows":{"Builder":["!5"],"Plan A":["3"]}}]},"refs":[["Design patterns catalog","https://refactoring.guru/design-patterns/catalog"]],"group":"Design patterns","desc":"Collect optional settings in stages, then validate and create a product. A retry plan has a default of one attempt. Build copies the count so later builder edits cannot affect an existing plan.","cost":"Creational · separate configuration from construction","code":["class Plan {\n    public readonly int attempts;\n    public Plan(int n) {\n        if (n \u003c 1) throw new ArgumentException();\n        attempts = n;\n    }\n}\nclass PlanBuilder {\n    int n = 1;\n    public PlanBuilder Attempts(int value) {\n        n = value;\n        return this;\n    }\n    public Plan Build() { return new Plan(n); }\n}","static class Plan {\n    public final int attempts;\n    public Plan(int n) {\n        if (n \u003c 1) throw new IllegalArgumentException();\n        attempts = n;\n    }\n}\nstatic class PlanBuilder {\n    int n = 1;\n    public PlanBuilder Attempts(int value) {\n        n = value;\n        return this;\n    }\n    public Plan Build() { return new Plan(n); }\n}"],"test":"new PlanBuilder().Attempts(3).Build().attempts==3 && new PlanBuilder().Build().attempts==1","q":"When is a builder unnecessary?","answer":"For one simple setting a constructor is usually enough. A builder earns its cost as optional values, defaults and cross-field checks accumulate.","alias":"Builder"}];
+function mountTrace(el,lesson){
 function draw([kind,active,...values]){
 let nodes=kind==='choice'?[3,3,-2,3,5,-2,0]:kind==='tree'?[8,4,12,2,6]:kind==='graph'?[0,1,2,3]:values
 let graph=kind==='graph',xy=graph?[[160,26],[75,88],[245,88],[160,150]]:[[160,26],[86,88],[234,88],[49,150],[123,150],[197,150],[271,150]]
@@ -988,13 +129,13 @@ function render(f){
 return (f.graph?draw(f.graph):'')+Object.entries(f.rows).map(([key,row])=>'<div class="row"><span>'+key+'</span><div>'+(row.length?row:['∅']).map(x=>'<i class="'+(String(x).startsWith('!')?'hot':'')+'">'+String(x).replace(/^!/,'')+'</i>').join('')+'</div></div>').join('')
 }
 let stop=()=>{}
-all('article').forEach((el,index)=>{
-const {title,frames}=lessons[index],last=frames.length-1
+
+const {title,frames}=lesson,last=frames.length-1
 let i=0,timer
 let box=document.createElement('section')
 box.className='lab'
 box.innerHTML='<small>Walkthrough</small><h4>'+title+'</h4><div class="stage"></div><p aria-live="polite"></p><div class="scrub"><output></output><input aria-label="Walkthrough step" type="range" min="0" max="'+last+'"></div><footer><button>Reset</button><button>Back</button><button>Play</button><button>Next →</button></footer>'
-el.querySelector('strong').after(box)
+el.append(box)
 let [reset,back,play,next]=box.querySelectorAll('button'),slider=box.querySelector('input')
 function pause(){clearInterval(timer);play.textContent=i===last?'Replay':'Play'}
 function show(n){
@@ -1018,67 +159,125 @@ play.textContent='Pause'
 timer=setInterval(()=>show(i+1),3000)
 }
 show(0)
-})
-pick('#query').addEventListener('input',()=>stop())
-window.addEventListener('hashchange',()=>stop())
 
+return pause
+}
 
-const menu=pick('#menu'),nav=pick('nav'),mobileLayout=matchMedia('(max-width:900px)')
-function moveMenu(){
- if(menu.open)menu.close()
- if(mobileLayout.matches)menu.append(nav)
- else pick('main').before(nav)
+const $=s=>document.querySelector(s), list=s=>[...document.querySelectorAll(s)]
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;')
+const num=n=>String(n+1).padStart(2,'0')
+const mobile=matchMedia('(max-width: 850px)'), drawer=$('#drawer'),rail=$('aside')
+let index=0,mode=0,lang=0,cleanup=()=>{}
+function layout(){
+ if(drawer.open)drawer.close()
+ if(mobile.matches)drawer.append(rail)
+ else $('main').before(rail)
 }
-moveMenu()
-mobileLayout.addEventListener('change',()=>{moveMenu();pick('#query').dispatchEvent(new Event('input'))})
-pick('#browse').onclick=()=>{
- stop()
- menu.showModal()
- pick('#closeMenu').focus({preventScroll:true})
- menu.scrollTop=0
+layout()
+mobile.addEventListener('change',layout)
+const query=$('#search')
+const filter=$('#filter')
+for(const group of new Set(topics.map(t=>t.group)))filter.add(new Option(group,group))
+filter.onchange=()=>{library();rail.scrollTop=0}
+function library(){
+ const q=query.value.toLowerCase().trim()
+ let last='',html='',total=0
+ topics.forEach((t,i)=>{
+ if(filter.value&&t.group!==filter.value)return
+ if(q&&!([t.group,t.title,t.alias,t.cue,t.rule,t.trap,t.desc,t.prompt,...t.code].join(' ').toLowerCase().includes(q)))return
+ if(t.group!==last){html+='<h3>'+esc(t.group)+'</h3>';last=t.group}
+ html+='<a href="#topic'+i+'" '+(index===i?'aria-current="page"':'')+'><span>'+num(i)+'</span>'+esc(t.title)+'</a>'
+ total++
+ })
+ $('nav').innerHTML=html
+ $('#matches').textContent=total?total+(total===1?' topic':' topics'):'No matches. Try a shorter term.'
 }
-pick('#closeMenu').onclick=()=>menu.close()
-menu.onclick=e=>{if(e.target===menu)menu.close()}
-const topics=all('article'),topicAnchors=all('nav a')
-function neighbors(){
- const visible=topics.filter(t=>!t.hidden)
- visible.forEach((t,i)=>{
- const bar=t.querySelector('.topicLinks')
- bar.replaceChildren()
- for(const [item,label] of [[visible[i-1],'← Previous topic'],[visible[i+1],'Next topic →']]){
- if(!item)continue
- const link=document.createElement('a')
- link.href='#'+item.id
- link.textContent=label
- bar.append(link)
+query.oninput=library
+$('#open').onclick=()=>{
+ drawer.showModal()
+ $('#close').focus({preventScroll:true})
+ rail.scrollTop=0
+}
+$('#close').onclick=()=>drawer.close()
+drawer.onclick=e=>{if(e.target===drawer)drawer.close()}
+$('nav').onclick=e=>{
+ const link=e.target.closest('a')
+ if(!link)return
+ e.preventDefault()
+ if(drawer.open){drawer.close();query.value='';filter.value=''}
+ go(+link.hash.slice(6))
+}
+function go(n){
+ if(n<0||n>=topics.length)return
+ if(location.hash==='#topic'+n)page()
+ else location.hash='topic'+n
+}
+$('#prev').onclick=()=>go(index-1)
+$('#next').onclick=()=>go(index+1)
+function page(){
+ const n=Number(location.hash.match(/^#topic(\d+)$/)?.[1]||0)
+ index=topics[n]?n:0
+ const t=topics[index]
+ document.title=t.title+' · Interview Fieldbook'
+ $('#domain').textContent=t.group
+ $('#number').textContent='TOPIC '+num(index)
+ $('#position').textContent=num(index)+' / '+topics.length
+ $('h1').textContent=t.title
+ $('#prev').disabled=!index
+ $('#next').disabled=index===topics.length-1
+ $('#checklist').open=false
+ $('#references').innerHTML='Further reading · '+t.refs.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join(' · ')
+ library()
+ const active=$('nav [aria-current]')
+ if(!mobile.matches&&active){
+ const y=active.getBoundingClientRect().top
+ if(y<220||y>innerHeight-60)rail.scrollTop+=y-innerHeight/2
  }
- })
- all('nav h3').forEach(h=>{
- let a=h.nextElementSibling
- while(a && a.matches('a') && a.hidden)a=a.nextElementSibling
- h.hidden=!a || !a.matches('a')
- })
+ display()
+ $('h1').focus({preventScroll:true})
 }
-topics.forEach(t=>{
- const bar=document.createElement('div')
- bar.className='topicLinks'
- t.append(bar)
-})
-neighbors()
-pick('#query').addEventListener('input',neighbors)
-nav.addEventListener('click',e=>{
- const a=e.target.closest('a')
- if(!a)return
- if(menu.open)menu.close()
- stop()
-})
-function highlight(){
- topicAnchors.forEach(a=>{
- if(a.hash===location.hash)a.setAttribute('aria-current','location')
- else a.removeAttribute('aria-current')
- })
+window.addEventListener('hashchange',page)
+list('.modes button').forEach((b,i)=>b.onclick=()=>{mode=i;display()})
+function display(){
+ cleanup();cleanup=()=>{}
+ window.scrollTo(0,0)
+ const t=topics[index],a=$('article')
+ list('.modes button').forEach((b,i)=>b.setAttribute('aria-pressed',mode===i))
+ if(mode===0){
+ a.innerHTML='<section class="lead"><b>When to use it</b><p>'+esc(t.cue)+'</p><div class="cost">'+esc(t.cost)+'</div></section>'+
+ '<section class="rule"><b>Decision rule</b><p>'+esc(t.rule)+'</p></section>'+
+ '<section class="trap"><b>Watch for</b><p>'+esc(t.trap)+'</p></section>'+
+ '<details><summary>Try a follow-up</summary><p>'+esc(t.q)+'</p><details><summary>Show answer</summary><p>'+esc(t.answer)+'</p></details></details>'
+ }else if(mode===1){
+ a.innerHTML='<p>'+esc(t.desc)+'</p><div class="cost">'+esc(t.cost)+'</div><div id="trace"></div><section><div class="flex"><b>Implementation</b><select aria-label="Code language"><option>C#</option><option>Java</option><option>Compare</option></select></div><div id="code"></div><b>Check your result</b><p>Each expression should return true.</p><pre>'+esc([t.test,t.edge].filter(Boolean).join('\n\n'))+'</pre><small>Tested with .NET 10 and JDK 21. Methods belong inside Guide. Use System and System.Collections.Generic in C# or java.util.* in Java.</small></section>'
+ cleanup=mountTrace($('#trace'),t.lesson)
+ const select=document.querySelector('article select')
+ select.selectedIndex=lang
+ select.onchange=()=>{
+ lang=select.selectedIndex
+ $('#code').innerHTML=t.code.map((code,i)=>lang===i||lang===2?'<h4>'+(i?'Java':'C#')+'</h4><pre>'+esc(code)+'</pre>':'').join('')
+ }
+ select.onchange()
+ }else interview(t,a)
 }
-window.addEventListener('hashchange',highlight)
-highlight()
+function interview(t,a){
+ let round=0,timer,started
+ function ask(){
+ clearInterval(timer)
+ a.innerHTML='<section class="lead"><div class="flex"><b>'+(round?'Follow-up · 2 / 2':'Scenario · 1 / 2')+'</b><output id="time">00:00</output></div><h2>'+esc(round?t.q:t.prompt)+'</h2><p>Answer aloud. Explain your choice and test one assumption.</p><div class="actions"><button id="clock">Start timer</button><button class="primary" id="reveal">Reveal answer</button></div></section><div id="answer" aria-live="polite"></div>'
+ $('#clock').onclick=()=>{
+ clearInterval(timer);started=Date.now();$('#time').textContent='00:00';$('#clock').textContent='Restart timer'
+ timer=setInterval(()=>{const s=Math.floor((Date.now()-started)/1000);$('#time').textContent=[Math.floor(s/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')},500)
+ }
+ $('#reveal').onclick=()=>{
+ clearInterval(timer);$('#clock').disabled=true;$('#reveal').disabled=true
+ $('#answer').innerHTML='<section class="rule"><b>Model answer</b><p>'+esc(round?t.answer:t.solution)+'</p></section><section class="trap"><b>Check your reasoning</b><p>'+esc(t.trap)+'</p><button id="again">'+(round?'Retry scenario':'Try follow-up →')+'</button></section>'
+ $('#again').onclick=()=>{round=1-round;ask();window.scrollTo(0,0)}
+ }
+ }
+ ask();cleanup=()=>clearInterval(timer)
+}
+page()
 
-</script></html>
+
+</script></body></html>

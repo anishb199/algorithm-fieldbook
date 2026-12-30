@@ -466,6 +466,31 @@ public class Guide {
         if (!(Choose(new Fast())==2 && Choose(new ShortRoute())==1)) throw new Exception("Strategy");
         if (!(NotifyBoth()==6)) throw new Exception("Observer");
         if (!(new PlanBuilder().Attempts(3).Build().attempts==3 && new PlanBuilder().Build().attempts==1)) throw new Exception("Builder");
-        Console.WriteLine("37 checks passed");
+        if (!(Bits(1)==1)) throw new Exception("Edge 0");
+        if (!(Sum(new int[]{},0)==0)) throw new Exception("Edge 1");
+        if (!(Pairs(1)==0)) throw new Exception("Edge 2");
+        if (!(Frequency(new int[]{},8)==0)) throw new Exception("Edge 3");
+        if (!(!Find(new Node(1),2))) throw new Exception("Edge 4");
+        if (!(Join(new int[]{2})==0)) throw new Exception("Edge 5");
+        if (!(Distance(new int[][]{new int[]{},new int[]{}},0,1)==-1)) throw new Exception("Edge 6");
+        if (!(!Matrix(2,new int[][]{new int[]{0,1}})[1][0])) throw new Exception("Edge 7");
+        if (!(FirstJob(new int[]{})==-1)) throw new Exception("Edge 8");
+        if (!(Sort(new int[]{2,2,1})[0]==1)) throw new Exception("Edge 9");
+        if (!(Search(new int[]{4},5)==-1)) throw new Exception("Edge 10");
+        if (!(Lower(new int[]{1,2},3)==2)) throw new Exception("Edge 11");
+        if (!(Longest(new int[]{0,0,1},0)==2)) throw new Exception("Edge 12");
+        if (!(Waits(new int[]{2,2})[0]==0)) throw new Exception("Edge 13");
+        if (!(Kth(new int[]{-2,-5},1)==-2)) throw new Exception("Edge 14");
+        if (!(!Subset(new int[]{1,2},0,4))) throw new Exception("Edge 15");
+        if (!(!PairSum(new int[]{1,2},4))) throw new Exception("Edge 16");
+        if (!(Prefix(new int[]{})[0]==0)) throw new Exception("Edge 17");
+        if (!(MoveZeros(new int[]{0,0})[1]==0)) throw new Exception("Edge 18");
+        if (!(Reverse(new Link(7,null)).value==7)) throw new Exception("Edge 19");
+        if (!(Blocks(new int[][]{})==0)) throw new Exception("Edge 20");
+        if (!(Best(new int[]{})==0)) throw new Exception("Edge 21");
+        if (!(!Balanced("]") && Balanced(""))) throw new Exception("Edge 22");
+        if (!(Share(new int[]{0,1})==7)) throw new Exception("Edge 23");
+        if (!(Unique(new int[]{})==0)) throw new Exception("Edge 24");
+        Console.WriteLine("62 checks passed");
     }
 }

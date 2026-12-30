@@ -1,14 +1,21 @@
-# Algorithm Fieldbook
+# Interview Fieldbook
 
-[Open the interactive guide](https://anishb199.github.io/algorithm-fieldbook/)
+[Open Interview Fieldbook](https://anishb199.github.io/algorithm-fieldbook/)
 
-37 illustrated walkthroughs with C# and Java examples, practice questions and complexity notes. On mobile, tap Topics to search and jump to a concept. Use NeetCode Solutions in the header to open the external solution library. Use Next, Back, Play or the slider to inspect each step.
+A mobile-friendly reference for coding and software design interviews. The original Pages address and all 37 topic anchors are preserved. Save index.html for offline study. External references need a connection.
 
-Study C# and Java fundamentals, all five SOLID principles, Factory Method, Strategy, Observer and Builder using the section links above the checklist. The additional lessons and traces live in src/interview.cjs. Use .NET 10 and JDK 21 to run the examples as tested. Each program runs 37 checks on startup. Tests use small illustrative inputs, not exhaustive coverage.
+## Study modes
 
-For offline use, download index.html and open it in a browser. The guide has no external dependencies.
+- Quick Recall shows recognition cues, a decision rule and a failure case.
+- Deep Dive pairs a step-by-step walkthrough with C# and Java examples and checks.
+- Interview includes an optional timer, a scenario, a follow-up and hidden answers.
 
-Run node build.cjs with Node 20+ to rebuild the single-page guide and the two source files in outputs.
+Use Topics on phones or the sidebar on desktop. Search by concept or code, or select a section. Previous and Next keep the current mode. The timer measures one attempt and does not save results.
 
+## Build and test
 
+Run node build.cjs with Node 20 or newer. The site has no runtime dependencies. Edit src/recall.txt for the six editorial fields, src/topics.cjs and src/interview.cjs for examples, and src/traces.cjs for algorithm walkthroughs. Keep topic order stable to preserve links. The renderer and navigation live in src/app.js, src/steps.js and src/shell.html.
 
+Run javac -d work outputs/Guide.java then java -cp work Guide with JDK 21. Run the C# file as the sole program in a .NET 10 console project. Each has 37 primary checks plus 25 additional cases. These illustrative checks do not exhaust all inputs.
+
+For UI regression checks, install jsdom 26 as a development dependency and run node verify.cjs. This checks 37 topics in three modes with mobile and desktop media-query settings. Use a browser to check actual viewport layout.
