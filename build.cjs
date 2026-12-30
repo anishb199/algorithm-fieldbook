@@ -1,9 +1,10 @@
 const fs=require('fs'),cards=require('./src/topics.cjs')
+const variants=require('./src/templates.cjs')
 const langs=['C#','Java']
 for(let i=0;i<2;i++){
 const convert=s=>s.replace(/\[([^\[\]|]+)\|([^\[\]|]+)\]/g,(_,a,b)=>i?b:a).replaceAll('for@',i?'for':'foreach').replaceAll('@',i?':':'in').replaceAll('#',i?'length':'Length').replaceAll('bool',i?'boolean':'bool')
 for(const c of cards)if(c.code)c[i]=(c.code.includes('class]')?'':'static ')+convert(c.code).replace('~x~','[x]')
-let src=(i?'import java.util.*;':'using System;\nusing System.Collections.Generic;')+'\npublic class Guide {\n'+cards.map(c=>'    // '+c.title+'\n    '+c[i].replaceAll('\n','\n    ')).join('\n\n')+'\n    public static void '+(i?'main(String[] args)':'Main()')+' {\n'+cards.map(c=>'        if (!('+c.test+')) throw new '+(i?'RuntimeException':'Exception')+'("'+c.title+'");').join('\n')+'\n        '+(i?'System.out.println':'Console.WriteLine')+'("' + cards.length + ' checks passed");\n    }\n}\n'
+let src=(i?'import java.util.*;':'using System;\nusing System.Collections.Generic;')+'\npublic class Guide {\n'+cards.map(c=>'    // '+c.title+'\n    '+c[i].replaceAll('\n','\n    ')).join('\n\n')+variants.map(v=>'\n    // '+v.title+'\n    '+v.code[i].replaceAll('\n','\n    ')).join('')+'\n    public static void '+(i?'main(String[] args)':'Main()')+' {\n'+cards.map(c=>'        if (!('+c.test+')) throw new '+(i?'RuntimeException':'Exception')+'("'+c.title+'");').join('\n')+'\n        '+(i?'System.out.println':'Console.WriteLine')+'("' + cards.length + ' checks passed");\n    }\n}\n'
 fs.writeFileSync('outputs/Guide.'+(i?'java':'cs'),src)
 }
 
@@ -26,10 +27,10 @@ const data=cards.map((c,i)=>{
 })
 for(const ext of ['java','cs']){
  const path='outputs/Guide.'+ext
- const extra=edges.map((expr,i)=>'        if (!('+expr+')) throw new '+(ext==='cs'?'Exception':'RuntimeException')+'("Edge '+i+'");').join('\n')
- fs.writeFileSync(path,fs.readFileSync(path,'utf8').replace('        '+(ext==='cs'?'Console.WriteLine':'System.out.println')+'("37 checks passed");',extra+'\n        '+(ext==='cs'?'Console.WriteLine':'System.out.println')+'("'+(edges.length+cards.length)+' checks passed");'))
+ const extra=edges.concat(variants.map(v=>v.check[ext==='cs'?0:1])).map((expr,i)=>'        if (!('+expr+')) throw new '+(ext==='cs'?'Exception':'RuntimeException')+'("Edge '+i+'");').join('\n')
+ fs.writeFileSync(path,fs.readFileSync(path,'utf8').replace('        '+(ext==='cs'?'Console.WriteLine':'System.out.println')+'("37 checks passed");',extra+'\n        '+(ext==='cs'?'Console.WriteLine':'System.out.println')+'("'+(edges.length+cards.length+variants.length)+' checks passed");'))
 }
-const js='const topics='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n'+read('steps.js')+'\n'+read('app.js')
+const js='const variants='+JSON.stringify(variants)+';\nconst topics='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n'+read('steps.js')+'\n'+read('app.js')+'\n'+read('practice.js')+'\n'+read('review.js')+'\npage()'
 new Function(js)
 const html=read('shell.html').replace('/* STYLE */',()=>read('dark.css')).replace('/* APP */',()=>js)
 for(const path of ['index.html','outputs/Fieldbook.html','outputs/Interview-Fieldbook.html'])fs.writeFileSync(path,html)

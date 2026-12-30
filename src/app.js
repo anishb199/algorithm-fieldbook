@@ -76,6 +76,7 @@ list('.modes button').forEach((b,i)=>b.onclick=()=>{mode=i;display()})
 function display(){
  cleanup();cleanup=()=>{}
  window.scrollTo(0,0)
+ statusBar();practice();rating()
  const t=topics[index],a=$('article')
  list('.modes button').forEach((b,i)=>b.setAttribute('aria-pressed',mode===i))
  if(mode===0){
@@ -107,11 +108,10 @@ function interview(t,a){
  $('#reveal').onclick=()=>{
  clearInterval(timer);$('#clock').disabled=true;$('#reveal').disabled=true
  $('#answer').innerHTML='<section class="rule"><b>Model answer</b><p>'+esc(round?t.answer:t.solution)+'</p></section><section class="trap"><b>Check your reasoning</b><p>'+esc(t.trap)+'</p><button id="again">'+(round?'Retry scenario':'Try follow-up →')+'</button></section>'
+ $('#answer').insertAdjacentHTML('beforeend','<button id="rateNow">Rate recall ↓</button>')
+ $('#rateNow').onclick=()=>$('#rating').scrollIntoView({block:'center'})
  $('#again').onclick=()=>{round=1-round;ask();window.scrollTo(0,0)}
  }
  }
  ask();cleanup=()=>clearInterval(timer)
 }
-page()
-
-

@@ -436,6 +436,84 @@ public class Guide {
         }
         public Plan Build() { return new Plan(n); }
     }
+    // First true in a range
+    static int FirstTrue(int lo, int hi, java.util.function.IntPredicate ok) {
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (ok.test(mid)) hi = mid;
+            else lo = mid + 1;
+        }
+        return lo;
+    }
+    // Fixed window maximum sum
+    static long MaxWindow(int[] a, int k) {
+        if (k < 1 || k > a.length)
+            throw new IllegalArgumentException();
+        long sum = 0;
+        for (int i = 0; i < k; i++) sum += a[i];
+        long best = sum;
+        for (int r = k; r < a.length; r++) {
+            sum += (long)a[r] - a[r-k];
+            best = Math.max(best, sum);
+        }
+        return best;
+    }
+    // Exact sum with negative values
+    static long CountRanges(int[] a, int target) {
+        var seen = new HashMap<Long,Long>();
+        seen.put(0L, 1L);
+        long sum = 0, count = 0;
+        for (int x : a) {
+            sum += x;
+            count += seen.getOrDefault(sum-target, 0L);
+            seen.merge(sum, 1L, Long::sum);
+        }
+        return count;
+    }
+    // Multi-source BFS
+    static int[] Nearest(int[][] g, int[] starts) {
+        int[] d = new int[g.length];
+        Arrays.fill(d, -1);
+        var q = new ArrayDeque<Integer>();
+        for (int s : starts) {
+            if (d[s] == 0) continue;
+            d[s] = 0;
+            q.add(s);
+        }
+        while (q.size() > 0) {
+            int u = q.remove();
+            for (int v : g[u]) {
+                if (d[v] >= 0) continue;
+                d[v] = d[u] + 1;
+                q.add(v);
+            }
+        }
+        return d;
+    }
+    // Partition around a pivot
+    static int Partition(int[] a, int pivot) {
+        int w = 0;
+        for (int r = 0; r < a.length; r++) {
+            if (a[r] >= pivot) continue;
+            int temp = a[w];
+            a[w++] = a[r];
+            a[r] = temp;
+        }
+        return w;
+    }
+    // Memoized subset search
+    static boolean Reach(int[] a, int i, long need,
+        Map<String,Boolean> memo) {
+        if (need == 0) return true;
+        if (i == a.length) return false;
+        var key = i + "/" + need;
+        if (memo.containsKey(key))
+            return memo.get(key);
+        var found = Reach(a, i+1, need, memo)
+            || Reach(a, i+1, need-a[i], memo);
+        memo.put(key, found);
+        return found;
+    }
     public static void main(String[] args) {
         if (!(Bits(13)==4 && Bits(0)==0)) throw new RuntimeException("Big O notation");
         if (!(Sum(new int[]{3,4},2)==7)) throw new RuntimeException("Recursion guide");
@@ -499,6 +577,12 @@ public class Guide {
         if (!(!Balanced("]") && Balanced(""))) throw new RuntimeException("Edge 22");
         if (!(Share(new int[]{0,1})==7)) throw new RuntimeException("Edge 23");
         if (!(Unique(new int[]{})==0)) throw new RuntimeException("Edge 24");
-        System.out.println("62 checks passed");
+        if (!(FirstTrue(0,10,x -> x>=6)==6 && FirstTrue(0,5,x -> false)==5)) throw new RuntimeException("Edge 25");
+        if (!(MaxWindow(new int[]{-5,-2,-1},2)==-3)) throw new RuntimeException("Edge 26");
+        if (!(CountRanges(new int[]{1,-1,0},0)==3)) throw new RuntimeException("Edge 27");
+        if (!(Nearest(new int[][]{new int[]{1},new int[]{},new int[]{1}},new int[]{0,2})[1]==1)) throw new RuntimeException("Edge 28");
+        if (!(Partition(new int[]{4,1,3,2},3)==2)) throw new RuntimeException("Edge 29");
+        if (!(Reach(new int[]{2,-3},0,-1,new HashMap<String,Boolean>()))) throw new RuntimeException("Edge 30");
+        System.out.println("68 checks passed");
     }
 }

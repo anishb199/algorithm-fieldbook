@@ -10,12 +10,20 @@ A mobile-friendly reference for coding and software design interviews. The origi
 - Deep Dive pairs a step-by-step walkthrough with C# and Java examples and checks.
 - Interview includes an optional timer, a scenario, a follow-up and hidden answers.
 
-Use Topics on phones or the sidebar on desktop. Search by concept or code, or select a section. Previous and Next keep the current mode. The timer measures one attempt and does not save results.
+Use Topics on phones or the sidebar on desktop. Search by concept or code, or select a section. Previous and Next keep the current mode. Timer durations are not saved. Only manually selected ratings affect the review schedule.
 
 ## Build and test
 
 Run node build.cjs with Node 20 or newer. The site has no runtime dependencies. Edit src/recall.txt for the six editorial fields, src/topics.cjs and src/interview.cjs for examples, and src/traces.cjs for algorithm walkthroughs. Keep topic order stable to preserve links. The renderer and navigation live in src/app.js, src/steps.js and src/shell.html.
 
-Run javac -d work outputs/Guide.java then java -cp work Guide with JDK 21. Run the C# file as the sole program in a .NET 10 console project. Each has 37 primary checks plus 25 additional cases. These illustrative checks do not exhaust all inputs.
+Run javac -d work outputs/Guide.java then java -cp work Guide with JDK 21. Run the C# file as the sole program in a .NET 10 console project. Each has 37 primary checks, 25 additional cases and six template checks. These illustrative checks do not exhaust all inputs.
 
 For UI regression checks, install jsdom 26 as a development dependency and run node verify.cjs. This checks 37 topics in three modes with mobile and desktop media-query settings. Use a browser to check actual viewport layout.
+## Practice and review
+
+Choose **Find pattern** to work from a clue to an approach. Each topic has a practice drill and a template browser. The browser includes 37 starting examples and six additional reusable methods per language. External LeetCode practice links require internet access.
+
+Use **Save** to bookmark a topic. Select **Review** to see saved topics, due items, weaker areas and scheduled reviews. Rate recall after a study attempt. Again is due in ten minutes, Hard in one day, Good in three days and Easy in seven days. Ratings set fixed intervals. Reviews appear in the app without push notifications.
+
+Progress lives in local storage for this browser and site. Open Review → Schedule & data transfer to export JSON or import a backup on another device. Review the number of newer records before merging. The latest edit wins per topic, including bookmark changes. No progress data is committed to the repository.
+

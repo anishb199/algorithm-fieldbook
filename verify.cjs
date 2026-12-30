@@ -46,5 +46,52 @@ assert.equal(frames,155)
 $('#search').value='sliding window';$('#search').oninput()
 assert.ok($('nav a[href="#topic12"]'))
 console.log(mobile?'mobile':'desktop',frames,'frames, 111 views passed')
+
+const key='interview-fieldbook-v1'
+const record=()=>JSON.parse(w.localStorage.getItem(key)).items[0]
+click('#save');assert(record().saved)
+const now=w.Date.now()
+click('[data-grade="0"]')
+assert(Math.abs(record().due-now-600000)<2000)
+w.Date.now=()=>now+601000
+click('#reviews');assert.equal(all('[data-review]').length,1)
+click('[data-view="saved"]');assert.equal(all('[data-review]').length,1)
+click('#done');click('#undo');assert.equal(record().grade,-1)
+for(const g of [1,2,3]){
+ click('[data-grade="'+g+'"]')
+ const expected=new Date()
+ expected.setDate(expected.getDate()+[0,1,3,7][g])
+ assert(Math.abs(record().due-expected)<3000)
+}
+assert.throws(()=>w.valid('{"version":1,"items":[{"id":70}]}'))
+assert.equal(w.valid(w.pack())[36].grade,3)
+assert.equal(w.valid(w.pack())[36].saved,true)
+const routes=new Set()
+click('#finder')
+for(let i=0;i<8;i++){
+ click('[data-route="'+i+'"]')
+ const count=all('[data-route]').length
+ for(let j=0;j<count;j++){
+ click('[data-route="'+j+'"]')
+ routes.add($('#studyBody h2').textContent)
+ click('#up')
+ }
+ click('#up')
+}
+assert.equal(routes.size,37)
+click('#done')
+click('#templates')
+assert.equal(all('#snippet option').length,43)
+for(let i=0;i<43;i++){
+ $('#snippet').value=i;$('#snippet').dispatchEvent(new w.Event('change'))
+ for(const id of ['#java','#cs']){
+ click(id)
+ assert($('#source').textContent.length>25)
+ assert(!$('#source').textContent.includes('~'))
+ }
+}
+click('#done')
+console.log('Review, storage, decision tree and templates passed')
 w.close()
 }
+

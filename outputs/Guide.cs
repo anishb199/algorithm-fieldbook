@@ -428,6 +428,84 @@ public class Guide {
         }
         public Plan Build() { return new Plan(n); }
     }
+    // First true in a range
+    static int FirstTrue(int lo, int hi, Func<int,bool> ok) {
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (ok(mid)) hi = mid;
+            else lo = mid + 1;
+        }
+        return lo;
+    }
+    // Fixed window maximum sum
+    static long MaxWindow(int[] a, int k) {
+        if (k < 1 || k > a.Length)
+            throw new ArgumentException();
+        long sum = 0;
+        for (int i = 0; i < k; i++) sum += a[i];
+        long best = sum;
+        for (int r = k; r < a.Length; r++) {
+            sum += (long)a[r] - a[r-k];
+            best = Math.Max(best, sum);
+        }
+        return best;
+    }
+    // Exact sum with negative values
+    static long CountRanges(int[] a, int target) {
+        var seen = new Dictionary<long,long>();
+        seen[0] = 1;
+        long sum = 0, count = 0;
+        foreach (int x in a) {
+            sum += x;
+            count += seen.GetValueOrDefault(sum-target);
+            seen[sum] = seen.GetValueOrDefault(sum) + 1;
+        }
+        return count;
+    }
+    // Multi-source BFS
+    static int[] Nearest(int[][] g, int[] starts) {
+        int[] d = new int[g.Length];
+        Array.Fill(d, -1);
+        var q = new Queue<int>();
+        foreach (int s in starts) {
+            if (d[s] == 0) continue;
+            d[s] = 0;
+            q.Enqueue(s);
+        }
+        while (q.Count > 0) {
+            int u = q.Dequeue();
+            foreach (int v in g[u]) {
+                if (d[v] >= 0) continue;
+                d[v] = d[u] + 1;
+                q.Enqueue(v);
+            }
+        }
+        return d;
+    }
+    // Partition around a pivot
+    static int Partition(int[] a, int pivot) {
+        int w = 0;
+        for (int r = 0; r < a.Length; r++) {
+            if (a[r] >= pivot) continue;
+            int temp = a[w];
+            a[w++] = a[r];
+            a[r] = temp;
+        }
+        return w;
+    }
+    // Memoized subset search
+    static bool Reach(int[] a, int i, long need,
+        Dictionary<string,bool> memo) {
+        if (need == 0) return true;
+        if (i == a.Length) return false;
+        var key = i + "/" + need;
+        if (memo.ContainsKey(key))
+            return memo[key];
+        var found = Reach(a, i+1, need, memo)
+            || Reach(a, i+1, need-a[i], memo);
+        memo[key] = found;
+        return found;
+    }
     public static void Main() {
         if (!(Bits(13)==4 && Bits(0)==0)) throw new Exception("Big O notation");
         if (!(Sum(new int[]{3,4},2)==7)) throw new Exception("Recursion guide");
@@ -491,6 +569,12 @@ public class Guide {
         if (!(!Balanced("]") && Balanced(""))) throw new Exception("Edge 22");
         if (!(Share(new int[]{0,1})==7)) throw new Exception("Edge 23");
         if (!(Unique(new int[]{})==0)) throw new Exception("Edge 24");
-        Console.WriteLine("62 checks passed");
+        if (!(FirstTrue(0,10,x => x>=6)==6 && FirstTrue(0,5,x => false)==5)) throw new Exception("Edge 25");
+        if (!(MaxWindow(new int[]{-5,-2,-1},2)==-3)) throw new Exception("Edge 26");
+        if (!(CountRanges(new int[]{1,-1,0},0)==3)) throw new Exception("Edge 27");
+        if (!(Nearest(new int[][]{new int[]{1},new int[]{},new int[]{1}},new int[]{0,2})[1]==1)) throw new Exception("Edge 28");
+        if (!(Partition(new int[]{4,1,3,2},3)==2)) throw new Exception("Edge 29");
+        if (!(Reach(new int[]{2,-3},0,-1,new Dictionary<string,bool>()))) throw new Exception("Edge 30");
+        Console.WriteLine("68 checks passed");
     }
 }
