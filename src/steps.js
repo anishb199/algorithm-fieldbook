@@ -135,3 +135,62 @@ show(0)
 pick('#query').addEventListener('input',()=>stop())
 window.addEventListener('hashchange',()=>stop())
 
+
+const menu=pick('#menu'),nav=pick('nav'),mobileLayout=matchMedia('(max-width:900px)')
+function moveMenu(){
+ if(menu.open)menu.close()
+ if(mobileLayout.matches)menu.append(nav)
+ else pick('main').before(nav)
+}
+moveMenu()
+mobileLayout.addEventListener('change',()=>{moveMenu();pick('#query').dispatchEvent(new Event('input'))})
+pick('#browse').onclick=()=>{
+ stop()
+ menu.showModal()
+ pick('#closeMenu').focus({preventScroll:true})
+ menu.scrollTop=0
+}
+pick('#closeMenu').onclick=()=>menu.close()
+menu.onclick=e=>{if(e.target===menu)menu.close()}
+const topics=all('article'),topicAnchors=all('nav a')
+function neighbors(){
+ const visible=topics.filter(t=>!t.hidden)
+ visible.forEach((t,i)=>{
+ const bar=t.querySelector('.topicLinks')
+ bar.replaceChildren()
+ for(const [item,label] of [[visible[i-1],'← Previous topic'],[visible[i+1],'Next topic →']]){
+ if(!item)continue
+ const link=document.createElement('a')
+ link.href='#'+item.id
+ link.textContent=label
+ bar.append(link)
+ }
+ })
+ all('nav h3').forEach(h=>{
+ let a=h.nextElementSibling
+ while(a && a.matches('a') && a.hidden)a=a.nextElementSibling
+ h.hidden=!a || !a.matches('a')
+ })
+}
+topics.forEach(t=>{
+ const bar=document.createElement('div')
+ bar.className='topicLinks'
+ t.append(bar)
+})
+neighbors()
+pick('#query').addEventListener('input',neighbors)
+nav.addEventListener('click',e=>{
+ const a=e.target.closest('a')
+ if(!a)return
+ if(menu.open)menu.close()
+ stop()
+})
+function highlight(){
+ topicAnchors.forEach(a=>{
+ if(a.hash===location.hash)a.setAttribute('aria-current','location')
+ else a.removeAttribute('aria-current')
+ })
+}
+window.addEventListener('hashchange',highlight)
+highlight()
+

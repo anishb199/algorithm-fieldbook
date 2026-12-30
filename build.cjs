@@ -183,10 +183,10 @@ fs.writeFileSync('outputs/Fieldbook.html',`<!doctype html><html lang=en><meta ch
 *{box-sizing:border-box}body{margin:auto;max-width:1500px;background:#f4f5f0;color:#142f35;font:16px/1.55 system-ui}nav{position:fixed;width:278px;top:0;height:100vh;overflow:auto;padding:24px;background:#102e35;color:white}main{margin-left:278px;padding:4vw}a{display:block;color:#deebe9;text-decoration:none;font-size:14px;padding:5px}a:hover,a:focus{background:#28505a}b,small,h3{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1px;color:#007563}nav b,nav h3{color:#91e3bc}h3{margin:24px 0 5px}input,select{font:inherit;padding:9px;border:1px solid #b2c8c5;border-radius:6px;background:white;color:inherit}input{width:100%;margin:18px 0 5px;color:#123}h1{font:normal clamp(38px,5vw,76px)/1 Georgia;margin:16px 0}h2{font:normal 34px Georgia;margin:8px 0}p{max-width:78ch}header{position:sticky;top:0;background:#f4f5f0;padding:12px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bfd0c9}article{scroll-margin-top:86px;background:white;padding:clamp(16px,3vw,40px);margin:24px 0;border-radius:14px;border:1px solid #d7dfdb}strong{background:#dff4e9;padding:6px 10px;display:inline-block;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin:20px 0}pre{margin:0;background:#102932;color:#ecf4f3;padding:16px;overflow:auto;border-radius:9px;font:14px/1.6 Consolas,monospace}pre b{color:#96efc0}summary{cursor:pointer;font-weight:600}details{border-top:1px solid #dde5df;padding-top:14px}body.cs .java,body.java .cs,[hidden]{display:none}
 @media(max-width:800px){nav{position:static;width:auto;height:210px}main{margin:0}}
 @media print{nav,header{display:none}main{margin:0;padding:0}article{break-before:page;margin:0;padding:0;border:none}pre{white-space:pre-wrap;color:black;background:white;font-size:10pt}details p{display:block}}
-</style><nav><b>Fieldbook / 01</b><input type=search id=query placeholder="Search topics or code" aria-label="Search topics or code">
+</style><dialog id="menu" aria-label="Browse topics"></dialog><nav><div class="navtop"><b id=count>19 topics</b><button id="closeMenu" aria-label="Close topics">Close ×</button></div><input type=search id=query placeholder="Search topics or code" aria-label="Search topics or code">
 ${cards.map((c,n)=>(group(n)!=group(n-1)||!n?'<h3>'+group(n)+'</h3>':'')+'<a href="#topic'+n+'">'+num(n)+' &nbsp; '+c.title+'</a>').join('')}</nav>
-<main><small>Interview practice &nbsp; / &nbsp; C# + Java</small><h1>Algorithm Fieldbook</h1><p>Choose a topic, trace the example, then try the question before revealing the answer. Each check should evaluate to true. Place methods inside a class with System and System.Collections.Generic in C#, or java.util.* in Java.</p>
-<header><b id=count>19 topics</b><select aria-label="Example language" id=lang><option value="">Both languages</option><option value=cs>C#</option><option value=java>Java</option></select></header>
+<main><header><button id="browse" aria-haspopup="dialog">☰ Topics</button><select aria-label="Example language" id=lang><option value="">Both languages</option><option value=cs>C#</option><option value=java>Java</option></select><a class="solutions" href="https://neetcode.io/solutions/" target="_blank" rel="noopener noreferrer">NeetCode Solutions ↗</a></header><small>Interview practice &nbsp; / &nbsp; C# + Java</small><h1>Algorithm Fieldbook</h1><p>Choose a topic, trace the example, then try the question before revealing the answer. Each check should evaluate to true. Place methods inside a class with System and System.Collections.Generic in C#, or java.util.* in Java.</p>
+
 ${cards.map((c,n)=>`<article id=topic${n}><small>${num(n)} / ${group(n)}</small><h2>${c.title}</h2><p>${c.desc}</p><strong>${c.cost}</strong><div class=grid>${langs.map((l,i)=>`<pre class="${i?'java':'cs'}"><b>${l}</b>\n\n${esc(c[i])}</pre>`).join('')}</div><small>Check</small><p style="overflow-wrap:anywhere"><code>${esc(c.test)}</code></p><details><summary>${c.q}</summary><p>${c.answer}</p></details></article>`).join('')}
 </main><script>
 const pick=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
@@ -195,14 +195,15 @@ pick('#query').oninput=e=>{
 let total=0
 const links=all('nav a')
 all('article').forEach((el,i)=>{
-el.hidden=links[i].hidden=!el.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase())
-if(!el.hidden)total++
+links[i].hidden=!el.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase())
+el.hidden=!mobileLayout.matches && links[i].hidden; if(!links[i].hidden)total++
 })
 pick('#count').textContent=total?total+' topic'+(total===1?'':'s'):'No matches'
-window.scrollTo(0,0)
+if(!pick('#menu').open)window.scrollTo(0,0)
 }
 </script></html>`)
 
 let html=fs.readFileSync('outputs/Fieldbook.html','utf8').replace('</style>',fs.readFileSync('src/dark.css','utf8')+'</style>').replace('</script>',fs.readFileSync('src/steps.js','utf8')+'</script>').replace('Choose a topic, trace the example, then try the question before revealing the answer.', 'Choose a topic and press Play or Next to trace each change. Mint highlights the active values. Try the question before revealing the answer.')
 fs.writeFileSync('index.html',html)
 fs.writeFileSync('outputs/Fieldbook.html',html)
+

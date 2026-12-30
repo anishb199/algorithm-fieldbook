@@ -16,10 +16,46 @@ button{flex:1;min-height:44px;border-radius:8px;font:bold 15px system-ui;cursor:
 @media(max-width:800px){nav{height:185px}article{padding:14px}main{padding:10px}button{font-size:13px;padding:3px}.row span{flex-basis:65px;font-size:12px}i{min-width:30px;padding:7px}.lab p{min-height:5em}pre{font-size:12px}.grid{display:block}pre+pre{margin-top:12px}h1{font-size:36px}}
 }
 @media print{.lab{display:none}}
-</style><nav><b>Fieldbook / 01</b><input type=search id=query placeholder="Search topics or code" aria-label="Search topics or code">
+
+@media screen {
+#browse,#closeMenu{display:none}
+header{gap:8px;justify-content:flex-start;padding:8px 0}
+.solutions{margin-left:auto;color:#87ead6;font-weight:600;padding:11px 4px}
+.solutions:hover{border-radius:7px}
+nav a[aria-current]{background:#223e4c;color:#8cf3dc;border-radius:7px}
+.topicLinks{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.topicLinks a{color:#87ead6;border:1px solid #355266;padding:11px;border-radius:8px}
+.topicLinks a:last-child{margin-left:auto}
+main{padding-top:0}header+small{display:block;margin-top:24px}
+@media(max-width:900px){
+main{margin:0;padding:0 12px 30px}
+body:has(dialog[open]){overflow:hidden}
+dialog{background:#101b2b;color:white;border:1px solid #364965;border-radius:16px;padding:0;width:min(94vw,460px);max-width:100%;max-height:92dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#030812cf}
+nav{position:static;width:auto;height:auto;overflow:visible;padding:0 16px 20px}
+.navtop{position:sticky;top:0;background:#101b2b;display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+nav input{margin:4px 0;min-height:46px}
+nav a{font-size:16px;min-height:46px;padding:10px 6px;border-bottom:1px solid #203349}
+#browse,#closeMenu{display:block;flex:none;font-size:15px;padding:0 11px}
+header{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding:7px 0 0}
+header select{min-width:0;width:100%;height:44px}
+.solutions{margin:0;grid-column:1/-1;text-align:center;padding:10px 0;min-height:44px}
+article{scroll-margin-top:106px;padding:clamp(10px,3vw,20px);overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;tab-size:2}
+.stage,.row,.row div{min-width:0}.row div{flex:1}
+.lab{padding:10px}
+footer{gap:5px}footer button{min-width:0;padding:2px}
+summary{min-height:44px}
+}
+@media(max-height:500px) and (min-width:520px){
+header{display:flex;gap:10px;padding:4px 0}header select{width:auto}.solutions{margin-left:auto}article{scroll-margin-top:60px}
+}
+}
+@media print{.topicLinks,dialog{display:none}}
+</style><dialog id="menu" aria-label="Browse topics"></dialog><nav><div class="navtop"><b id=count>19 topics</b><button id="closeMenu" aria-label="Close topics">Close ×</button></div><input type=search id=query placeholder="Search topics or code" aria-label="Search topics or code">
 <h3>Fundamentals</h3><a href="#topic0">01 &nbsp; Big O notation</a><a href="#topic1">02 &nbsp; Recursion guide</a><a href="#topic2">03 &nbsp; Nested loop complexity</a><h3>Data structures</h3><a href="#topic3">04 &nbsp; HashMap crash course</a><a href="#topic4">05 &nbsp; Tree crash course</a><a href="#topic5">06 &nbsp; Heap crash course</a><a href="#topic6">07 &nbsp; Graph crash course</a><a href="#topic7">08 &nbsp; Graph input types</a><a href="#topic8">09 &nbsp; Data structures in the real world</a><h3>Patterns</h3><a href="#topic9">10 &nbsp; Sorting algorithms</a><a href="#topic10">11 &nbsp; Binary search</a><a href="#topic11">12 &nbsp; Binary search variations</a><a href="#topic12">13 &nbsp; Sliding window</a><a href="#topic13">14 &nbsp; Monotonic stack</a><a href="#topic14">15 &nbsp; Top K pattern</a><a href="#topic15">16 &nbsp; Backtracking patterns</a><a href="#topic16">17 &nbsp; Patterns explained</a><a href="#topic17">18 &nbsp; Coding patterns list</a><h3>Interview prep</h3><a href="#topic18">19 &nbsp; Interview terms</a></nav>
-<main><small>Interview practice &nbsp; / &nbsp; C# + Java</small><h1>Algorithm Fieldbook</h1><p>Choose a topic and press Play or Next to trace each change. Mint highlights the active values. Try the question before revealing the answer. Each check should evaluate to true. Place methods inside a class with System and System.Collections.Generic in C#, or java.util.* in Java.</p>
-<header><b id=count>19 topics</b><select aria-label="Example language" id=lang><option value="">Both languages</option><option value=cs>C#</option><option value=java>Java</option></select></header>
+<main><header><button id="browse" aria-haspopup="dialog">☰ Topics</button><select aria-label="Example language" id=lang><option value="">Both languages</option><option value=cs>C#</option><option value=java>Java</option></select><a class="solutions" href="https://neetcode.io/solutions/" target="_blank" rel="noopener noreferrer">NeetCode Solutions ↗</a></header><small>Interview practice &nbsp; / &nbsp; C# + Java</small><h1>Algorithm Fieldbook</h1><p>Choose a topic and press Play or Next to trace each change. Mint highlights the active values. Try the question before revealing the answer. Each check should evaluate to true. Place methods inside a class with System and System.Collections.Generic in C#, or java.util.* in Java.</p>
+
 <article id=topic0><small>01 / Fundamentals</small><h2>Big O notation</h2><p>Count how often the expensive step runs as input grows. A lookup by index takes constant time, a scan takes linear time and halving the remaining range gives logarithmic time. Here each division discards one binary digit of a positive integer.</p><strong>O(log(n + 2)) time · O(1) space</strong><div class=grid><pre class="cs"><b>C#</b>
 
 static int Bits(int n) {
@@ -404,11 +440,11 @@ pick('#query').oninput=e=>{
 let total=0
 const links=all('nav a')
 all('article').forEach((el,i)=>{
-el.hidden=links[i].hidden=!el.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase())
-if(!el.hidden)total++
+links[i].hidden=!el.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase())
+el.hidden=!mobileLayout.matches && links[i].hidden; if(!links[i].hidden)total++
 })
 pick('#count').textContent=total?total+' topic'+(total===1?'':'s'):'No matches'
-window.scrollTo(0,0)
+if(!pick('#menu').open)window.scrollTo(0,0)
 }
 const lessons=[]
 let frames
@@ -546,5 +582,64 @@ show(0)
 })
 pick('#query').addEventListener('input',()=>stop())
 window.addEventListener('hashchange',()=>stop())
+
+
+const menu=pick('#menu'),nav=pick('nav'),mobileLayout=matchMedia('(max-width:900px)')
+function moveMenu(){
+ if(menu.open)menu.close()
+ if(mobileLayout.matches)menu.append(nav)
+ else pick('main').before(nav)
+}
+moveMenu()
+mobileLayout.addEventListener('change',()=>{moveMenu();pick('#query').dispatchEvent(new Event('input'))})
+pick('#browse').onclick=()=>{
+ stop()
+ menu.showModal()
+ pick('#closeMenu').focus({preventScroll:true})
+ menu.scrollTop=0
+}
+pick('#closeMenu').onclick=()=>menu.close()
+menu.onclick=e=>{if(e.target===menu)menu.close()}
+const topics=all('article'),topicAnchors=all('nav a')
+function neighbors(){
+ const visible=topics.filter(t=>!t.hidden)
+ visible.forEach((t,i)=>{
+ const bar=t.querySelector('.topicLinks')
+ bar.replaceChildren()
+ for(const [item,label] of [[visible[i-1],'← Previous topic'],[visible[i+1],'Next topic →']]){
+ if(!item)continue
+ const link=document.createElement('a')
+ link.href='#'+item.id
+ link.textContent=label
+ bar.append(link)
+ }
+ })
+ all('nav h3').forEach(h=>{
+ let a=h.nextElementSibling
+ while(a && a.matches('a') && a.hidden)a=a.nextElementSibling
+ h.hidden=!a || !a.matches('a')
+ })
+}
+topics.forEach(t=>{
+ const bar=document.createElement('div')
+ bar.className='topicLinks'
+ t.append(bar)
+})
+neighbors()
+pick('#query').addEventListener('input',neighbors)
+nav.addEventListener('click',e=>{
+ const a=e.target.closest('a')
+ if(!a)return
+ if(menu.open)menu.close()
+ stop()
+})
+function highlight(){
+ topicAnchors.forEach(a=>{
+ if(a.hash===location.hash)a.setAttribute('aria-current','location')
+ else a.removeAttribute('aria-current')
+ })
+}
+window.addEventListener('hashchange',highlight)
+highlight()
 
 </script></html>

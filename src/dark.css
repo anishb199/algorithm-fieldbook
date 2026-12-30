@@ -11,3 +11,39 @@ button{flex:1;min-height:44px;border-radius:8px;font:bold 15px system-ui;cursor:
 @media(max-width:800px){nav{height:185px}article{padding:14px}main{padding:10px}button{font-size:13px;padding:3px}.row span{flex-basis:65px;font-size:12px}i{min-width:30px;padding:7px}.lab p{min-height:5em}pre{font-size:12px}.grid{display:block}pre+pre{margin-top:12px}h1{font-size:36px}}
 }
 @media print{.lab{display:none}}
+
+@media screen {
+#browse,#closeMenu{display:none}
+header{gap:8px;justify-content:flex-start;padding:8px 0}
+.solutions{margin-left:auto;color:#87ead6;font-weight:600;padding:11px 4px}
+.solutions:hover{border-radius:7px}
+nav a[aria-current]{background:#223e4c;color:#8cf3dc;border-radius:7px}
+.topicLinks{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.topicLinks a{color:#87ead6;border:1px solid #355266;padding:11px;border-radius:8px}
+.topicLinks a:last-child{margin-left:auto}
+main{padding-top:0}header+small{display:block;margin-top:24px}
+@media(max-width:900px){
+main{margin:0;padding:0 12px 30px}
+body:has(dialog[open]){overflow:hidden}
+dialog{background:#101b2b;color:white;border:1px solid #364965;border-radius:16px;padding:0;width:min(94vw,460px);max-width:100%;max-height:92dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#030812cf}
+nav{position:static;width:auto;height:auto;overflow:visible;padding:0 16px 20px}
+.navtop{position:sticky;top:0;background:#101b2b;display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+nav input{margin:4px 0;min-height:46px}
+nav a{font-size:16px;min-height:46px;padding:10px 6px;border-bottom:1px solid #203349}
+#browse,#closeMenu{display:block;flex:none;font-size:15px;padding:0 11px}
+header{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding:7px 0 0}
+header select{min-width:0;width:100%;height:44px}
+.solutions{margin:0;grid-column:1/-1;text-align:center;padding:10px 0;min-height:44px}
+article{scroll-margin-top:106px;padding:clamp(10px,3vw,20px);overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;tab-size:2}
+.stage,.row,.row div{min-width:0}.row div{flex:1}
+.lab{padding:10px}
+footer{gap:5px}footer button{min-width:0;padding:2px}
+summary{min-height:44px}
+}
+@media(max-height:500px) and (min-width:520px){
+header{display:flex;gap:10px;padding:4px 0}header select{width:auto}.solutions{margin-left:auto}article{scroll-margin-top:60px}
+}
+}
+@media print{.topicLinks,dialog{display:none}}
