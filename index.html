@@ -52,9 +52,9 @@ header{display:flex;gap:10px;padding:4px 0}header select{width:auto}.solutions{m
 }
 }
 @media print{.topicLinks,dialog{display:none}}
-</style><dialog id="menu" aria-label="Browse topics"></dialog><nav><div class="navtop"><b id=count>19 topics</b><button id="closeMenu" aria-label="Close topics">Close ×</button></div><input type=search id=query placeholder="Search topics or code" aria-label="Search topics or code">
-<h3>Fundamentals</h3><a href="#topic0">01 &nbsp; Big O notation</a><a href="#topic1">02 &nbsp; Recursion guide</a><a href="#topic2">03 &nbsp; Nested loop complexity</a><h3>Data structures</h3><a href="#topic3">04 &nbsp; HashMap crash course</a><a href="#topic4">05 &nbsp; Tree crash course</a><a href="#topic5">06 &nbsp; Heap crash course</a><a href="#topic6">07 &nbsp; Graph crash course</a><a href="#topic7">08 &nbsp; Graph input types</a><a href="#topic8">09 &nbsp; Data structures in the real world</a><h3>Patterns</h3><a href="#topic9">10 &nbsp; Sorting algorithms</a><a href="#topic10">11 &nbsp; Binary search</a><a href="#topic11">12 &nbsp; Binary search variations</a><a href="#topic12">13 &nbsp; Sliding window</a><a href="#topic13">14 &nbsp; Monotonic stack</a><a href="#topic14">15 &nbsp; Top K pattern</a><a href="#topic15">16 &nbsp; Backtracking patterns</a><a href="#topic16">17 &nbsp; Patterns explained</a><a href="#topic17">18 &nbsp; Coding patterns list</a><h3>Interview prep</h3><a href="#topic18">19 &nbsp; Interview terms</a></nav>
-<main><header><button id="browse" aria-haspopup="dialog">☰ Topics</button><select aria-label="Example language" id=lang><option value="">Both languages</option><option value=cs>C#</option><option value=java>Java</option></select><a class="solutions" href="https://neetcode.io/solutions/" target="_blank" rel="noopener noreferrer">NeetCode Solutions ↗</a></header><small>Interview practice &nbsp; / &nbsp; C# + Java</small><h1>Algorithm Fieldbook</h1><p>Choose a topic and press Play or Next to trace each change. Mint highlights the active values. Try the question before revealing the answer. Each check should evaluate to true. Place methods inside a class with System and System.Collections.Generic in C#, or java.util.* in Java.</p>
+</style><dialog id="menu" aria-label="Browse topics"></dialog><nav><div class="navtop"><b id=count>23 topics</b><button id="closeMenu" aria-label="Close topics">Close ×</button></div><input type=search id=query placeholder="Search topics or code" aria-label="Search topics or code">
+<h3>Fundamentals</h3><a href="#topic0">01 &nbsp; Big O notation</a><a href="#topic1">02 &nbsp; Recursion guide</a><a href="#topic2">03 &nbsp; Nested loop complexity</a><h3>Data structures</h3><a href="#topic3">04 &nbsp; HashMap crash course</a><a href="#topic4">05 &nbsp; Tree crash course</a><a href="#topic5">06 &nbsp; Heap crash course</a><a href="#topic6">07 &nbsp; Graph crash course</a><a href="#topic7">08 &nbsp; Graph input types</a><a href="#topic8">09 &nbsp; Data structures in the real world</a><h3>Patterns</h3><a href="#topic9">10 &nbsp; Sorting algorithms</a><a href="#topic10">11 &nbsp; Binary search</a><a href="#topic11">12 &nbsp; Binary search variations</a><a href="#topic12">13 &nbsp; Sliding window</a><a href="#topic13">14 &nbsp; Monotonic stack</a><a href="#topic14">15 &nbsp; Top K pattern</a><a href="#topic15">16 &nbsp; Backtracking patterns</a><a href="#topic16">17 &nbsp; Patterns explained</a><a href="#topic17">18 &nbsp; Coding patterns list</a><h3>Interview prep</h3><a href="#topic18">19 &nbsp; Interview terms</a><a href="#topic19">20 &nbsp; Reverse a linked list</a><a href="#topic20">21 &nbsp; Merge intervals</a><a href="#topic21">22 &nbsp; Dynamic programming</a><a href="#topic22">23 &nbsp; Balanced brackets</a></nav>
+<main><header><button id="browse" aria-haspopup="dialog">☰ Topics</button><select aria-label="Example language" id=lang><option value="">Both languages</option><option value=cs>C#</option><option value=java>Java</option></select><a class="solutions" href="https://neetcode.io/solutions/" target="_blank" rel="noopener noreferrer">NeetCode Solutions ↗</a></header><small>Interview practice &nbsp; / &nbsp; C# + Java</small><h1>Algorithm Fieldbook</h1><details style="padding-top:14px"><summary>Interview checklist · from prompt to test cases</summary><ol><li><b>Clarify</b> — Restate the output. Ask about bounds, duplicates, ordering and whether you can modify the input.</li><li><b>Trace</b> — Work one tiny example aloud. Include a case where the obvious shortcut fails.</li><li><b>Compare</b> — Give a simple baseline and its cost. Identify repeated work and explain what you can store or discard.</li><li><b>Justify</b> — State what remains true after each loop. Explain why the algorithm stops and why the final state answers the question.</li><li><b>Test</b> — Try empty and single inputs, ties, extreme values and a missing answer. Check indices and integer overflow.</li><li><b>Wrap up</b> — Give time and space costs, including sorting, recursion and output storage. Name one trade-off.</li></ol></details><p>Choose a topic and press Play or Next to trace each change. Mint highlights the active values. Try the question before revealing the answer. Each check should evaluate to true. Place methods inside a class with System and System.Collections.Generic in C#, or java.util.* in Java.</p>
 
 <article id=topic0><small>01 / Fundamentals</small><h2>Big O notation</h2><p>Count how often the expensive step runs as input grows. A lookup by index takes constant time, a scan takes linear time and halving the remaining range gives logarithmic time. Here each division discards one binary digit of a positive integer.</p><strong>O(log(n + 2)) time · O(1) space</strong><div class=grid><pre class="cs"><b>C#</b>
 
@@ -432,7 +432,111 @@ static int[] MoveZeros(int[] a) {
         if (x != 0) a[write++] = x;
     while (write &lt; a.length) a[write++] = 0;
     return a;
-}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>MoveZeros(new int[]{0,4,0,2})[1]==2</code></p><details><summary>How would you explain correctness aloud?</summary><p>The written prefix contains all nonzero values encountered in their original order. Writes never pass the read position. Filling the remaining suffix with zeros preserves the length and every value.</p></details></article>
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>MoveZeros(new int[]{0,4,0,2})[1]==2</code></p><details><summary>How would you explain correctness aloud?</summary><p>The written prefix contains all nonzero values encountered in their original order. Writes never pass the read position. Filling the remaining suffix with zeros preserves the length and every value.</p></details></article><article id=topic19><small>20 / Interview prep</small><h2>Reverse a linked list</h2><p>For a singly linked list, keep a reversed prefix and an untouched suffix. Save the next node before changing a link. Assume an acyclic list and permission to modify its links.</p><strong>O(n) time · O(1) extra space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+public class Link {
+    public int value;
+    public Link next;
+    public Link(int v, Link n) {
+        value = v;
+        next = n;
+    }
+}
+static Link Reverse(Link head) {
+    Link prev = null;
+    while (head != null) {
+        Link after = head.next;
+        head.next = prev;
+        prev = head;
+        head = after;
+    }
+    return prev;
+}</pre><pre class="java"><b>Java</b>
+
+static class Link {
+    public int value;
+    public Link next;
+    public Link(int v, Link n) {
+        value = v;
+        next = n;
+    }
+}
+static Link Reverse(Link head) {
+    Link prev = null;
+    while (head != null) {
+        Link after = head.next;
+        head.next = prev;
+        prev = head;
+        head = after;
+    }
+    return prev;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Reverse(new Link(1,new Link(2,null))).value==2 &amp;&amp; Reverse(null)==null</code></p><details><summary>What would break if you advanced using head.next after rewiring it?</summary><p>That link now leads into the reversed prefix. You would lose the remaining suffix. The saved reference keeps it reachable.</p></details></article><article id=topic20><small>21 / Interview prep</small><h2>Merge intervals</h2><p>Given closed intervals ordered by start time, count the disjoint blocks after merging overlaps. Track the farthest end of the current block. If input arrives unsorted, sort by start first for O(n log n) total time.</p><strong>O(n) time for sorted input · O(1) extra space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static int Blocks(int[][] ranges) {
+    if (ranges.Length == 0) return 0;
+    int count = 1, end = ranges[0][1];
+    for (int i = 1; i &lt; ranges.Length; i++) {
+        if (ranges[i][0] > end) count++;
+        end = Math.Max(end, ranges[i][1]);
+    }
+    return count;
+}</pre><pre class="java"><b>Java</b>
+
+static int Blocks(int[][] ranges) {
+    if (ranges.length == 0) return 0;
+    int count = 1, end = ranges[0][1];
+    for (int i = 1; i &lt; ranges.length; i++) {
+        if (ranges[i][0] > end) count++;
+        end = Math.max(end, ranges[i][1]);
+    }
+    return count;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Blocks(new int[][]{new int[]{1,4},new int[]{2,3},new int[]{4,6},new int[]{8,9}})==2</code></p><details><summary>How does a meeting-room question change the comparison?</summary><p>For nonempty half-open bookings [start, end), a meeting may start exactly when another ends. Use ≥ to separate touching bookings when counting overlap groups. Peak simultaneous rooms requires tracking all active end times.</p></details></article><article id=topic21><small>22 / Interview prep</small><h2>Dynamic programming</h2><p>Maximize the sum of nonadjacent entries. Let best(i) mean the best total using the first i entries. Either skip the current entry or take it plus the best total ending at least two positions back. Two running totals suffice. Choosing nothing is allowed.</p><strong>O(n) time · O(1) extra space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static long Best(int[] a) {
+    long older = 0, last = 0;
+    foreach (int x in a) {
+        long take = older + x;
+        long current = Math.Max(last, take);
+        older = last;
+        last = current;
+    }
+    return last;
+}</pre><pre class="java"><b>Java</b>
+
+static long Best(int[] a) {
+    long older = 0, last = 0;
+    for (int x : a) {
+        long take = older + x;
+        long current = Math.max(last, take);
+        older = last;
+        last = current;
+    }
+    return last;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Best(new int[]{2,7,9,3,1})==12 &amp;&amp; Best(new int[]{-4})==0</code></p><details><summary>How would you return the selected indices?</summary><p>Save each prefix optimum. Walk backwards, skipping a position when its optimum equals the previous one. Otherwise record that position and jump back two. Reverse the recorded indices.</p></details></article><article id=topic22><small>23 / Interview prep</small><h2>Balanced brackets</h2><p>For input consisting only of (), [] and {}, push the expected closing symbol whenever you see an opener. A closer must match the most recent expectation. Check for leftover openers at the end.</p><strong>O(n) time · O(n) worst-case stack</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static bool Balanced(string text) {
+    var s = new Stack&lt;char>();
+    foreach (char c in text.ToCharArray()) {
+        if (c == '(') s.Push(')');
+        else if (c == '[') s.Push(']');
+        else if (c == '{') s.Push('}');
+        else if (s.Count == 0 || s.Pop() != c)
+            return false;
+    }
+    return s.Count == 0;
+}</pre><pre class="java"><b>Java</b>
+
+static boolean Balanced(String text) {
+    var s = new ArrayDeque&lt;Character>();
+    for (char c : text.toCharArray()) {
+        if (c == '(') s.push(')');
+        else if (c == '[') s.push(']');
+        else if (c == '{') s.push('}');
+        else if (s.size() == 0 || s.pop() != c)
+            return false;
+    }
+    return s.size() == 0;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Balanced("([])") &amp;&amp; !Balanced("([)]") &amp;&amp; !Balanced("(")</code></p><details><summary>Why do equal counts fail for ([)]?</summary><p>The counts agree, but the third symbol closes the outer pair before the inner pair. The stack expects ] at that position.</p></details></article>
 </main><script>
 const pick=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
 pick('#lang').onchange=e=>document.body.className=e.target.value
@@ -537,6 +641,26 @@ a=[0,4,0,2]
 let w=0
 a.forEach((x,i)=>{if(x)a[w++]=x;step(x?'Copy '+x+' to index '+(w-1)+'. Advance write.':'Skip zero. Keep write at '+w+'.',{Array:mark(a,i),Written:a.slice(0,w),Write:[w]})})
 while(w<a.length){a[w++]=0;step('Fill index '+(w-1)+' with zero.'+(w===4?' The order of 4 and 2 is preserved.':''),{Array:mark(a,w-1),Write:[w]})}
+lesson('Reverse 1 → 2 → 3')
+for(let k=0;k<=3;k++){
+ const list=[1,2,3]
+ step(k===0?'Start with an empty reversed list. The original head is 1.':'Save '+(list[k]??'null')+', then point '+k+' to '+(k-1||'null')+'. '+(k===3?'Return 3 as the new head.':'Advance to the saved node.'),{Reversed:[...list.slice(0,k).reverse(),'null'].map((v,j)=>j===0?'!'+v:v),Remaining:[...list.slice(k),'null']})
+}
+lesson('Count merged blocks')
+;[[1,4],[2,3],[4,6],[8,9]].forEach(([x,y],i)=>{
+ const blocks=[['1–4'],['1–4'],['1–6'],['1–6','8–9']][i]
+ step(['Begin a block ending at 4.','This interval is nested. Keep the farther end, 4.','Closed intervals share point 4. Extend the end to 6.','The gap before 8 starts a second block.'][i],{Input:mark(['1–4','2–3','4–6','8–9'],i),Blocks:mark(blocks,blocks.length-1),Count:[blocks.length]})
+})
+lesson('Choose nonadjacent values')
+let dp=[0],nums=[2,7,9,3,1]
+nums.forEach((x,i)=>{
+ const take=(dp[i-1]||0)+x,skip=dp[i]
+ dp.push(Math.max(skip,take))
+ step('Take '+x+' for '+take+' or skip it for '+skip+'. '+(take>skip?'Take':'Skip')+' wins.'+(i===4?' Pick 2, 9 and 1 for a total of 12.':''),{Values:mark(nums,i),Options:mark([take,skip],take>skip?0:1),Best:mark(dp,i+1)})
+})
+lesson('Check the nesting of ([])')
+;[[')'],[')',']'],[')'],[]].forEach((s,i)=>step(['An opening parenthesis needs a closing parenthesis.','The bracket must close first. Push ] on the right.','The bracket matches the top. Pop it.','The final parenthesis matches. The empty stack confirms valid nesting.'][i],{Input:mark(['(','[',']',')'],i),Expected:mark(s,s.length-1)}))
+
 function draw([kind,active,...values]){
 let nodes=kind==='choice'?[3,3,-2,3,5,-2,0]:kind==='tree'?[8,4,12,2,6]:kind==='graph'?[0,1,2,3]:values
 let graph=kind==='graph',xy=graph?[[160,26],[75,88],[245,88],[160,150]]:[[160,26],[86,88],[234,88],[49,150],[123,150],[197,150],[271,150]]

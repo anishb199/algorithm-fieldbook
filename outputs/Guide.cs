@@ -207,6 +207,62 @@ public class Guide {
         while (write < a.Length) a[write++] = 0;
         return a;
     }
+
+    // Reverse a linked list
+    public class Link {
+        public int value;
+        public Link next;
+        public Link(int v, Link n) {
+            value = v;
+            next = n;
+        }
+    }
+    static Link Reverse(Link head) {
+        Link prev = null;
+        while (head != null) {
+            Link after = head.next;
+            head.next = prev;
+            prev = head;
+            head = after;
+        }
+        return prev;
+    }
+
+    // Merge intervals
+    static int Blocks(int[][] ranges) {
+        if (ranges.Length == 0) return 0;
+        int count = 1, end = ranges[0][1];
+        for (int i = 1; i < ranges.Length; i++) {
+            if (ranges[i][0] > end) count++;
+            end = Math.Max(end, ranges[i][1]);
+        }
+        return count;
+    }
+
+    // Dynamic programming
+    static long Best(int[] a) {
+        long older = 0, last = 0;
+        foreach (int x in a) {
+            long take = older + x;
+            long current = Math.Max(last, take);
+            older = last;
+            last = current;
+        }
+        return last;
+    }
+
+    // Balanced brackets
+    static bool Balanced(string text) {
+        var s = new Stack<char>();
+        foreach (char c in text.ToCharArray()) {
+            if (c == '(') s.Push(')');
+            else if (c == '[') s.Push(']');
+            else if (c == '{') s.Push('}');
+            else if (s.Count == 0 || s.Pop() != c)
+                return false;
+        }
+        return s.Count == 0;
+    }
     public static void Main() {
         if (!(Bits(13)==4 && Bits(0)==0)) throw new Exception("Big O notation");
         if (!(Sum(new int[]{3,4},2)==7)) throw new Exception("Recursion guide");
@@ -227,6 +283,10 @@ public class Guide {
         if (!(PairSum(new int[]{1,3,7,9},10) && !PairSum(new int[]{5},10))) throw new Exception("Patterns explained");
         if (!(Prefix(new int[]{4,-1,7})[3]==10)) throw new Exception("Coding patterns list");
         if (!(MoveZeros(new int[]{0,4,0,2})[1]==2)) throw new Exception("Interview terms");
-        Console.WriteLine("19 checks passed");
+        if (!(Reverse(new Link(1,new Link(2,null))).value==2 && Reverse(null)==null)) throw new Exception("Reverse a linked list");
+        if (!(Blocks(new int[][]{new int[]{1,4},new int[]{2,3},new int[]{4,6},new int[]{8,9}})==2)) throw new Exception("Merge intervals");
+        if (!(Best(new int[]{2,7,9,3,1})==12 && Best(new int[]{-4})==0)) throw new Exception("Dynamic programming");
+        if (!(Balanced("([])") && !Balanced("([)]") && !Balanced("("))) throw new Exception("Balanced brackets");
+        Console.WriteLine("23 checks passed");
     }
 }

@@ -206,6 +206,62 @@ public class Guide {
         while (write < a.length) a[write++] = 0;
         return a;
     }
+
+    // Reverse a linked list
+    static class Link {
+        public int value;
+        public Link next;
+        public Link(int v, Link n) {
+            value = v;
+            next = n;
+        }
+    }
+    static Link Reverse(Link head) {
+        Link prev = null;
+        while (head != null) {
+            Link after = head.next;
+            head.next = prev;
+            prev = head;
+            head = after;
+        }
+        return prev;
+    }
+
+    // Merge intervals
+    static int Blocks(int[][] ranges) {
+        if (ranges.length == 0) return 0;
+        int count = 1, end = ranges[0][1];
+        for (int i = 1; i < ranges.length; i++) {
+            if (ranges[i][0] > end) count++;
+            end = Math.max(end, ranges[i][1]);
+        }
+        return count;
+    }
+
+    // Dynamic programming
+    static long Best(int[] a) {
+        long older = 0, last = 0;
+        for (int x : a) {
+            long take = older + x;
+            long current = Math.max(last, take);
+            older = last;
+            last = current;
+        }
+        return last;
+    }
+
+    // Balanced brackets
+    static boolean Balanced(String text) {
+        var s = new ArrayDeque<Character>();
+        for (char c : text.toCharArray()) {
+            if (c == '(') s.push(')');
+            else if (c == '[') s.push(']');
+            else if (c == '{') s.push('}');
+            else if (s.size() == 0 || s.pop() != c)
+                return false;
+        }
+        return s.size() == 0;
+    }
     public static void main(String[] args) {
         if (!(Bits(13)==4 && Bits(0)==0)) throw new RuntimeException("Big O notation");
         if (!(Sum(new int[]{3,4},2)==7)) throw new RuntimeException("Recursion guide");
@@ -226,6 +282,10 @@ public class Guide {
         if (!(PairSum(new int[]{1,3,7,9},10) && !PairSum(new int[]{5},10))) throw new RuntimeException("Patterns explained");
         if (!(Prefix(new int[]{4,-1,7})[3]==10)) throw new RuntimeException("Coding patterns list");
         if (!(MoveZeros(new int[]{0,4,0,2})[1]==2)) throw new RuntimeException("Interview terms");
-        System.out.println("19 checks passed");
+        if (!(Reverse(new Link(1,new Link(2,null))).value==2 && Reverse(null)==null)) throw new RuntimeException("Reverse a linked list");
+        if (!(Blocks(new int[][]{new int[]{1,4},new int[]{2,3},new int[]{4,6},new int[]{8,9}})==2)) throw new RuntimeException("Merge intervals");
+        if (!(Best(new int[]{2,7,9,3,1})==12 && Best(new int[]{-4})==0)) throw new RuntimeException("Dynamic programming");
+        if (!(Balanced("([])") && !Balanced("([)]") && !Balanced("("))) throw new RuntimeException("Balanced brackets");
+        System.out.println("23 checks passed");
     }
 }

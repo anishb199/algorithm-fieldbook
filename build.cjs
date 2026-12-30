@@ -169,11 +169,60 @@ add('Interview terms','An invariant stays true after each step. A postcondition 
     while (write < a.#) a[write++] = 0;
     return a;
 }`,'MoveZeros(new int[]{0,4,0,2})[1]==2','How would you explain correctness aloud?','The written prefix contains all nonzero values encountered in their original order. Writes never pass the read position. Filling the remaining suffix with zeros preserves the length and every value.')
+add('Reverse a linked list','For a singly linked list, keep a reversed prefix and an untouched suffix. Save the next node before changing a link. Assume an acyclic list and permission to modify its links.','O(n) time · O(1) extra space',`[public class|static class] Link {
+    public int value;
+    public Link next;
+    public Link(int v, Link n) {
+        value = v;
+        next = n;
+    }
+}
+static Link Reverse(Link head) {
+    Link prev = null;
+    while (head != null) {
+        Link after = head.next;
+        head.next = prev;
+        prev = head;
+        head = after;
+    }
+    return prev;
+}`,'Reverse(new Link(1,new Link(2,null))).value==2 && Reverse(null)==null','What would break if you advanced using head.next after rewiring it?','That link now leads into the reversed prefix. You would lose the remaining suffix. The saved reference keeps it reachable.')
+add('Merge intervals','Given closed intervals ordered by start time, count the disjoint blocks after merging overlaps. Track the farthest end of the current block. If input arrives unsorted, sort by start first for O(n log n) total time.','O(n) time for sorted input · O(1) extra space',`int Blocks(int[][] ranges) {
+    if (ranges.# == 0) return 0;
+    int count = 1, end = ranges[0][1];
+    for (int i = 1; i < ranges.#; i++) {
+        if (ranges[i][0] > end) count++;
+        end = Math.[Max|max](end, ranges[i][1]);
+    }
+    return count;
+}`,'Blocks(new int[][]{new int[]{1,4},new int[]{2,3},new int[]{4,6},new int[]{8,9}})==2','How does a meeting-room question change the comparison?','For nonempty half-open bookings [start, end), a meeting may start exactly when another ends. Use ≥ to separate touching bookings when counting overlap groups. Peak simultaneous rooms requires tracking all active end times.')
+add('Dynamic programming','Maximize the sum of nonadjacent entries. Let best(i) mean the best total using the first i entries. Either skip the current entry or take it plus the best total ending at least two positions back. Two running totals suffice. Choosing nothing is allowed.','O(n) time · O(1) extra space',`long Best(int[] a) {
+    long older = 0, last = 0;
+    for@ (int x @ a) {
+        long take = older + x;
+        long current = Math.[Max|max](last, take);
+        older = last;
+        last = current;
+    }
+    return last;
+}`,'Best(new int[]{2,7,9,3,1})==12 && Best(new int[]{-4})==0','How would you return the selected indices?','Save each prefix optimum. Walk backwards, skipping a position when its optimum equals the previous one. Otherwise record that position and jump back two. Reverse the recorded indices.')
+add('Balanced brackets','For input consisting only of (), [] and {}, push the expected closing symbol whenever you see an opener. A closer must match the most recent expectation. Check for leftover openers at the end.','O(n) time · O(n) worst-case stack',`bool Balanced([string|String] text) {
+    var s = new [Stack<char>|ArrayDeque<Character>]();
+    for@ (char c @ text.[ToCharArray|toCharArray]()) {
+        if (c == '(') s.[Push|push](')');
+        else if (c == '[') s.[Push|push](']');
+        else if (c == '{') s.[Push|push]('}');
+        else if (s.[Count|size()] == 0 || s.[Pop|pop]() != c)
+            return false;
+    }
+    return s.[Count|size()] == 0;
+}`,'Balanced("([])") && !Balanced("([)]") && !Balanced("(")','Why do equal counts fail for ([)]?','The counts agree, but the third symbol closes the outer pair before the inner pair. The stack expects ] at that position.')
+
 const langs=['C#','Java']
 for(let i=0;i<2;i++){
 const convert=s=>s.replace(/\[([^\[\]|]+)\|([^\[\]|]+)\]/g,(_,a,b)=>i?b:a).replaceAll('for@',i?'for':'foreach').replaceAll('@',i?':':'in').replaceAll('#',i?'length':'Length').replaceAll('bool',i?'boolean':'bool')
 for(const c of cards)c[i]=(c.code.includes('class]')?'':'static ')+convert(c.code).replace('~x~','[x]')
-let src=(i?'import java.util.*;':'using System;\nusing System.Collections.Generic;')+'\npublic class Guide {\n'+cards.map(c=>'    // '+c.title+'\n    '+c[i].replaceAll('\n','\n    ')).join('\n\n')+'\n    public static void '+(i?'main(String[] args)':'Main()')+' {\n'+cards.map(c=>'        if (!('+c.test+')) throw new '+(i?'RuntimeException':'Exception')+'("'+c.title+'");').join('\n')+'\n        '+(i?'System.out.println':'Console.WriteLine')+'("19 checks passed");\n    }\n}\n'
+let src=(i?'import java.util.*;':'using System;\nusing System.Collections.Generic;')+'\npublic class Guide {\n'+cards.map(c=>'    // '+c.title+'\n    '+c[i].replaceAll('\n','\n    ')).join('\n\n')+'\n    public static void '+(i?'main(String[] args)':'Main()')+' {\n'+cards.map(c=>'        if (!('+c.test+')) throw new '+(i?'RuntimeException':'Exception')+'("'+c.title+'");').join('\n')+'\n        '+(i?'System.out.println':'Console.WriteLine')+'("23 checks passed");\n    }\n}\n'
 fs.writeFileSync('outputs/Guide.'+(i?'java':'cs'),src)
 }
 
@@ -183,9 +232,9 @@ fs.writeFileSync('outputs/Fieldbook.html',`<!doctype html><html lang=en><meta ch
 *{box-sizing:border-box}body{margin:auto;max-width:1500px;background:#f4f5f0;color:#142f35;font:16px/1.55 system-ui}nav{position:fixed;width:278px;top:0;height:100vh;overflow:auto;padding:24px;background:#102e35;color:white}main{margin-left:278px;padding:4vw}a{display:block;color:#deebe9;text-decoration:none;font-size:14px;padding:5px}a:hover,a:focus{background:#28505a}b,small,h3{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1px;color:#007563}nav b,nav h3{color:#91e3bc}h3{margin:24px 0 5px}input,select{font:inherit;padding:9px;border:1px solid #b2c8c5;border-radius:6px;background:white;color:inherit}input{width:100%;margin:18px 0 5px;color:#123}h1{font:normal clamp(38px,5vw,76px)/1 Georgia;margin:16px 0}h2{font:normal 34px Georgia;margin:8px 0}p{max-width:78ch}header{position:sticky;top:0;background:#f4f5f0;padding:12px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bfd0c9}article{scroll-margin-top:86px;background:white;padding:clamp(16px,3vw,40px);margin:24px 0;border-radius:14px;border:1px solid #d7dfdb}strong{background:#dff4e9;padding:6px 10px;display:inline-block;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin:20px 0}pre{margin:0;background:#102932;color:#ecf4f3;padding:16px;overflow:auto;border-radius:9px;font:14px/1.6 Consolas,monospace}pre b{color:#96efc0}summary{cursor:pointer;font-weight:600}details{border-top:1px solid #dde5df;padding-top:14px}body.cs .java,body.java .cs,[hidden]{display:none}
 @media(max-width:800px){nav{position:static;width:auto;height:210px}main{margin:0}}
 @media print{nav,header{display:none}main{margin:0;padding:0}article{break-before:page;margin:0;padding:0;border:none}pre{white-space:pre-wrap;color:black;background:white;font-size:10pt}details p{display:block}}
-</style><dialog id="menu" aria-label="Browse topics"></dialog><nav><div class="navtop"><b id=count>19 topics</b><button id="closeMenu" aria-label="Close topics">Close ×</button></div><input type=search id=query placeholder="Search topics or code" aria-label="Search topics or code">
+</style><dialog id="menu" aria-label="Browse topics"></dialog><nav><div class="navtop"><b id=count>23 topics</b><button id="closeMenu" aria-label="Close topics">Close ×</button></div><input type=search id=query placeholder="Search topics or code" aria-label="Search topics or code">
 ${cards.map((c,n)=>(group(n)!=group(n-1)||!n?'<h3>'+group(n)+'</h3>':'')+'<a href="#topic'+n+'">'+num(n)+' &nbsp; '+c.title+'</a>').join('')}</nav>
-<main><header><button id="browse" aria-haspopup="dialog">☰ Topics</button><select aria-label="Example language" id=lang><option value="">Both languages</option><option value=cs>C#</option><option value=java>Java</option></select><a class="solutions" href="https://neetcode.io/solutions/" target="_blank" rel="noopener noreferrer">NeetCode Solutions ↗</a></header><small>Interview practice &nbsp; / &nbsp; C# + Java</small><h1>Algorithm Fieldbook</h1><p>Choose a topic, trace the example, then try the question before revealing the answer. Each check should evaluate to true. Place methods inside a class with System and System.Collections.Generic in C#, or java.util.* in Java.</p>
+<main><header><button id="browse" aria-haspopup="dialog">☰ Topics</button><select aria-label="Example language" id=lang><option value="">Both languages</option><option value=cs>C#</option><option value=java>Java</option></select><a class="solutions" href="https://neetcode.io/solutions/" target="_blank" rel="noopener noreferrer">NeetCode Solutions ↗</a></header><small>Interview practice &nbsp; / &nbsp; C# + Java</small><h1>Algorithm Fieldbook</h1><details style="padding-top:14px"><summary>Interview checklist · from prompt to test cases</summary><ol><li><b>Clarify</b> — Restate the output. Ask about bounds, duplicates, ordering and whether you can modify the input.</li><li><b>Trace</b> — Work one tiny example aloud. Include a case where the obvious shortcut fails.</li><li><b>Compare</b> — Give a simple baseline and its cost. Identify repeated work and explain what you can store or discard.</li><li><b>Justify</b> — State what remains true after each loop. Explain why the algorithm stops and why the final state answers the question.</li><li><b>Test</b> — Try empty and single inputs, ties, extreme values and a missing answer. Check indices and integer overflow.</li><li><b>Wrap up</b> — Give time and space costs, including sorting, recursion and output storage. Name one trade-off.</li></ol></details><p>Choose a topic, trace the example, then try the question before revealing the answer. Each check should evaluate to true. Place methods inside a class with System and System.Collections.Generic in C#, or java.util.* in Java.</p>
 
 ${cards.map((c,n)=>`<article id=topic${n}><small>${num(n)} / ${group(n)}</small><h2>${c.title}</h2><p>${c.desc}</p><strong>${c.cost}</strong><div class=grid>${langs.map((l,i)=>`<pre class="${i?'java':'cs'}"><b>${l}</b>\n\n${esc(c[i])}</pre>`).join('')}</div><small>Check</small><p style="overflow-wrap:anywhere"><code>${esc(c.test)}</code></p><details><summary>${c.q}</summary><p>${c.answer}</p></details></article>`).join('')}
 </main><script>

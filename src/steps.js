@@ -89,6 +89,26 @@ a=[0,4,0,2]
 let w=0
 a.forEach((x,i)=>{if(x)a[w++]=x;step(x?'Copy '+x+' to index '+(w-1)+'. Advance write.':'Skip zero. Keep write at '+w+'.',{Array:mark(a,i),Written:a.slice(0,w),Write:[w]})})
 while(w<a.length){a[w++]=0;step('Fill index '+(w-1)+' with zero.'+(w===4?' The order of 4 and 2 is preserved.':''),{Array:mark(a,w-1),Write:[w]})}
+lesson('Reverse 1 → 2 → 3')
+for(let k=0;k<=3;k++){
+ const list=[1,2,3]
+ step(k===0?'Start with an empty reversed list. The original head is 1.':'Save '+(list[k]??'null')+', then point '+k+' to '+(k-1||'null')+'. '+(k===3?'Return 3 as the new head.':'Advance to the saved node.'),{Reversed:[...list.slice(0,k).reverse(),'null'].map((v,j)=>j===0?'!'+v:v),Remaining:[...list.slice(k),'null']})
+}
+lesson('Count merged blocks')
+;[[1,4],[2,3],[4,6],[8,9]].forEach(([x,y],i)=>{
+ const blocks=[['1–4'],['1–4'],['1–6'],['1–6','8–9']][i]
+ step(['Begin a block ending at 4.','This interval is nested. Keep the farther end, 4.','Closed intervals share point 4. Extend the end to 6.','The gap before 8 starts a second block.'][i],{Input:mark(['1–4','2–3','4–6','8–9'],i),Blocks:mark(blocks,blocks.length-1),Count:[blocks.length]})
+})
+lesson('Choose nonadjacent values')
+let dp=[0],nums=[2,7,9,3,1]
+nums.forEach((x,i)=>{
+ const take=(dp[i-1]||0)+x,skip=dp[i]
+ dp.push(Math.max(skip,take))
+ step('Take '+x+' for '+take+' or skip it for '+skip+'. '+(take>skip?'Take':'Skip')+' wins.'+(i===4?' Pick 2, 9 and 1 for a total of 12.':''),{Values:mark(nums,i),Options:mark([take,skip],take>skip?0:1),Best:mark(dp,i+1)})
+})
+lesson('Check the nesting of ([])')
+;[[')'],[')',']'],[')'],[]].forEach((s,i)=>step(['An opening parenthesis needs a closing parenthesis.','The bracket must close first. Push ] on the right.','The bracket matches the top. Pop it.','The final parenthesis matches. The empty stack confirms valid nesting.'][i],{Input:mark(['(','[',']',')'],i),Expected:mark(s,s.length-1)}))
+
 function draw([kind,active,...values]){
 let nodes=kind==='choice'?[3,3,-2,3,5,-2,0]:kind==='tree'?[8,4,12,2,6]:kind==='graph'?[0,1,2,3]:values
 let graph=kind==='graph',xy=graph?[[160,26],[75,88],[245,88],[160,150]]:[[160,26],[86,88],[234,88],[49,150],[123,150],[197,150],[271,150]]
