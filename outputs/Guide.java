@@ -671,6 +671,121 @@ public class Guide {
         return b.Allow(0) && b.Allow(0) && !b.Allow(0)
             && b.Allow(1) && !b.Allow(1);
     }
+
+    // Capacity and load balancing
+    static long Workers(int peak, int safe, int spare) {
+        if (peak < 0 || safe <= 0 || spare < 0)
+            throw new IllegalArgumentException();
+        return (peak + (long)safe - 1) / safe + spare;
+    }
+
+    // Cache-aside and stale reads
+    static long Misses(int reads, int hitPercent) {
+        return ((long)reads * (100-hitPercent) + 99) / 100;
+    }
+
+    // Sharding and hot keys
+    static int Route(int id, int[] hosts) {
+        return hosts[id % hosts.length];
+    }
+
+    // Queues and idempotency
+    static int Applied(int[] events) {
+        var ids = new HashSet<Integer>();
+        for (int id : events) ids.add(id);
+        return ids.size();
+    }
+
+    // SQL joins and cardinality
+    static int LeftRows(int[] matches) {
+        int rows = 0;
+        for (int n : matches)
+            rows += Math.max(1,n);
+        return rows;
+    }
+
+    // Composite indexes
+    static int Since(int[] times, int start) {
+        int lo=0, hi=times.length;
+        while (lo<hi) {
+            int m=lo+(hi-lo)/2;
+            if (times[m]<start) lo=m+1;
+            else hi=m;
+        }
+        return lo;
+    }
+
+    // Transactions and isolation
+    static int Debit(int balance, int amount) {
+        if (amount<=0 || balance<amount) return balance;
+        return balance-amount;
+    }
+
+    // Keyset pagination
+    static boolean After(int time, int id, int t, int last) {
+        return time<t || (time==t && id<last);
+    }
+
+    // DNS resolution and TTL
+    static long DnsLeft(long age, long ttl) {
+        return Math.max(0L,ttl-age);
+    }
+
+    // HTTP methods and retries
+    static boolean Replay(String method, boolean dedup) {
+        return "GET".equals(method)
+            || "PUT".equals(method)
+            || "DELETE".equals(method)
+            || ("POST".equals(method) && dedup);
+    }
+
+    // TCP streams and framing
+    static int Frames(int[] bytes) {
+        int pos=0, count=0;
+        while (pos<bytes.length) {
+            int size=bytes[pos++];
+            if (size<0 || size>255 ||
+                size>bytes.length-pos) break;
+            pos+=size;
+            count++;
+        }
+        return count;
+    }
+
+    // HTTP caching and validators
+    static int CacheStep(int age, int lifetime, boolean same) {
+        if (age<lifetime) return 0; // no request
+        return same ? 304 : 200;
+    }
+
+    // Processes and threads
+    static long MemoryMiB(int p, int t, int buf, int stack) {
+        return p*(buf+(long)t*stack);
+    }
+
+    // Round-robin scheduling
+    static long Slices(int burst, int quantum) {
+        return (burst+(long)quantum-1)/quantum;
+    }
+
+    // Virtual memory and LRU
+    static int PageMisses(int[] pages) {
+        int recent=-1, other=-1, misses=0;
+        for (int p : pages) {
+            if (p==recent) continue;
+            if (p!=other) misses++;
+            other=recent;
+            recent=p;
+        }
+        return misses;
+    }
+
+    // Deadlocks and lock ordering
+    static boolean Ordered(int[] ranks) {
+        for (int i=1;i<ranks.length;i++)
+            if (ranks[i]<=ranks[i-1]) return false;
+        return true;
+    }
     // First true in a range
     static int FirstTrue(int lo, int hi, java.util.function.IntPredicate ok) {
         while (lo < hi) {
@@ -802,6 +917,22 @@ public class Guide {
         if (!(LiftDemo())) throw new RuntimeException("Elevator controller");
         if (!(VendDemo())) throw new RuntimeException("Vending machine");
         if (!(BucketDemo())) throw new RuntimeException("Token bucket rate limiter");
+        if (!(Workers(1201,300,1)==6 && Workers(1200,300,1)==5)) throw new RuntimeException("Capacity and load balancing");
+        if (!(Misses(10000,95)==500 && Misses(100,0)==100)) throw new RuntimeException("Cache-aside and stale reads");
+        if (!(Route(9,new int[]{0,1,0,1})==1 && Route(9,new int[]{0,2,0,1})==2)) throw new RuntimeException("Sharding and hot keys");
+        if (!(Applied(new int[]{8,8,9})==2)) throw new RuntimeException("Queues and idempotency");
+        if (!(LeftRows(new int[]{2,0})==3)) throw new RuntimeException("SQL joins and cardinality");
+        if (!(Since(new int[]{1,4,4,7},4)==1)) throw new RuntimeException("Composite indexes");
+        if (!(Debit(Debit(10,7),7)==3 && Debit(10,-1)==10)) throw new RuntimeException("Transactions and isolation");
+        if (!(After(7,4,7,5) && !After(7,5,7,5) && !After(8,1,7,5))) throw new RuntimeException("Keyset pagination");
+        if (!(DnsLeft(40,60)==20 && DnsLeft(60,60)==0)) throw new RuntimeException("DNS resolution and TTL");
+        if (!(Replay("DELETE",false) && !Replay("POST",false) && Replay("POST",true))) throw new RuntimeException("HTTP methods and retries");
+        if (!(Frames(new int[]{2,65})==0 && Frames(new int[]{2,65,66,1,67})==2)) throw new RuntimeException("TCP streams and framing");
+        if (!(CacheStep(2,5,false)==0 && CacheStep(5,5,true)==304 && CacheStep(6,5,false)==200)) throw new RuntimeException("HTTP caching and validators");
+        if (!(MemoryMiB(1,4,100,2)==108 && MemoryMiB(4,1,100,2)==408)) throw new RuntimeException("Processes and threads");
+        if (!(Slices(5,2)==3 && Slices(2,2)==1)) throw new RuntimeException("Round-robin scheduling");
+        if (!(PageMisses(new int[]{1,2,1,3})==3 && PageMisses(new int[]{1,1})==1)) throw new RuntimeException("Virtual memory and LRU");
+        if (!(Ordered(new int[]{2,5}) && !Ordered(new int[]{5,2}) && !Ordered(new int[]{2,2}))) throw new RuntimeException("Deadlocks and lock ordering");
         if (!(Bits(1)==1)) throw new RuntimeException("Edge 0");
         if (!(Sum(new int[]{},0)==0)) throw new RuntimeException("Edge 1");
         if (!(Pairs(1)==0)) throw new RuntimeException("Edge 2");
@@ -833,6 +964,6 @@ public class Guide {
         if (!(Nearest(new int[][]{new int[]{1},new int[]{},new int[]{1}},new int[]{0,2})[1]==1)) throw new RuntimeException("Edge 28");
         if (!(Partition(new int[]{4,1,3,2},3)==2)) throw new RuntimeException("Edge 29");
         if (!(Reach(new int[]{2,-3},0,-1,new HashMap<String,Boolean>()))) throw new RuntimeException("Edge 30");
-        System.out.println("83 checks passed");
+        System.out.println("99 checks passed");
     }
 }

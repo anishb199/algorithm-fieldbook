@@ -86,6 +86,7 @@ function display(){
  '<details><summary>Try a follow-up</summary><p>'+esc(t.q)+'</p><details><summary>Show answer</summary><p>'+esc(t.answer)+'</p></details></details>'
  }else if(mode===1){
  a.innerHTML='<p>'+esc(t.desc)+'</p><div class="cost">'+esc(t.cost)+'</div><div id="trace"></div><section><div class="flex"><b>Implementation</b><select aria-label="Code language"><option>C#</option><option>Java</option><option>Compare</option></select></div><div id="code"></div><b>Check your result</b><p>Each expression should return true.</p><pre>'+esc([t.test,t.edge].filter(Boolean).join('\n\n'))+'</pre><small>Tested with .NET 10 and JDK 21. Methods belong inside Guide. Use System and System.Collections.Generic in C# or java.util.* in Java.</small></section>'
+ if(t.sql)$('#trace').insertAdjacentHTML('beforebegin','<section><b>PostgreSQL example</b><pre>'+esc(t.sql)+'</pre><small>Illustrative schema. The code below models the core rule in memory.</small></section>')
  cleanup=mountTrace($('#trace'),t.lesson)
  const select=document.querySelector('article select')
  select.selectedIndex=lang

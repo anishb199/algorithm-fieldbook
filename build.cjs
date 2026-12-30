@@ -1,5 +1,5 @@
 const fs=require('fs'),cards=require('./src/topics.cjs')
-const advanced=require('./src/advanced.cjs')
+const advanced=[...require('./src/advanced.cjs'),...require('./src/systems.cjs')]
 cards.push(...advanced)
 const variants=require('./src/templates.cjs')
 const langs=['C#','Java']
@@ -27,14 +27,14 @@ const data=cards.map((c,i)=>{
  const lesson=c.lesson||traces[i]
  if(!lesson?.frames.length||!solution||!c[0]||!c[1])throw Error('Incomplete topic '+i)
  const ids=i>=33?[3]:i>=28?[15,2]:i>=23?[12,4,...(i===26?[14]:[])]:[12,16].includes(i)?[6]:i===17?[7]:i===21?[8]:[10,11].includes(i)?[9,11]:[11]
- return {title,cue,rule,trap,prompt,solution,lesson,drill:c.drill,refs:c.drill?(i>=48?[['OMG · UML 2.5.1',links6[8]]]:i>=43?[['Design patterns',links6[9]]]:[...c.refs.map(n=>[n%2?'Java reference':'C# reference',links6[n]]),[names[12],references[12]],[names[4],references[4]]]):ids.map(n=>[names[n],references[n]]),group:c.group||groups[i<3?0:i<9?1:i<18?2:3],desc:c.desc,cost:c.cost,code:[c[0],c[1]],test:c.test,edge:edges[i],q:c.q,answer:c.answer,alias:c.title}
+ return {title,cue,rule,trap,prompt,solution,lesson,drill:c.drill,sql:c.sql,refs:c.source? [c.source]:c.drill?(i>=48?[['OMG · UML 2.5.1',links6[8]]]:i>=43?[['Design patterns',links6[9]]]:[...c.refs.map(n=>[n%2?'Java reference':'C# reference',links6[n]]),[names[12],references[12]],[names[4],references[4]]]):ids.map(n=>[names[n],references[n]]),group:c.group||groups[i<3?0:i<9?1:i<18?2:3],desc:c.desc,cost:c.cost,code:[c[0],c[1]],test:c.test,edge:edges[i],q:c.q,answer:c.answer,alias:c.title}
 })
 for(const ext of ['java','cs']){
  const path='outputs/Guide.'+ext
  const extra=edges.concat(variants.map(v=>v.check[ext==='cs'?0:1])).map((expr,i)=>'        if (!('+expr+')) throw new '+(ext==='cs'?'Exception':'RuntimeException')+'("Edge '+i+'");').join('\n')
  fs.writeFileSync(path,fs.readFileSync(path,'utf8').replace('        '+(ext==='cs'?'Console.WriteLine':'System.out.println')+'("'+cards.length+' checks passed");',extra+'\n        '+(ext==='cs'?'Console.WriteLine':'System.out.println')+'("'+(edges.length+cards.length+variants.length)+' checks passed");'))
 }
-const js='const variants='+JSON.stringify(variants)+';\nconst topics='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n'+read('steps.js')+'\n'+read('app.js')+'\n'+read('practice.js')+'\n'+read('review.js')+'\n'+read('labs.js')+'\n'+read('listen.js')+'\npage()'
+const js='const variants='+JSON.stringify(variants)+';\nconst topics='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n'+read('steps.js')+'\n'+read('app.js')+'\n'+read('practice.js')+'\n'+read('review.js')+'\n'+read('labs.js')+'\n'+read('listen.js')+'\n'+read('training.js')+'\npage()'
 new Function(js)
 const html=read('shell.html').replace('/* STYLE */',()=>read('dark.css')).replace('/* APP */',()=>js)
 for(const path of ['index.html','outputs/Fieldbook.html','outputs/Interview-Fieldbook.html'])fs.writeFileSync(path,html)

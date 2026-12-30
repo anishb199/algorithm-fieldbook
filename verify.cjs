@@ -8,10 +8,10 @@ w.HTMLDialogElement.prototype.showModal=function(){this.open=true}
 w.HTMLDialogElement.prototype.close=function(){this.open=false}
 }})
 const w=dom.window,d=w.document,$=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)],click=s=>$(s).click()
-assert.equal(all('nav a').length,52)
-assert.equal(all('#filter option').length,10)
+assert.equal(all('nav a').length,68)
+assert.equal(all('#filter option').length,14)
 let frames=0
-for(let i=0;i<52;i++){
+for(let i=0;i<68;i++){
  w.history.replaceState(null,'','#topic'+i)
  w.dispatchEvent(new w.HashChangeEvent('hashchange'))
  const mode=n=>all('.modes button')[n].click()
@@ -42,10 +42,10 @@ for(let i=0;i<52;i++){
  assert.ok($('#answer').textContent.length>40)
  click('#again');click('#clock');mode(0)
 }
-assert.equal(frames,203)
+assert.equal(frames,251)
 $('#search').value='sliding window';$('#search').oninput()
 assert.ok($('nav a[href="#topic12"]'))
-console.log(mobile?'mobile':'desktop',frames,'frames, 156 views passed')
+console.log(mobile?'mobile':'desktop',frames,'frames, 204 views passed')
 
 const key='interview-fieldbook-v1'
 const record=()=>JSON.parse(w.localStorage.getItem(key)).items[0]
@@ -64,11 +64,11 @@ for(const g of [1,2,3]){
  assert(Math.abs(record().due-expected)<3000)
 }
 assert.throws(()=>w.valid('{"version":1,"items":[{"id":70}]}'))
-assert.equal(w.valid(w.pack())[51].grade,3)
-assert.equal(w.valid(w.pack())[51].saved,true)
+assert.equal(w.valid(w.pack())[67].grade,3)
+assert.equal(w.valid(w.pack())[67].saved,true)
 const routes=new Set()
 click('#finder')
-for(let i=0;i<11;i++){
+for(let i=0;i<15;i++){
  click('[data-route="'+i+'"]')
  const count=all('[data-route]').length
  for(let j=0;j<count;j++){
@@ -78,11 +78,11 @@ for(let i=0;i<11;i++){
  }
  click('#up')
 }
-assert.equal(routes.size,52)
+assert.equal(routes.size,68)
 click('#done')
 click('#templates')
-assert.equal(all('#snippet option').length,58)
-for(let i=0;i<58;i++){
+assert.equal(all('#snippet option').length,74)
+for(let i=0;i<74;i++){
  $('#snippet').value=i;$('#snippet').dispatchEvent(new w.Event('change'))
  for(const id of ['#java','#cs']){
  click(id)

@@ -659,6 +659,121 @@ public class Guide {
         return b.Allow(0) && b.Allow(0) && !b.Allow(0)
             && b.Allow(1) && !b.Allow(1);
     }
+
+    // Capacity and load balancing
+    static long Workers(int peak, int safe, int spare) {
+        if (peak < 0 || safe <= 0 || spare < 0)
+            throw new ArgumentException();
+        return (peak + (long)safe - 1) / safe + spare;
+    }
+
+    // Cache-aside and stale reads
+    static long Misses(int reads, int hitPercent) {
+        return ((long)reads * (100-hitPercent) + 99) / 100;
+    }
+
+    // Sharding and hot keys
+    static int Route(int id, int[] hosts) {
+        return hosts[id % hosts.Length];
+    }
+
+    // Queues and idempotency
+    static int Applied(int[] events) {
+        var ids = new HashSet<int>();
+        foreach (int id in events) ids.Add(id);
+        return ids.Count;
+    }
+
+    // SQL joins and cardinality
+    static int LeftRows(int[] matches) {
+        int rows = 0;
+        foreach (int n in matches)
+            rows += Math.Max(1,n);
+        return rows;
+    }
+
+    // Composite indexes
+    static int Since(int[] times, int start) {
+        int lo=0, hi=times.Length;
+        while (lo<hi) {
+            int m=lo+(hi-lo)/2;
+            if (times[m]<start) lo=m+1;
+            else hi=m;
+        }
+        return lo;
+    }
+
+    // Transactions and isolation
+    static int Debit(int balance, int amount) {
+        if (amount<=0 || balance<amount) return balance;
+        return balance-amount;
+    }
+
+    // Keyset pagination
+    static bool After(int time, int id, int t, int last) {
+        return time<t || (time==t && id<last);
+    }
+
+    // DNS resolution and TTL
+    static long DnsLeft(long age, long ttl) {
+        return Math.Max(0L,ttl-age);
+    }
+
+    // HTTP methods and retries
+    static bool Replay(string method, bool dedup) {
+        return "GET".Equals(method)
+            || "PUT".Equals(method)
+            || "DELETE".Equals(method)
+            || ("POST".Equals(method) && dedup);
+    }
+
+    // TCP streams and framing
+    static int Frames(int[] bytes) {
+        int pos=0, count=0;
+        while (pos<bytes.Length) {
+            int size=bytes[pos++];
+            if (size<0 || size>255 ||
+                size>bytes.Length-pos) break;
+            pos+=size;
+            count++;
+        }
+        return count;
+    }
+
+    // HTTP caching and validators
+    static int CacheStep(int age, int lifetime, bool same) {
+        if (age<lifetime) return 0; // no request
+        return same ? 304 : 200;
+    }
+
+    // Processes and threads
+    static long MemoryMiB(int p, int t, int buf, int stack) {
+        return p*(buf+(long)t*stack);
+    }
+
+    // Round-robin scheduling
+    static long Slices(int burst, int quantum) {
+        return (burst+(long)quantum-1)/quantum;
+    }
+
+    // Virtual memory and LRU
+    static int PageMisses(int[] pages) {
+        int recent=-1, other=-1, misses=0;
+        foreach (int p in pages) {
+            if (p==recent) continue;
+            if (p!=other) misses++;
+            other=recent;
+            recent=p;
+        }
+        return misses;
+    }
+
+    // Deadlocks and lock ordering
+    static bool Ordered(int[] ranks) {
+        for (int i=1;i<ranks.Length;i++)
+            if (ranks[i]<=ranks[i-1]) return false;
+        return true;
+    }
     // First true in a range
     static int FirstTrue(int lo, int hi, Func<int,bool> ok) {
         while (lo < hi) {
@@ -790,6 +905,22 @@ public class Guide {
         if (!(LiftDemo())) throw new Exception("Elevator controller");
         if (!(VendDemo())) throw new Exception("Vending machine");
         if (!(BucketDemo())) throw new Exception("Token bucket rate limiter");
+        if (!(Workers(1201,300,1)==6 && Workers(1200,300,1)==5)) throw new Exception("Capacity and load balancing");
+        if (!(Misses(10000,95)==500 && Misses(100,0)==100)) throw new Exception("Cache-aside and stale reads");
+        if (!(Route(9,new int[]{0,1,0,1})==1 && Route(9,new int[]{0,2,0,1})==2)) throw new Exception("Sharding and hot keys");
+        if (!(Applied(new int[]{8,8,9})==2)) throw new Exception("Queues and idempotency");
+        if (!(LeftRows(new int[]{2,0})==3)) throw new Exception("SQL joins and cardinality");
+        if (!(Since(new int[]{1,4,4,7},4)==1)) throw new Exception("Composite indexes");
+        if (!(Debit(Debit(10,7),7)==3 && Debit(10,-1)==10)) throw new Exception("Transactions and isolation");
+        if (!(After(7,4,7,5) && !After(7,5,7,5) && !After(8,1,7,5))) throw new Exception("Keyset pagination");
+        if (!(DnsLeft(40,60)==20 && DnsLeft(60,60)==0)) throw new Exception("DNS resolution and TTL");
+        if (!(Replay("DELETE",false) && !Replay("POST",false) && Replay("POST",true))) throw new Exception("HTTP methods and retries");
+        if (!(Frames(new int[]{2,65})==0 && Frames(new int[]{2,65,66,1,67})==2)) throw new Exception("TCP streams and framing");
+        if (!(CacheStep(2,5,false)==0 && CacheStep(5,5,true)==304 && CacheStep(6,5,false)==200)) throw new Exception("HTTP caching and validators");
+        if (!(MemoryMiB(1,4,100,2)==108 && MemoryMiB(4,1,100,2)==408)) throw new Exception("Processes and threads");
+        if (!(Slices(5,2)==3 && Slices(2,2)==1)) throw new Exception("Round-robin scheduling");
+        if (!(PageMisses(new int[]{1,2,1,3})==3 && PageMisses(new int[]{1,1})==1)) throw new Exception("Virtual memory and LRU");
+        if (!(Ordered(new int[]{2,5}) && !Ordered(new int[]{5,2}) && !Ordered(new int[]{2,2}))) throw new Exception("Deadlocks and lock ordering");
         if (!(Bits(1)==1)) throw new Exception("Edge 0");
         if (!(Sum(new int[]{},0)==0)) throw new Exception("Edge 1");
         if (!(Pairs(1)==0)) throw new Exception("Edge 2");
@@ -821,6 +952,6 @@ public class Guide {
         if (!(Nearest(new int[][]{new int[]{1},new int[]{},new int[]{1}},new int[]{0,2})[1]==1)) throw new Exception("Edge 28");
         if (!(Partition(new int[]{4,1,3,2},3)==2)) throw new Exception("Edge 29");
         if (!(Reach(new int[]{2,-3},0,-1,new Dictionary<string,bool>()))) throw new Exception("Edge 30");
-        Console.WriteLine("83 checks passed");
+        Console.WriteLine("99 checks passed");
     }
 }

@@ -152,3 +152,18 @@ main{padding-top:12px}
 #diagram small{display:block;margin-top:12px}
 @media(max-width:420px){.views button,.events button{font-size:13px}.events button{flex:1 1 39%}.uml{padding:12px}#reader button{font-size:13px}}
 
+.trainTools{display:flex;gap:7px;margin:-9px 0 16px}
+.trainTools button{flex:1;background:#212038;color:#dbd4ff;border-color:#403961;font-size:14px}
+.training label{display:block;margin-top:12px;font-size:14px;color:#cdd2e7}
+.training textarea{width:100%;font:16px/1.5 system-ui;background:#0e1220;color:white;border:1px solid #424760;border-radius:10px;padding:12px;margin:6px 0 12px;resize:vertical}
+.training .notes{white-space:pre-wrap}
+.training .primary{width:100%;margin:8px 0}
+.training .task{display:flex;align-items:center;gap:6px;margin:8px 0;background:#1b2031;border-radius:12px;padding:4px}
+.task input{min-height:0;width:25px;height:25px;accent-color:var(--mint);margin:9px}
+.task button{flex:1;text-align:left;border:none;min-width:0;overflow-wrap:anywhere}
+.task input:checked+button{color:var(--mint)}
+.training output{color:var(--mint)}
+.training b{display:block;margin-top:8px}
+.training .grades{display:grid;grid-template-columns:repeat(2,1fr)}
+.training h2{overflow-wrap:anywhere}
+@media(max-width:480px){.trainTools button{padding-inline:3px;font-size:13px}.trainTools{margin:-6px 0 12px}.training select{font-size:16px}}

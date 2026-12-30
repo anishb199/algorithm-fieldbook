@@ -3,6 +3,7 @@ let speaking=false,paused=false,lines=[],line=0,serial=0,voiceRate=1
 const ready=!!(synth&&window.SpeechSynthesisUtterance)
 $('#reader').innerHTML='<button id="listen">▶ Listen</button><button id="silence" hidden>Stop</button><select aria-label="Reading speed" id="speed"><option value=".8">0.8×</option><option selected value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select><small id="speechStatus" role="status"></small>'
 function controlsRead(info=''){
+ if($('#readQ'))$('#readQ').textContent=speaking?'Stop reading':(run?.stage===2?'▶ Read feedback':'▶ Read prompt')
  $('#listen').textContent=speaking?'Ⅱ Pause':paused?'▶ Resume':'▶ Listen'
  $('#silence').hidden=!(speaking||paused)
  $('#speechStatus').textContent=ready?info:'Read aloud is unavailable in this browser.'

@@ -62,6 +62,12 @@ for(const [label,start,clues] of [
  ['Object collaboration',43,['Incompatible API','Optional behavior layers','Undoable action','Lifecycle-dependent actions','Recursive part and whole']],
  ['Low-level design',48,['Allocate an exclusive resource','Schedule movement','Handle a failed dispense','Limit bursts per client']]
 ]) tree.push([label,'Which problem are you solving?',clues.map((x,i)=>[x,start+i])])
+for(const [n,clues] of [
+ [52,['Survive a worker failure','Cold cache or stale reads','One overloaded tenant','Duplicate jobs after a crash']],
+ [56,['Preserve unmatched rows','Index filtered and ordered data','Concurrent balance changes','Stable scrolling through a feed']],
+ [60,['Address changed but old endpoint persists','A write times out','Partial messages or merged reads','Avoid downloading an unchanged response']],
+ [64,['Share memory or isolate failures','Share one CPU fairly','Pages compete for frames','Workers wait for one another']]
+])tree.push([topics[n].group,'What symptom or requirement stands out?',clues.map((x,i)=>[x,n+i])])
 const more={
  3:[16,'If already sorted, two pointers avoid the map.'],
  6:[7,'Unequal costs require a weighted algorithm. For nonnegative weights consider Dijkstra.'],

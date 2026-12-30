@@ -36,17 +36,20 @@ $('#save').onclick=()=>{
  records[index]={...r,saved:!r.saved,updated:Date.now()}
  persist()
 }
+function applyGrade(id,g){
+ const when=new Date()
+ if(g===0)when.setTime(when.getTime()+600000)
+ else when.setDate(when.getDate()+[0,1,3,7][g])
+ undo={...item(id)}
+ records[id]={...undo,grade:g,due:when.getTime(),updated:Date.now()}
+ persist();rating()
+}
 function rating(){
  const r=item(index)
  const up=dueNow().find(i=>i!==index)
  $('#rating').innerHTML='<b>How well did you recall it?</b><div class="grades">'+levels.map((name,i)=>'<button data-grade="'+i+'" aria-pressed="'+(i===r.grade)+'">'+name+'<small>'+['10 min','1 day','3 days','7 days'][i]+'</small></button>').join('')+'</div><div role="status">'+dueLabel(r)+'</div>'+(undo?.id===index?'<button id="undo">Undo rating</button>':'')+(up!==undefined?'<button id="nextDue">Next due →</button>':'')
  list('[data-grade]').forEach((b,g)=>b.onclick=()=>{
- const when=new Date()
- if(g===0)when.setTime(when.getTime()+600000)
- else when.setDate(when.getDate()+[0,1,3,7][g])
- undo={...item(index)}
- records[index]={...undo,grade:g,due:when.getTime(),updated:Date.now()}
- persist();rating()
+ applyGrade(index,g)
  })
  if($('#undo'))$('#undo').onclick=()=>{
  records[index]={...undo,saved:item(index).saved,updated:Date.now()}
