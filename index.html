@@ -1,0 +1,550 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Algorithm Fieldbook • C# and Java</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1500px;background:#f4f5f0;color:#142f35;font:16px/1.55 system-ui}nav{position:fixed;width:278px;top:0;height:100vh;overflow:auto;padding:24px;background:#102e35;color:white}main{margin-left:278px;padding:4vw}a{display:block;color:#deebe9;text-decoration:none;font-size:14px;padding:5px}a:hover,a:focus{background:#28505a}b,small,h3{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1px;color:#007563}nav b,nav h3{color:#91e3bc}h3{margin:24px 0 5px}input,select{font:inherit;padding:9px;border:1px solid #b2c8c5;border-radius:6px;background:white;color:inherit}input{width:100%;margin:18px 0 5px;color:#123}h1{font:normal clamp(38px,5vw,76px)/1 Georgia;margin:16px 0}h2{font:normal 34px Georgia;margin:8px 0}p{max-width:78ch}header{position:sticky;top:0;background:#f4f5f0;padding:12px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bfd0c9}article{scroll-margin-top:86px;background:white;padding:clamp(16px,3vw,40px);margin:24px 0;border-radius:14px;border:1px solid #d7dfdb}strong{background:#dff4e9;padding:6px 10px;display:inline-block;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin:20px 0}pre{margin:0;background:#102932;color:#ecf4f3;padding:16px;overflow:auto;border-radius:9px;font:14px/1.6 Consolas,monospace}pre b{color:#96efc0}summary{cursor:pointer;font-weight:600}details{border-top:1px solid #dde5df;padding-top:14px}body.cs .java,body.java .cs,[hidden]{display:none}
+@media(max-width:800px){nav{position:static;width:auto;height:210px}main{margin:0}}
+@media print{nav,header{display:none}main{margin:0;padding:0}article{break-before:page;margin:0;padding:0;border:none}pre{white-space:pre-wrap;color:black;background:white;font-size:10pt}details p{display:block}}
+@media screen{
+:root{color-scheme:dark}
+body,header{background:#090f19;color:#e2ebf4}nav{background:#101b2b;border-right:1px solid #26364b}nav a{color:#c7d5e5}article{background:#111b2a;border-color:#26384d}article:target{border-color:#4d857f}input,select,button{background:#1a293b;color:#e2ebf4;border:1px solid #34495e}header,details{border-color:#324056}header{z-index:2}strong{background:#163538;color:#9aebd4;border-radius:6px}small,b,h3{color:#76e3cc}pre{background:#080e17;color:#d2def2}h1,h2{color:#f3f6ff}p{color:#c4d0e0}
+.lab{margin-top:22px;background:#0b1421;padding:clamp(12px,2vw,24px);border:1px solid #30445b;border-radius:14px}
+h4{font-size:1.2rem;margin:4px 0 14px}.stage{background:radial-gradient(#26384d 1px,transparent 1px) 0 0/17px 17px;padding:12px 0;min-height:170px;display:grid;align-content:center;gap:8px}
+.row,.scrub,footer,.row div{display:flex;align-items:center;gap:7px}.row div{flex-wrap:wrap}.row span,output{font:14px Consolas,monospace;color:#a7bfde;flex:0 0 80px}
+i{font:bold 16px Consolas,monospace;border:1px solid #415575;border-radius:8px;background:#1b2c44;min-width:38px;padding:9px;text-align:center}
+.hot,button:last-child{background:#78e2cc;color:#07161c;border-color:#78e2cc}
+.lab p{min-height:3.2em;margin:12px 0;color:#e4edff}.scrub input{margin:0;accent-color:#73dcc6;min-width:0;padding:0;height:40px}
+button{flex:1;min-height:44px;border-radius:8px;font:bold 15px system-ui;cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover:enabled{border-color:#a8f4df}svg{width:min(100%,320px);margin:auto}code{color:#c4bbff}
+@media(max-width:800px){nav{height:185px}article{padding:14px}main{padding:10px}button{font-size:13px;padding:3px}.row span{flex-basis:65px;font-size:12px}i{min-width:30px;padding:7px}.lab p{min-height:5em}pre{font-size:12px}.grid{display:block}pre+pre{margin-top:12px}h1{font-size:36px}}
+}
+@media print{.lab{display:none}}
+</style><nav><b>Fieldbook / 01</b><input type=search id=query placeholder="Search topics or code" aria-label="Search topics or code">
+<h3>Fundamentals</h3><a href="#topic0">01 &nbsp; Big O notation</a><a href="#topic1">02 &nbsp; Recursion guide</a><a href="#topic2">03 &nbsp; Nested loop complexity</a><h3>Data structures</h3><a href="#topic3">04 &nbsp; HashMap crash course</a><a href="#topic4">05 &nbsp; Tree crash course</a><a href="#topic5">06 &nbsp; Heap crash course</a><a href="#topic6">07 &nbsp; Graph crash course</a><a href="#topic7">08 &nbsp; Graph input types</a><a href="#topic8">09 &nbsp; Data structures in the real world</a><h3>Patterns</h3><a href="#topic9">10 &nbsp; Sorting algorithms</a><a href="#topic10">11 &nbsp; Binary search</a><a href="#topic11">12 &nbsp; Binary search variations</a><a href="#topic12">13 &nbsp; Sliding window</a><a href="#topic13">14 &nbsp; Monotonic stack</a><a href="#topic14">15 &nbsp; Top K pattern</a><a href="#topic15">16 &nbsp; Backtracking patterns</a><a href="#topic16">17 &nbsp; Patterns explained</a><a href="#topic17">18 &nbsp; Coding patterns list</a><h3>Interview prep</h3><a href="#topic18">19 &nbsp; Interview terms</a></nav>
+<main><small>Interview practice &nbsp; / &nbsp; C# + Java</small><h1>Algorithm Fieldbook</h1><p>Choose a topic and press Play or Next to trace each change. Mint highlights the active values. Try the question before revealing the answer. Each check should evaluate to true. Place methods inside a class with System and System.Collections.Generic in C#, or java.util.* in Java.</p>
+<header><b id=count>19 topics</b><select aria-label="Example language" id=lang><option value="">Both languages</option><option value=cs>C#</option><option value=java>Java</option></select></header>
+<article id=topic0><small>01 / Fundamentals</small><h2>Big O notation</h2><p>Count how often the expensive step runs as input grows. A lookup by index takes constant time, a scan takes linear time and halving the remaining range gives logarithmic time. Here each division discards one binary digit of a positive integer.</p><strong>O(log(n + 2)) time · O(1) space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static int Bits(int n) {
+    int count = 0;
+    while (n > 0) {
+        n /= 2;
+        count++;
+    }
+    return count;
+}</pre><pre class="java"><b>Java</b>
+
+static int Bits(int n) {
+    int count = 0;
+    while (n > 0) {
+        n /= 2;
+        count++;
+    }
+    return count;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Bits(13)==4 &amp;&amp; Bits(0)==0</code></p><details><summary>How many divisions does 16 need?</summary><p>Five. The values before division are 16, 8, 4, 2 and 1. For positive n the exact count is floor(log₂ n) + 1.</p></details></article><article id=topic1><small>02 / Fundamentals</small><h2>Recursion guide</h2><p>Define the result for a smaller input and a base case that stops the calls. To sum the first n entries, remove the last entry and add it back as calls return. Require 0 ≤ n ≤ array length.</p><strong>O(n) time · O(n) call stack</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static long Sum(int[] a, int n) {
+    if (n == 0) return 0;
+    return Sum(a, n - 1) + a[n - 1];
+}</pre><pre class="java"><b>Java</b>
+
+static long Sum(int[] a, int n) {
+    if (n == 0) return 0;
+    return Sum(a, n - 1) + a[n - 1];
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Sum(new int[]{3,4},2)==7</code></p><details><summary>Why can this fail on a million entries?</summary><p>Each pending addition holds a stack frame. Accumulate in a loop to use constant extra space.</p></details></article><article id=topic2><small>03 / Fundamentals</small><h2>Nested loop complexity</h2><p>Sum the inner trip counts. To count unordered pairs of indices, start j just after i. This skips self-pairs and visits each pair once, even when the values match.</p><strong>Θ(n²) time · O(1) space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static long Pairs(int n) {
+    long count = 0;
+    for (int i = 0; i &lt; n; i++)
+        for (int j = i + 1; j &lt; n; j++)
+            count++;
+    return count;
+}</pre><pre class="java"><b>Java</b>
+
+static long Pairs(int n) {
+    long count = 0;
+    for (int i = 0; i &lt; n; i++)
+        for (int j = i + 1; j &lt; n; j++)
+            count++;
+    return count;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Pairs(5)==10</code></p><details><summary>Can you count pairs in constant time?</summary><p>Yes. The row lengths sum to n(n − 1)/2. Cast n to long before multiplying. If you must output every pair, the output itself takes quadratic time.</p></details></article><article id=topic3><small>04 / Data structures</small><h2>HashMap crash course</h2><p>Use a frequency map when you need counts by key. Each update extends the count for the processed prefix. Keeping every key lets you answer later queries without rescanning.</p><strong>Expected O(n) time · O(u) space for u unique keys</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static int Frequency(int[] a, int key) {
+    var counts = new Dictionary&lt;int,int>();
+    foreach (int x in a)
+        counts[x] = counts.GetValueOrDefault(x) + 1;
+    return counts.GetValueOrDefault(key);
+}</pre><pre class="java"><b>Java</b>
+
+static int Frequency(int[] a, int key) {
+    var counts = new HashMap&lt;Integer,Integer>();
+    for (int x : a)
+        counts.merge(x, 1, Integer::sum);
+    return counts.getOrDefault(key, 0);
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Frequency(new int[]{2,2,3},2)==2</code></p><details><summary>What if you only need one known key?</summary><p>Use one counter and compare each value to the key. A map pays off for many keys. For repeated queries, build it once outside the query method.</p></details></article><article id=topic4><small>05 / Data structures</small><h2>Tree crash course</h2><p>A binary search tree keeps smaller keys on the left and larger keys on the right. Each comparison rules out one subtree. An ordinary binary tree lacks this ordering and may require a complete traversal.</p><strong>O(h) time · O(1) extra space · height h can reach n</strong><div class=grid><pre class="cs"><b>C#</b>
+
+public class Node {
+    public int key;
+    public Node left, right;
+    public Node(int k) { key = k; }
+}
+static bool Find(Node root, int x) {
+    while (root != null) {
+        if (root.key == x) return true;
+        root = x &lt; root.key ? root.left : root.right;
+    }
+    return false;
+}</pre><pre class="java"><b>Java</b>
+
+static class Node {
+    public int key;
+    public Node left, right;
+    public Node(int k) { key = k; }
+}
+static boolean Find(Node root, int x) {
+    while (root != null) {
+        if (root.key == x) return true;
+        root = x &lt; root.key ? root.left : root.right;
+    }
+    return false;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Find(new Node(4),4) &amp;&amp; !Find(null,1)</code></p><details><summary>Which insertion order can make search linear?</summary><p>Ascending distinct keys in a plain BST form a chain of right children. A balanced tree keeps height logarithmic.</p></details></article><article id=topic5><small>06 / Data structures</small><h2>Heap crash course</h2><p>Use a min-heap to repeatedly take the cheapest item. To minimize total cost when joining nonnegative rope lengths, merge the two shortest and reinsert their sum. Shorter ropes can safely participate in more merges because each merge charges their length again.</p><strong>O(n log n) time · O(n) space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static long Join(int[] a) {
+    var q = new PriorityQueue&lt;long,long>();
+    foreach (int x in a) q.Enqueue(x, x);
+    long total = 0;
+    while (q.Count > 1) {
+        long s = q.Dequeue() + q.Dequeue();
+        total += s;
+        q.Enqueue(s, s);
+    }
+    return total;
+}</pre><pre class="java"><b>Java</b>
+
+static long Join(int[] a) {
+    var q = new PriorityQueue&lt;Long>();
+    for (int x : a) q.add((long)x);
+    long total = 0;
+    while (q.size() > 1) {
+        long s = q.remove() + q.remove();
+        total += s;
+        q.add(s);
+    }
+    return total;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Join(new int[]{2,3,4})==14</code></p><details><summary>Trace lengths 2, 3 and 4.</summary><p>Merge 2 and 3 for 5, then 4 and 5 for 9. Total cost is 14. Starting with 3 and 4 costs 16.</p></details></article><article id=topic6><small>07 / Data structures</small><h2>Graph crash course</h2><p>Breadth-first search visits vertices in distance order on an unweighted graph. Mark each vertex when queued so two parents cannot enqueue it twice. Here g[v] lists the outgoing neighbors of vertex v.</p><strong>O(V + E) time · O(V) extra space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static int Distance(int[][] g, int s, int t) {
+    int[] d = new int[g.Length];
+    Array.Fill(d, -1);
+    var q = new Queue&lt;int>();
+    d[s] = 0;
+    q.Enqueue(s);
+    while (q.Count > 0) {
+        int v = q.Dequeue();
+        if (v == t) return d[v];
+        foreach (int w in g[v]) {
+            if (d[w] != -1) continue;
+            d[w] = d[v] + 1;
+            q.Enqueue(w);
+        }
+    }
+    return -1;
+}</pre><pre class="java"><b>Java</b>
+
+static int Distance(int[][] g, int s, int t) {
+    int[] d = new int[g.length];
+    Arrays.fill(d, -1);
+    var q = new ArrayDeque&lt;Integer>();
+    d[s] = 0;
+    q.add(s);
+    while (q.size() > 0) {
+        int v = q.remove();
+        if (v == t) return d[v];
+        for (int w : g[v]) {
+            if (d[w] != -1) continue;
+            d[w] = d[v] + 1;
+            q.add(w);
+        }
+    }
+    return -1;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Distance(new int[][]{new int[]{1},new int[]{}},0,1)==1</code></p><details><summary>What changes with nonnegative, unequal edge costs?</summary><p>Use Dijkstra’s algorithm with a min-heap. A later route can improve a tentative distance, so first discovery does not finalize it.</p></details></article><article id=topic7><small>08 / Data structures</small><h2>Graph input types</h2><p>An edge list is convenient for scanning all links. An adjacency list makes neighbor traversal efficient. A matrix gives constant-time edge tests at a cost of V² cells. This converter uses an edge list of zero-based pairs and collapses duplicate directed edges.</p><strong>O(V² + E) time · O(V²) output</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static bool[][] Matrix(int n, int[][] edges) {
+    bool[][] g = new bool[n][];
+    for (int i = 0; i &lt; n; i++)
+        g[i] = new bool[n];
+    foreach (int[] e in edges)
+        g[e[0]][e[1]] = true;
+    return g;
+}</pre><pre class="java"><b>Java</b>
+
+static boolean[][] Matrix(int n, int[][] edges) {
+    boolean[][] g = new boolean[n][];
+    for (int i = 0; i &lt; n; i++)
+        g[i] = new boolean[n];
+    for (int[] e : edges)
+        g[e[0]][e[1]] = true;
+    return g;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Matrix(2,new int[][]{new int[]{0,1}})[0][1]</code></p><details><summary>How do you represent undirected edges and isolated vertices?</summary><p>Set both symmetric cells for each pair. Keep n explicit so vertices with no incident edges still receive a row.</p></details></article><article id=topic8><small>09 / Data structures</small><h2>Data structures in the real world</h2><p>A printer queue processes jobs in arrival order. A set tracks pending IDs so duplicate submissions are ignored. Queue order answers who goes next, while membership answers whether to admit a job. This example receives a batch before printing.</p><strong>Expected O(n) time · O(u) space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static int FirstJob(int[] ids) {
+    var seen = new HashSet&lt;int>();
+    var jobs = new Queue&lt;int>();
+    foreach (int id in ids)
+        if (seen.Add(id)) jobs.Enqueue(id);
+    return jobs.Count == 0 ? -1 : jobs.Dequeue();
+}</pre><pre class="java"><b>Java</b>
+
+static int FirstJob(int[] ids) {
+    var seen = new HashSet&lt;Integer>();
+    var jobs = new ArrayDeque&lt;Integer>();
+    for (int id : ids)
+        if (seen.add(id)) jobs.add(id);
+    return jobs.size() == 0 ? -1 : jobs.remove();
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>FirstJob(new int[]{7,7,3})==7</code></p><details><summary>How would you allow resubmission after printing?</summary><p>Keep both structures alive between calls. Remove an ID from the set when the job finishes. Reserve −1 for an empty queue or use an optional result.</p></details></article><article id=topic9><small>10 / Patterns</small><h2>Sorting algorithms</h2><p>Insertion sort grows a sorted prefix by shifting larger values right. It works well on nearly sorted data. For large inputs, merge sort guarantees O(n log n) time with a buffer, heapsort uses constant auxiliary space, and randomized quicksort averages O(n log n) with a quadratic worst case.</p><strong>O(n) best · O(n²) worst · O(1) space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static int[] Sort(int[] a) {
+    for (int i = 1; i &lt; a.Length; i++) {
+        int x = a[i], j = i;
+        while (j > 0 &amp;&amp; a[j - 1] > x) {
+            a[j] = a[j - 1];
+            j--;
+        }
+        a[j] = x;
+    }
+    return a;
+}</pre><pre class="java"><b>Java</b>
+
+static int[] Sort(int[] a) {
+    for (int i = 1; i &lt; a.length; i++) {
+        int x = a[i], j = i;
+        while (j > 0 &amp;&amp; a[j - 1] > x) {
+            a[j] = a[j - 1];
+            j--;
+        }
+        a[j] = x;
+    }
+    return a;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Sort(new int[]{3,1,2})[1]==2</code></p><details><summary>What makes this in-place sort stable?</summary><p>It shifts only strictly larger keys. Equal keys retain their input order. Changing > to ≥ would move later ties ahead of earlier ones.</p></details></article><article id=topic10><small>11 / Patterns</small><h2>Binary search</h2><p>Search an ascending array within a half-open interval [lo, hi). Every possible match stays in that range. Discard the midpoint after a failed comparison so even a one-element interval shrinks.</p><strong>O(log n) time · O(1) space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static int Search(int[] a, int x) {
+    int lo = 0, hi = a.Length;
+    while (lo &lt; hi) {
+        int m = lo + (hi - lo) / 2;
+        if (a[m] == x) return m;
+        if (a[m] &lt; x) lo = m + 1;
+        else hi = m;
+    }
+    return -1;
+}</pre><pre class="java"><b>Java</b>
+
+static int Search(int[] a, int x) {
+    int lo = 0, hi = a.length;
+    while (lo &lt; hi) {
+        int m = lo + (hi - lo) / 2;
+        if (a[m] == x) return m;
+        if (a[m] &lt; x) lo = m + 1;
+        else hi = m;
+    }
+    return -1;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Search(new int[]{1,4,6},6)==2 &amp;&amp; Search(new int[]{},1)==-1</code></p><details><summary>Why subtract before adding?</summary><p>For nonnegative indices, hi − lo fits in an int. Adding lo and hi directly can overflow before division.</p></details></article><article id=topic11><small>12 / Patterns</small><h2>Binary search variations</h2><p>Lower bound finds the first value ≥ x in ascending order. Everything before lo is too small and everything at or beyond hi qualifies. This same boundary search works for any predicate that changes from false to true once.</p><strong>O(log n) time · O(1) space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static int Lower(int[] a, int x) {
+    int lo = 0, hi = a.Length;
+    while (lo &lt; hi) {
+        int m = lo + (hi - lo) / 2;
+        if (a[m] &lt; x) lo = m + 1;
+        else hi = m;
+    }
+    return lo;
+}</pre><pre class="java"><b>Java</b>
+
+static int Lower(int[] a, int x) {
+    int lo = 0, hi = a.length;
+    while (lo &lt; hi) {
+        int m = lo + (hi - lo) / 2;
+        if (a[m] &lt; x) lo = m + 1;
+        else hi = m;
+    }
+    return lo;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Lower(new int[]{1,3,3,5},3)==1</code></p><details><summary>How many 3s are in [1, 3, 3, 5]?</summary><p>Lower bound is 1. Change the comparison to ≤ to get upper bound 3. Subtract the indices to get 2. Either bound can equal the array length.</p></details></article><article id=topic12><small>13 / Patterns</small><h2>Sliding window</h2><p>Find the longest contiguous stretch of nonnegative values whose sum fits a nonnegative budget. Expand right, then drop leftmost entries until valid. Nonnegativity guarantees that a discarded start will never become useful later.</p><strong>O(n) time · O(1) space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static int Longest(int[] a, long budget) {
+    long sum = 0;
+    int left = 0, best = 0;
+    for (int r = 0; r &lt; a.Length; r++) {
+        sum += a[r];
+        while (sum > budget) sum -= a[left++];
+        best = Math.Max(best, r - left + 1);
+    }
+    return best;
+}</pre><pre class="java"><b>Java</b>
+
+static int Longest(int[] a, long budget) {
+    long sum = 0;
+    int left = 0, best = 0;
+    for (int r = 0; r &lt; a.length; r++) {
+        sum += a[r];
+        while (sum > budget) sum -= a[left++];
+        best = Math.max(best, r - left + 1);
+    }
+    return best;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Longest(new int[]{2,1,4,1,1},6)==3</code></p><details><summary>Why does [5, −3] break the rule for budget 2?</summary><p>The loop discards 5 immediately. Adding −3 later would have made the full length of two valid. For a fixed width, remove exactly one outgoing value per step instead.</p></details></article><article id=topic13><small>14 / Patterns</small><h2>Monotonic stack</h2><p>Find the distance to the next strictly larger value. Keep unresolved indices in nonincreasing value order. A new larger value resolves every smaller entry on top. Unresolved positions retain zero.</p><strong>O(n) time · O(n) space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static int[] Waits(int[] a) {
+    int[] ans = new int[a.Length];
+    var s = new Stack&lt;int>();
+    for (int i = 0; i &lt; a.Length; i++) {
+        while (s.Count > 0 &amp;&amp; a[s.Peek()] &lt; a[i]) {
+            int j = s.Pop();
+            ans[j] = i - j;
+        }
+        s.Push(i);
+    }
+    return ans;
+}</pre><pre class="java"><b>Java</b>
+
+static int[] Waits(int[] a) {
+    int[] ans = new int[a.length];
+    var s = new ArrayDeque&lt;Integer>();
+    for (int i = 0; i &lt; a.length; i++) {
+        while (s.size() > 0 &amp;&amp; a[s.peek()] &lt; a[i]) {
+            int j = s.pop();
+            ans[j] = i - j;
+        }
+        s.push(i);
+    }
+    return ans;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Waits(new int[]{4,4,6})[0]==2</code></p><details><summary>Why is the inner loop linear across the scan?</summary><p>Each index enters once and leaves at most once. Equal values stay pending, so [4, 4, 6] gives [2, 1, 0].</p></details></article><article id=topic14><small>15 / Patterns</small><h2>Top K pattern</h2><p>For the kth largest value, retain the largest k entries seen so far in a min-heap. The root is the smallest retained entry. Evicting it after overflow restores the invariant. Require 1 ≤ k ≤ n and count duplicates separately.</p><strong>O(n log(k + 1)) time · O(k) space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static int Kth(int[] a, int k) {
+    var q = new PriorityQueue&lt;int,int>();
+    foreach (int x in a) {
+        q.Enqueue(x, x);
+        if (q.Count > k) q.Dequeue();
+    }
+    return q.Peek();
+}</pre><pre class="java"><b>Java</b>
+
+static int Kth(int[] a, int k) {
+    var q = new PriorityQueue&lt;Integer>();
+    for (int x : a) {
+        q.add(x);
+        if (q.size() > k) q.remove();
+    }
+    return q.element();
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Kth(new int[]{9,9,2},2)==9</code></p><details><summary>When k is 1, what can replace the heap?</summary><p>Keep a running maximum. For the kth smallest, reverse the heap ordering and retain the smallest k.</p></details></article><article id=topic15><small>16 / Patterns</small><h2>Backtracking patterns</h2><p>Decide whether a subset sums to a target. At index i try skipping or taking the value. Both branches advance i so no index is reused. Passing the remaining target by value restores state automatically. Start with i = 0.</p><strong>O(2ⁿ) worst time · O(n) stack</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static bool Subset(int[] a, int i, long need) {
+    if (need == 0) return true;
+    if (i == a.Length) return false;
+    return Subset(a, i + 1, need)
+        || Subset(a, i + 1, need - a[i]);
+}</pre><pre class="java"><b>Java</b>
+
+static boolean Subset(int[] a, int i, long need) {
+    if (need == 0) return true;
+    if (i == a.length) return false;
+    return Subset(a, i + 1, need)
+        || Subset(a, i + 1, need - a[i]);
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Subset(new int[]{5,-2},0,3)</code></p><details><summary>Can a negative remaining target be pruned?</summary><p>Only when all remaining entries are nonnegative. Taking 5 for target 3 leaves −2, which a later −2 can satisfy. Memoize (i, need) if states repeat.</p></details></article><article id=topic16><small>17 / Patterns</small><h2>Patterns explained</h2><p>Two pointers exploit sorted order. To find a pair with a target sum, compare the two endpoints. If the sum is too small, even the largest partner fails for the left value. If too large, even the smallest partner fails for the right value.</p><strong>O(n) time · O(1) space on sorted input</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static bool PairSum(int[] a, long target) {
+    int l = 0, r = a.Length - 1;
+    while (l &lt; r) {
+        long s = (long)a[l] + a[r];
+        if (s == target) return true;
+        if (s &lt; target) l++;
+        else r--;
+    }
+    return false;
+}</pre><pre class="java"><b>Java</b>
+
+static boolean PairSum(int[] a, long target) {
+    int l = 0, r = a.length - 1;
+    while (l &lt; r) {
+        long s = (long)a[l] + a[r];
+        if (s == target) return true;
+        if (s &lt; target) l++;
+        else r--;
+    }
+    return false;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>PairSum(new int[]{1,3,7,9},10) &amp;&amp; !PairSum(new int[]{5},10)</code></p><details><summary>What if the input is unsorted and indices matter?</summary><p>Scan with a map from value to earlier index. Look for the complement before inserting the current value to prevent using one position twice.</p></details></article><article id=topic17><small>18 / Patterns</small><h2>Coding patterns list</h2><p>Match the clue to a technique. Sorted pair → two pointers. Contiguous range → window or prefix sums. Next greater → monotonic stack. Repeated best item → heap. Fewest hops → BFS. Enumerate choices → backtracking. Overlapping states → dynamic programming. Here prefix sums answer repeated range queries.</p><strong>O(n) build time and space · O(1) per query</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static long[] Prefix(int[] a) {
+    long[] p = new long[a.Length + 1];
+    for (int i = 0; i &lt; a.Length; i++)
+        p[i + 1] = p[i] + a[i];
+    return p;
+}</pre><pre class="java"><b>Java</b>
+
+static long[] Prefix(int[] a) {
+    long[] p = new long[a.length + 1];
+    for (int i = 0; i &lt; a.length; i++)
+        p[i + 1] = p[i] + a[i];
+    return p;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>Prefix(new int[]{4,-1,7})[3]==10</code></p><details><summary>How do you sum indices [1, 3) of [4, −1, 7]?</summary><p>The prefix table is [0, 4, 3, 10]. Subtract p[1] from p[3] to get 6. The initial zero also handles ranges starting at index 0.</p></details></article><article id=topic18><small>19 / Interview prep</small><h2>Interview terms</h2><p>An invariant stays true after each step. A postcondition describes the finished result. In-place means the input holds the result. Auxiliary space measures extra storage. Amortized cost averages across a sequence of operations. Here write counts the nonzero values processed so far.</p><strong>O(n) time · O(1) auxiliary space</strong><div class=grid><pre class="cs"><b>C#</b>
+
+static int[] MoveZeros(int[] a) {
+    int write = 0;
+    foreach (int x in a)
+        if (x != 0) a[write++] = x;
+    while (write &lt; a.Length) a[write++] = 0;
+    return a;
+}</pre><pre class="java"><b>Java</b>
+
+static int[] MoveZeros(int[] a) {
+    int write = 0;
+    for (int x : a)
+        if (x != 0) a[write++] = x;
+    while (write &lt; a.length) a[write++] = 0;
+    return a;
+}</pre></div><small>Check</small><p style="overflow-wrap:anywhere"><code>MoveZeros(new int[]{0,4,0,2})[1]==2</code></p><details><summary>How would you explain correctness aloud?</summary><p>The written prefix contains all nonzero values encountered in their original order. Writes never pass the read position. Filling the remaining suffix with zeros preserves the length and every value.</p></details></article>
+</main><script>
+const pick=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
+pick('#lang').onchange=e=>document.body.className=e.target.value
+pick('#query').oninput=e=>{
+let total=0
+const links=all('nav a')
+all('article').forEach((el,i)=>{
+el.hidden=links[i].hidden=!el.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase())
+if(!el.hidden)total++
+})
+pick('#count').textContent=total?total+' topic'+(total===1?'':'s'):'No matches'
+window.scrollTo(0,0)
+}
+const lessons=[]
+let frames
+function lesson(title){frames=[];lessons.push({title,frames})}
+function step(note,rows,graph){frames.push({note,rows:structuredClone(rows),graph})}
+const mark=(a,...idx)=>a.map((x,i)=>idx.includes(i)?'!'+x:x)
+lesson('Count the bits in 13')
+for(let n=13,i=0;;i++){
+step(i?'Divide '+(13>>(i-1))+' by two and discard the remainder. '+(n?'One more digit is gone.':'Stop at zero. Four divisions mean four bits.'):'Read the binary digits from the right. Each division removes the highlighted digit.',{Binary:n?mark(n.toString(2).split(''),n.toString(2).length-1):[0],Decimal:[n],Count:[i]})
+if(!n)break;n>>=1}
+lesson('Unwind Sum([3, 4], 2)')
+step('The last term is 4. Pause this call until the first entry is summed.',{Stack:['!Sum(2)'],Waiting:['+4']})
+step('The smaller call sets aside 3 and asks for the sum of zero entries.',{Stack:['Sum(2)','!Sum(1)'],Waiting:['+4','+3']})
+step('The empty prefix returns zero. No more calls are needed.',{Stack:['Sum(2)','Sum(1)','!Sum(0)'],Return:[0]})
+step('Resume the inner addition. Zero plus three gives three.',{Stack:['Sum(2)','!Sum(1)'],Return:[3]})
+step('Resume the outer addition. Three plus four gives seven.',{Stack:['!Sum(2)'],Return:[7]})
+lesson('List pairs for five indices')
+let pairs=[]
+for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){
+pairs.push(i+','+j)
+step('Fix i = '+i+' and visit j = '+j+'. '+(j===4?'This row is complete. ':'Advance j. ')+(pairs.length===10?'All ten pairs are counted.':''),{Indices:mark([0,1,2,3,4],i,j),Pairs:mark(pairs,pairs.length-1),Count:[pairs.length]})}
+lesson('Count occurrences of 2')
+let map={}
+;[2,2,3].forEach((x,i)=>{map[x]=(map[x]||0)+1;step((i===1?'Update the existing key ':'Create a counter for ')+x+'.',{Input:mark([2,2,3],i),Map:Object.keys(map).map(k=>(k==x?'!':'')+k+' → '+map[k])})})
+step('Look up 2 directly. Its final count is two.',{Map:['!2 → 2','3 → 1'],Result:[2]})
+lesson('Find 6 in a search tree')
+;[8,4,6].forEach((v,i)=>step(['Six is smaller than eight. Descend left.','Six exceeds four. Take the right branch.','The key matches. Return true.'][i],{Target:[6],Path:mark([8,4,6].slice(0,i+1),i)},['tree',v]))
+lesson('Merge three ropes')
+step('Place each length in a min-heap. The smallest sits at the root.',{Total:[0]},['heap',2,2,3,4])
+step('Remove 2 and 3. Pay 5 and insert the joined rope.',{Merged:['2 + 3','!5'],Total:[5]},['heap',4,4,5])
+step('Combine 4 and 5 for another 9. Only one rope remains.',{Merged:['4 + 5','!9'],Total:[14]},['heap',9,9])
+lesson('Fewest hops from 0 to 3')
+;[[0,[0],[0,'–','–','–'],'Start at vertex 0 with distance zero.'],[0,[1,2],[0,1,1,'–'],'Visit 0. Mark both neighbors before adding them to the queue.'],[1,[2,3],[0,1,1,2],'Visit 1. Its neighbor 3 is two hops from the start.'],[2,[3],[0,1,1,2],'Visit 2. Vertex 3 already has a distance, so skip it.'],[3,[],[0,1,1,2],'Dequeue the target. The shortest distance is two.']].forEach(([v,q,d,s])=>step(s,{Queue:q,Distance:mark(d,v)},['graph',v]))
+lesson('Build a directed adjacency matrix')
+let mat=[[0,0,0],[0,0,0],[0,0,0]]
+step('Rows are sources and columns are destinations, numbered 0 to 2. Start with no edges.',{'From 0':mat[0],'From 1':mat[1],'From 2':mat[2]})
+for(let [i,j] of [[0,1],[0,2],[2,1]]){
+mat[i][j]=1;step('Add '+i+' → '+j+'. Set only row '+i+', column '+j+' to one. The reverse edge stays absent.',Object.fromEntries(mat.map((r,k)=>['From '+k,mark(r,i===k?j:-1)])))}
+lesson('Schedule printer jobs')
+let jobs=[]
+;[7,7,3].forEach((x,i)=>{if(!jobs.includes(x))jobs.push(x);step(i===1?'Job 7 is pending. Ignore the duplicate.':'Admit job '+x+' at the back of the queue.',{Input:mark([7,7,3],i),Seen:jobs,Queue:jobs})})
+step('Take the oldest job from the front. Job 3 is still waiting.',{Printing:[7],Queue:[3]})
+lesson('Insertion sort in place')
+let a=[3,1,2]
+step('The first item is already a sorted prefix.',{Array:mark(a,0)})
+for(let i=1;i<3;i++){
+let x=a[i],j=i
+while(j>0&&a[j-1]>x){a[j]=a[j-1];j--;step('Hold '+x+' aside. Shift '+a[j]+' right to make a gap.',{Array:a.map((v,k)=>k===j?'!_':v),Held:[x]})}
+a[j]=x;step('Insert '+x+' in the gap. The first '+(i+1)+' values are sorted.',{Array:mark(a,j),Prefix:a.slice(0,i+1)})}
+for(let lower of [false,true]){
+let b=lower?[1,3,3,5]:[1,4,6],x=lower?3:6,l=0,h=b.length
+lesson(lower?'Find the first 3':'Search for 6')
+while(l<h){
+let m=(l+h)>>1,v=b[m]
+step('Inspect index '+m+' in ['+l+', '+h+'). '+(v<x?v+' is too small. Move lo to '+(m+1)+'.':lower?'Keep this match as a candidate and search earlier indices.':'Found '+x+'. Return index '+m+'.'),{Index:b.map((_,k)=>k),Values:b.map((v,k)=>k===m?'!'+v:k<l||k>=h?'·':v),Target:[x]})
+if(v<x)l=m+1;else if(lower)h=m;else break}
+if(lower)step('The boundaries meet at index 1. This is the earliest match.',{Values:mark(b,l),Result:[l]})}
+lesson('Keep the sum at most 6')
+a=[2,1,4,1,1]
+let left=0,sum=0,best=0
+a.forEach((v,r)=>{
+sum+=v
+function windowStep(note){step(note,{Window:a.map((x,i)=>i>=left&&i<=r?'!'+x:x),Sum:[sum],Best:[best]})}
+if(sum>6)windowStep('Adding '+v+' exceeds the budget. Remove the leftmost value.')
+while(sum>6)sum-=a[left++]
+best=Math.max(best,r-left+1)
+windowStep('Indices '+left+' through '+r+' fit. Compare length '+(r-left+1)+' with the best so far.'+(r===4?' The longest length is three.':''))})
+lesson('Wait for a strictly larger value')
+a=[4,4,6]
+let stack=[],ans=[0,0,0]
+a.forEach((v,i)=>{
+while(stack.length&&a[stack.at(-1)]<v){
+let j=stack.pop();ans[j]=i-j;step('Pop index '+j+'. The next larger value is '+(i-j)+' positions away.',{Values:mark(a,i),Stack:stack,Waits:mark(ans,j)})}
+stack.push(i);step(['Push index 0. The stack top is on the right.','Equal values do not resolve each other. Push index 1.','Push index 2. No entries follow it, so its wait stays zero.'][i],{Values:mark(a,i),Stack:stack,Waits:ans})})
+lesson('Second largest with duplicates')
+;[[9],[9,9],[2,9,9],[9,9]].forEach((q,i)=>step(['Insert the first 9. Capacity is two.','Keep the second 9 as a separate entry.','Insert 2. It rises to the root and the heap exceeds capacity.','Evict 2. The remaining root, 9, is the second largest.'][i],{Input:mark([9,9,2],Math.min(i,2)),Size:[q.length]},['heap',q[0],...q]))
+lesson('Make 3 from [5, −2]')
+;[[3,0,'Start with target 3. Try skipping 5.'],[3,1,'Skip 5. Try skipping −2 as well.'],[3,3,'No values remain. Target 3 is unmet. Back up.'],[5,4,'Take −2 instead. This leaves 5 unmet. Both branches failed.'],[-2,2,'Return to the root and take 5. We now need −2.'],[-2,5,'Skipping −2 fails. Return to the previous choice.'],[0,6,'Take −2. The remaining target reaches zero, so return true.']].forEach(([v,i,s])=>step(s,{Need:[v],Branches:['Left skip','Right take']},['choice',i]))
+lesson('Find two values totaling 10')
+a=[1,3,7,11]
+;[[0,3,'The sum is too large. Even 1 cannot pair with 11. Move right inward.'],[0,2,'The sum is too small. Drop 1 and move left inward.'],[1,2,'Three plus seven reaches ten. Return true.']].forEach(([l,r,s])=>step(s,{Sorted:mark(a,l,r),Sum:[a[l]+a[r]],Target:[10]}))
+lesson('Answer a range sum in constant time')
+a=[4,-1,7]
+let prefix=[0]
+step('Start with zero for the empty prefix.',{Values:a,Prefix:prefix})
+a.forEach((x,i)=>{prefix.push(prefix[i]+x);step('Add '+x+' to '+prefix[i]+' to obtain the next prefix total.',{Values:mark(a,i),Prefix:mark(prefix,i+1)})})
+step('For [1, 3), subtract the first entry’s contribution. 10 − 4 = 6.',{Values:mark(a,1,2),Prefix:mark(prefix,1,3),Result:[6]})
+lesson('Move zeros while preserving order')
+a=[0,4,0,2]
+let w=0
+a.forEach((x,i)=>{if(x)a[w++]=x;step(x?'Copy '+x+' to index '+(w-1)+'. Advance write.':'Skip zero. Keep write at '+w+'.',{Array:mark(a,i),Written:a.slice(0,w),Write:[w]})})
+while(w<a.length){a[w++]=0;step('Fill index '+(w-1)+' with zero.'+(w===4?' The order of 4 and 2 is preserved.':''),{Array:mark(a,w-1),Write:[w]})}
+function draw([kind,active,...values]){
+let nodes=kind==='choice'?[3,3,-2,3,5,-2,0]:kind==='tree'?[8,4,12,2,6]:kind==='graph'?[0,1,2,3]:values
+let graph=kind==='graph',xy=graph?[[160,26],[75,88],[245,88],[160,150]]:[[160,26],[86,88],[234,88],[49,150],[123,150],[197,150],[271,150]]
+let edges=graph?[[0,1],[0,2],[1,3],[2,3]]:nodes.slice(1).map((_,i)=>[i>>1,i+1])
+return '<svg viewBox="0 0 320 '+(nodes.length>3?178:116)+'" aria-label="'+kind+' diagram" role="img">'+edges.map(([i,j])=>'<line stroke="#678097" stroke-width="2" x1="'+xy[i][0]+'" y1="'+xy[i][1]+'" x2="'+xy[j][0]+'" y2="'+xy[j][1]+'"/>').join('')+nodes.map((v,i)=>{
+let on=kind==='choice'?active===i:kind==='heap'?i===0:active===v
+return '<g transform="translate('+xy[i].join(' ')+')"><circle r="20" stroke="#75dace" fill="'+(on?'#75dace':'#162536')+'"/><text text-anchor="middle" y="5" fill="'+(on?'#081320':'white')+'">'+v+'</text></g>'}).join('')+'</svg>'
+}
+function render(f){
+return (f.graph?draw(f.graph):'')+Object.entries(f.rows).map(([key,row])=>'<div class="row"><span>'+key+'</span><div>'+(row.length?row:['∅']).map(x=>'<i class="'+(String(x).startsWith('!')?'hot':'')+'">'+String(x).replace(/^!/,'')+'</i>').join('')+'</div></div>').join('')
+}
+let stop=()=>{}
+all('article').forEach((el,index)=>{
+const {title,frames}=lessons[index],last=frames.length-1
+let i=0,timer
+let box=document.createElement('section')
+box.className='lab'
+box.innerHTML='<small>Walkthrough</small><h4>'+title+'</h4><div class="stage"></div><p aria-live="polite"></p><div class="scrub"><output></output><input aria-label="Walkthrough step" type="range" min="0" max="'+last+'"></div><footer><button>Reset</button><button>Back</button><button>Play</button><button>Next →</button></footer>'
+el.querySelector('strong').after(box)
+let [reset,back,play,next]=box.querySelectorAll('button'),slider=box.querySelector('input')
+function pause(){clearInterval(timer);play.textContent=i===last?'Replay':'Play'}
+function show(n){
+i=n
+box.querySelector('.stage').innerHTML=render(frames[i])
+box.querySelector('p').textContent=frames[i].note
+box.querySelector('output').textContent=(i+1)+' / '+frames.length
+slider.value=i;back.disabled=i===0;next.disabled=i===last
+if(i===last)pause()
+}
+function jump(n){stop();show(n);pause()}
+reset.onclick=()=>jump(0)
+back.onclick=()=>jump(i-1)
+next.onclick=()=>jump(i+1)
+slider.oninput=()=>jump(+slider.value)
+play.onclick=()=>{
+if(play.textContent==='Pause')return pause()
+stop();stop=pause
+if(i===last)show(0)
+play.textContent='Pause'
+timer=setInterval(()=>show(i+1),3000)
+}
+show(0)
+})
+pick('#query').addEventListener('input',()=>stop())
+window.addEventListener('hashchange',()=>stop())
+
+</script></html>

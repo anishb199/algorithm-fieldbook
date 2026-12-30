@@ -1,0 +1,232 @@
+using System;
+using System.Collections.Generic;
+public class Guide {
+    // Big O notation
+    static int Bits(int n) {
+        int count = 0;
+        while (n > 0) {
+            n /= 2;
+            count++;
+        }
+        return count;
+    }
+
+    // Recursion guide
+    static long Sum(int[] a, int n) {
+        if (n == 0) return 0;
+        return Sum(a, n - 1) + a[n - 1];
+    }
+
+    // Nested loop complexity
+    static long Pairs(int n) {
+        long count = 0;
+        for (int i = 0; i < n; i++)
+            for (int j = i + 1; j < n; j++)
+                count++;
+        return count;
+    }
+
+    // HashMap crash course
+    static int Frequency(int[] a, int key) {
+        var counts = new Dictionary<int,int>();
+        foreach (int x in a)
+            counts[x] = counts.GetValueOrDefault(x) + 1;
+        return counts.GetValueOrDefault(key);
+    }
+
+    // Tree crash course
+    public class Node {
+        public int key;
+        public Node left, right;
+        public Node(int k) { key = k; }
+    }
+    static bool Find(Node root, int x) {
+        while (root != null) {
+            if (root.key == x) return true;
+            root = x < root.key ? root.left : root.right;
+        }
+        return false;
+    }
+
+    // Heap crash course
+    static long Join(int[] a) {
+        var q = new PriorityQueue<long,long>();
+        foreach (int x in a) q.Enqueue(x, x);
+        long total = 0;
+        while (q.Count > 1) {
+            long s = q.Dequeue() + q.Dequeue();
+            total += s;
+            q.Enqueue(s, s);
+        }
+        return total;
+    }
+
+    // Graph crash course
+    static int Distance(int[][] g, int s, int t) {
+        int[] d = new int[g.Length];
+        Array.Fill(d, -1);
+        var q = new Queue<int>();
+        d[s] = 0;
+        q.Enqueue(s);
+        while (q.Count > 0) {
+            int v = q.Dequeue();
+            if (v == t) return d[v];
+            foreach (int w in g[v]) {
+                if (d[w] != -1) continue;
+                d[w] = d[v] + 1;
+                q.Enqueue(w);
+            }
+        }
+        return -1;
+    }
+
+    // Graph input types
+    static bool[][] Matrix(int n, int[][] edges) {
+        bool[][] g = new bool[n][];
+        for (int i = 0; i < n; i++)
+            g[i] = new bool[n];
+        foreach (int[] e in edges)
+            g[e[0]][e[1]] = true;
+        return g;
+    }
+
+    // Data structures in the real world
+    static int FirstJob(int[] ids) {
+        var seen = new HashSet<int>();
+        var jobs = new Queue<int>();
+        foreach (int id in ids)
+            if (seen.Add(id)) jobs.Enqueue(id);
+        return jobs.Count == 0 ? -1 : jobs.Dequeue();
+    }
+
+    // Sorting algorithms
+    static int[] Sort(int[] a) {
+        for (int i = 1; i < a.Length; i++) {
+            int x = a[i], j = i;
+            while (j > 0 && a[j - 1] > x) {
+                a[j] = a[j - 1];
+                j--;
+            }
+            a[j] = x;
+        }
+        return a;
+    }
+
+    // Binary search
+    static int Search(int[] a, int x) {
+        int lo = 0, hi = a.Length;
+        while (lo < hi) {
+            int m = lo + (hi - lo) / 2;
+            if (a[m] == x) return m;
+            if (a[m] < x) lo = m + 1;
+            else hi = m;
+        }
+        return -1;
+    }
+
+    // Binary search variations
+    static int Lower(int[] a, int x) {
+        int lo = 0, hi = a.Length;
+        while (lo < hi) {
+            int m = lo + (hi - lo) / 2;
+            if (a[m] < x) lo = m + 1;
+            else hi = m;
+        }
+        return lo;
+    }
+
+    // Sliding window
+    static int Longest(int[] a, long budget) {
+        long sum = 0;
+        int left = 0, best = 0;
+        for (int r = 0; r < a.Length; r++) {
+            sum += a[r];
+            while (sum > budget) sum -= a[left++];
+            best = Math.Max(best, r - left + 1);
+        }
+        return best;
+    }
+
+    // Monotonic stack
+    static int[] Waits(int[] a) {
+        int[] ans = new int[a.Length];
+        var s = new Stack<int>();
+        for (int i = 0; i < a.Length; i++) {
+            while (s.Count > 0 && a[s.Peek()] < a[i]) {
+                int j = s.Pop();
+                ans[j] = i - j;
+            }
+            s.Push(i);
+        }
+        return ans;
+    }
+
+    // Top K pattern
+    static int Kth(int[] a, int k) {
+        var q = new PriorityQueue<int,int>();
+        foreach (int x in a) {
+            q.Enqueue(x, x);
+            if (q.Count > k) q.Dequeue();
+        }
+        return q.Peek();
+    }
+
+    // Backtracking patterns
+    static bool Subset(int[] a, int i, long need) {
+        if (need == 0) return true;
+        if (i == a.Length) return false;
+        return Subset(a, i + 1, need)
+            || Subset(a, i + 1, need - a[i]);
+    }
+
+    // Patterns explained
+    static bool PairSum(int[] a, long target) {
+        int l = 0, r = a.Length - 1;
+        while (l < r) {
+            long s = (long)a[l] + a[r];
+            if (s == target) return true;
+            if (s < target) l++;
+            else r--;
+        }
+        return false;
+    }
+
+    // Coding patterns list
+    static long[] Prefix(int[] a) {
+        long[] p = new long[a.Length + 1];
+        for (int i = 0; i < a.Length; i++)
+            p[i + 1] = p[i] + a[i];
+        return p;
+    }
+
+    // Interview terms
+    static int[] MoveZeros(int[] a) {
+        int write = 0;
+        foreach (int x in a)
+            if (x != 0) a[write++] = x;
+        while (write < a.Length) a[write++] = 0;
+        return a;
+    }
+    public static void Main() {
+        if (!(Bits(13)==4 && Bits(0)==0)) throw new Exception("Big O notation");
+        if (!(Sum(new int[]{3,4},2)==7)) throw new Exception("Recursion guide");
+        if (!(Pairs(5)==10)) throw new Exception("Nested loop complexity");
+        if (!(Frequency(new int[]{2,2,3},2)==2)) throw new Exception("HashMap crash course");
+        if (!(Find(new Node(4),4) && !Find(null,1))) throw new Exception("Tree crash course");
+        if (!(Join(new int[]{2,3,4})==14)) throw new Exception("Heap crash course");
+        if (!(Distance(new int[][]{new int[]{1},new int[]{}},0,1)==1)) throw new Exception("Graph crash course");
+        if (!(Matrix(2,new int[][]{new int[]{0,1}})[0][1])) throw new Exception("Graph input types");
+        if (!(FirstJob(new int[]{7,7,3})==7)) throw new Exception("Data structures in the real world");
+        if (!(Sort(new int[]{3,1,2})[1]==2)) throw new Exception("Sorting algorithms");
+        if (!(Search(new int[]{1,4,6},6)==2 && Search(new int[]{},1)==-1)) throw new Exception("Binary search");
+        if (!(Lower(new int[]{1,3,3,5},3)==1)) throw new Exception("Binary search variations");
+        if (!(Longest(new int[]{2,1,4,1,1},6)==3)) throw new Exception("Sliding window");
+        if (!(Waits(new int[]{4,4,6})[0]==2)) throw new Exception("Monotonic stack");
+        if (!(Kth(new int[]{9,9,2},2)==9)) throw new Exception("Top K pattern");
+        if (!(Subset(new int[]{5,-2},0,3))) throw new Exception("Backtracking patterns");
+        if (!(PairSum(new int[]{1,3,7,9},10) && !PairSum(new int[]{5},10))) throw new Exception("Patterns explained");
+        if (!(Prefix(new int[]{4,-1,7})[3]==10)) throw new Exception("Coding patterns list");
+        if (!(MoveZeros(new int[]{0,4,0,2})[1]==2)) throw new Exception("Interview terms");
+        Console.WriteLine("19 checks passed");
+    }
+}
